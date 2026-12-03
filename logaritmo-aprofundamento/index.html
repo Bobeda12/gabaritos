@@ -647,10 +647,11 @@ function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2
   el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
   (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
   (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
-  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=400;
-    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-50||y>o.ymax+50){pen=false;continue;}
-      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(Math.max(o.ymin-1,Math.min(o.ymax+1,y))).toFixed(1);pen=true;}
-    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none'},s);
+  const cid='clip'+s.id;const cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X(o.xmin),y:Y(o.ymax),width:X(o.xmax)-X(o.xmin),height:Y(o.ymin)-Y(o.ymax)},cp);
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=600,R=(o.ymax-o.ymin)*3;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-R||y>o.ymax+R){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none','clip-path':'url(#'+cid+')'},s);
     if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
   (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
     if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});

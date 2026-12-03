@@ -5,6 +5,16 @@
    ========================================================= */
 window.MATERIAS = [
   {
+    "pasta": "exponencial-aprofundamento",
+    "aba": "Exponencial",
+    "titulo": "Função Exponencial",
+    "nivel": "Aprofundamento",
+    "desc": "Equações e inequações exponenciais, troca de variável, gráficos e número de soluções.",
+    "bancas": "EFOMM · EEAR · AFA · treino",
+    "questoes": 8,
+    "chave": "exp-aprof-respostas"
+  },
+  {
     "pasta": "logaritmo-aprofundamento",
     "aba": "Logaritmo",
     "titulo": "Logaritmo",
