@@ -5,6 +5,16 @@
    ========================================================= */
 window.MATERIAS = [
   {
+    "pasta": "inversa-aprofundamento",
+    "aba": "Inversa",
+    "titulo": "Função Inversa",
+    "nivel": "Aprofundamento",
+    "desc": "f⁻¹(b) sem a fórmula, inversa de composta, gráfico espelhado em y = x, domínio e imagem trocados.",
+    "bancas": "treino",
+    "questoes": 9,
+    "chave": "inv-aprof-respostas"
+  },
+  {
     "pasta": "modular-aprofundamento",
     "aba": "Modular",
     "titulo": "Função Modular",

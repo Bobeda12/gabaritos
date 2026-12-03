@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Função Inversa – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Função Inversa (aprofundamento): f⁻¹(b) sem achar a fórmula, inversa de composta, gráfico espelhado em y = x, domínio e imagem trocados e funções que são a própria inversa.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Função Inversa – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="Gabarito comentado da lista de Função Inversa (aprofundamento): f⁻¹(b) sem achar a fórmula, inversa de composta, gráfico espelhado em y = x, domínio e imagem trocados e funções que são a própria inversa.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.figimg{height:auto;background:#fff;padding:8px;border:1px solid var(--line);border-radius:4px}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Função Inversa</h1>
+    <ul class="meta">
+      <li><b>9</b> questões</li>
+      <li>treino</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit Inversa</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>f(2x − 1) = 3x + 4</b><small>f⁻¹(10): quem vai em 10?</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>Inversa de f ∘ g</b><small>compor e depois inverter</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>f(x) = x³ + x + 1</b><small>achar f⁻¹ testando valores</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>−1 &lt; f⁻¹(x − 3) &lt; 2</b><small>decrescente inverte a desigualdade</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Gráfico de f⁻¹</b><small>espelho em y = x</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>Tabela: f e f⁻¹</b><small>pontos comuns aos gráficos</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>f(x) = (3x − 1)/(x + 2)</b><small>fórmula, domínio e imagem</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>Gráfico com salto</b><small>domínio de f⁻¹ = imagem de f</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex9"><span class="n">9</span><span><b>f é a própria inversa</b><small>f(f(x)) = x · 2027 vezes</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit Inversa (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>Ideia central</h4><span class="f">f(a) = b ⇔ f⁻¹(b) = a</span><p>A inversa “desfaz” f: troca entrada e saída. Para achar f⁻¹(b), pergunte “qual x vai em b?”. Questões 1, 3 e 8.</p><p class="exm"><b>Ex.:</b> f(x) = 2x + 1: f(3) = 7, então f⁻¹(7) = 3.</p></div>
+  <div class="tool"><h4>Achar a fórmula</h4><span class="f">troque x ↔ y e isole y</span><p>Escreva y = f(x), troque as letras e resolva para y. Questões 2 e 7.</p><p class="exm"><b>Ex.:</b> y = 2x + 1 ⇒ x = 2y + 1 ⇒ y = (x − 1)/2 = f⁻¹(x).</p></div>
+  <div class="tool"><h4>Domínio e imagem</h4><span class="f">D(f⁻¹) = Im(f)  ·  Im(f⁻¹) = D(f)</span><p>Tudo troca de lugar. Questões 7 e 8.</p><p class="exm"><b>Ex.:</b> f: [0, 2] → [1, 5], então f⁻¹: [1, 5] → [0, 2].</p></div>
+  <div class="tool"><h4>Gráfico</h4><span class="f">espelho na reta y = x</span><p>O ponto (a, b) de f vira (b, a) em f⁻¹. Bolinha aberta continua aberta. Questão 5.</p><p class="exm"><b>Ex.:</b> (0, 1) e (2, 4) em f viram (1, 0) e (4, 2) em f⁻¹.</p></div>
+  <div class="tool"><h4>Monotonia</h4><span class="f">f crescente ⇒ f⁻¹ crescente (e decrescente ⇒ decrescente)</span><p>Ao aplicar uma função decrescente dos dois lados, a desigualdade inverte. Questão 4.</p><p class="exm"><b>Ex.:</b> f(x) = −x: 1 &lt; 2, mas f(1) = −1 &gt; −2 = f(2).</p></div>
+  <div class="tool"><h4>Própria inversa</h4><span class="f">f(f(x)) = x</span><p>Para f(x) = (ax + b)/(cx + d), isso acontece quando a + d = 0. Questão 9.</p><p class="exm"><b>Ex.:</b> f(x) = 1/x: f(f(2)) = f(1/2) = 2.</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 9</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="d">
+  <header><span class="num">1</span><h3>f(2x − 1) = 3x + 4</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Uma função real f satisfaz f(2x − 1) = 3x + 4 para todo x real. Sabendo que f é invertível, o valor de f⁻¹(10) é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">2</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">34</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">41/2</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">3</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">5</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O número que f leva em 10.</p>
+      <div class="box idea"><b>Ideia:</b> f⁻¹(10) é a <b>entrada</b> de f que dá 10. Não precisa da fórmula de f: basta descobrir quando 3x + 4 = 10 e ver qual é a entrada 2x − 1 nesse momento.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x + 1) = 2x: f⁻¹(6)? 2x = 6 ⇒ x = 3 ⇒ entrada x + 1 = 4. Logo f(4) = 6 e f⁻¹(6) = 4.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>3x + 4 = 10 ⇒ x = 2.</li>
+        <li>Com x = 2, a entrada é 2·2 − 1 = 3. Então f(3) = 10.</li>
+        <li>Logo f⁻¹(10) = <b>3</b>.</li>
+        <li>Pela fórmula: t = 2x − 1 ⇒ x = (t + 1)/2 ⇒ f(t) = 3(t + 1)/2 + 4. f(3) = 6 + 4 = 10 ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) 3</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar A (x = 2): esse é o x de dentro da expressão, não a entrada de f. Ou marcar 34, que é f(10), e não f⁻¹(10).</div>
+      <div class="box bizu"><b>Bizu:</b> f⁻¹(b) = “quem vai em b”. Iguale a saída a b, descubra o parâmetro e calcule a entrada.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="b">
+  <header><span class="num">2</span><h3>Inversa de f ∘ g</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sejam f(x) = 2x + 1 e g(x) = x − 3, funções de ℝ em ℝ. Se h é a função inversa de f ∘ g, então h(7) vale:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">9/2</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">6</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">9</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">1/9</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">3</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O valor de h(7), em que h desfaz f ∘ g.</p>
+      <div class="box idea"><b>Ideia:</b> primeiro monte f ∘ g (aplica g, depois f). h(7) é o x com (f ∘ g)(x) = 7.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x) = x + 2 e g(x) = 3x: f(g(x)) = 3x + 2. A inversa em 8: 3x + 2 = 8 ⇒ x = 2.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>(f ∘ g)(x) = f(x − 3) = 2(x − 3) + 1 = 2x − 5.</li>
+        <li>h(7) = x tal que 2x − 5 = 7 ⇒ x = <b>6</b>.</li>
+        <li>Conferindo: g(6) = 3 e f(3) = 7 ✔.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>x</th><th>g(x)</th><th>f(g(x))</th></tr><tr><td>6</td><td>3</td><td>7</td></tr><tr><td>5</td><td>2</td><td>5</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">B) 6</span></div>
+      <div class="box trap"><b>Onde erram:</b> compor na ordem errada: g(f(x)) = 2x − 2, e g(f(x)) = 7 dá 9/2 (alternativa A).</div>
+      <div class="box bizu"><b>Bizu:</b> (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹: desfaça primeiro o que foi feito por último. f⁻¹(7) = 3 e g⁻¹(3) = 6.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="e">
+  <header><span class="num">3</span><h3>f(x) = x³ + x + 1</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A função f: ℝ → ℝ, definida por f(x) = x³ + x + 1, é invertível. O valor de f⁻¹(−1) + f⁻¹(3) + f⁻¹(11) é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">0</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">13</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">3</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">1</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">2</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A soma das três entradas que dão −1, 3 e 11.</p>
+      <div class="box idea"><b>Ideia:</b> não dá para isolar x numa cúbica facilmente, mas não precisa: teste valores inteiros pequenos em f e veja quais saídas aparecem.</div>
+      <div class="box exm"><b>Exemplo menor:</b> g(x) = x³: g⁻¹(8) = 2 porque 2³ = 8. Não precisa “fórmula da inversa”, só reconhecer quem gera 8.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>f(−1) = −1 − 1 + 1 = −1 ⇒ f⁻¹(−1) = −1.</li>
+        <li>f(1) = 1 + 1 + 1 = 3 ⇒ f⁻¹(3) = 1.</li>
+        <li>f(2) = 8 + 2 + 1 = 11 ⇒ f⁻¹(11) = 2.</li>
+        <li>Soma: −1 + 1 + 2 = <b>2</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>x</th><th>−1</th><th>0</th><th>1</th><th>2</th></tr><tr><td>f(x)</td><td>−1</td><td>1</td><td>3</td><td>11</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">E) 2</span></div>
+      <div class="box trap"><b>Onde erram:</b> substituir os números em f (calcular f(−1) + f(3) + f(11)) em vez de procurar as entradas.</div>
+      <div class="box bizu"><b>Bizu:</b> para f⁻¹(b) de uma função complicada, monte uma tabelinha de x e f(x) com inteiros pequenos. A prova escolhe valores que aparecem nela.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="d">
+  <header><span class="num">4</span><h3>−1 &lt; f⁻¹(x − 3) &lt; 2</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja f: ℝ → ℝ uma função bijetora e decrescente, tal que f(−1) = 9 e f(2) = 5. O conjunto solução da inequação −1 &lt; f⁻¹(x − 3) &lt; 2 é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">∅</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">]5, 9[</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">]2, 6[</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">]8, 12[</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">]−1, 2[</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os x que deixam f⁻¹(x − 3) entre −1 e 2.</p>
+      <div class="box idea"><b>Ideia:</b> aplique f nos três membros para “tirar” o f⁻¹. Como f é <b>decrescente</b>, as desigualdades se invertem.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x) = −x (decrescente): −1 &lt; f⁻¹(u) &lt; 2 ⇒ aplicando f: 1 &gt; u &gt; −2. A ordem virou.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Chame u = x − 3. Aplicando f: f(−1) &gt; f(f⁻¹(u)) &gt; f(2) ⇒ 9 &gt; u &gt; 5.</li>
+        <li>Então 5 &lt; x − 3 &lt; 9 ⇒ <b>8 &lt; x &lt; 12</b>.</li>
+        <li>Conferindo um ponto: x = 10 ⇒ u = 7, entre 5 e 9. Como f vai de 9 a 5 enquanto a entrada vai de −1 a 2, f⁻¹(7) está entre −1 e 2 ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) ]8, 12[</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar B (]5, 9[): achou os valores de u = x − 3 e esqueceu de somar 3.</div>
+      <div class="box bizu"><b>Bizu:</b> tirar f⁻¹ = aplicar f. f crescente mantém a desigualdade; f decrescente vira.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="c">
+  <header><span class="num">5</span><h3>Gráfico de f⁻¹</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A figura mostra o gráfico de uma função bijetora f: [0, 4[ → [1, 5[, formado por dois segmentos de reta: de (0, 1) a (2, 4) e de (2, 4) a (4, 5), sendo o ponto (4, 5) excluído.<div class="fig"><img class="figimg" src="q5.png" alt="Gráfico de f com dois segmentos de reta" loading="lazy" style="max-width:min(100%,300px)"></div>O gráfico que melhor representa a função inversa f⁻¹ é:<img class="figimg" src="q5opc.png" alt="Cinco gráficos de alternativa, A a E" loading="lazy" style="max-width:min(100%,640px)"></div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">gráfico A</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">gráfico B</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">gráfico C</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">gráfico D</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">gráfico E</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Qual dos cinco gráficos é o de f⁻¹.</p>
+      <div class="box idea"><b>Ideia:</b> o gráfico de f⁻¹ é o de f espelhado na reta y = x: cada ponto (a, b) vira (b, a). Basta trocar as coordenadas dos pontos-chave, mantendo bolinha cheia ou vazia.</div>
+      <div class="box exm"><b>Exemplo menor:</b> (1, 3) em f ⇒ (3, 1) em f⁻¹. Se em f o ponto (1, 3) é aberto, em f⁻¹ o (3, 1) também é aberto.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>(0, 1) cheio ⇒ (1, 0) cheio.</li>
+        <li>(2, 4) ⇒ (4, 2).</li>
+        <li>(4, 5) aberto ⇒ (5, 4) aberto.</li>
+        <li>f⁻¹ começa em (1, 0) com bolinha cheia, vai a (4, 2) e termina em (5, 4) com bolinha aberta: <b>gráfico C</b>.</li>
+        <li>Domínio de f⁻¹ = [1, 5[ e imagem = [0, 4[, como esperado.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 400 360" width="400" id="g5" role="img" aria-label="Gráfico de f e de sua inversa espelhados na reta y igual a x"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">C) gráfico C</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar D: tem o formato certo, mas as bolinhas estão trocadas. O ponto excluído (4, 5) vira (5, 4), que continua excluído.</div>
+      <div class="box bizu"><b>Bizu:</b> inversa no gráfico: troque (x, y) por (y, x) nos pontos de quebra e nas pontas, e copie o tipo de bolinha.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="c">
+  <header><span class="num">6</span><h3>Tabela: f e f⁻¹</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A função bijetora f: A → A, com A = {1, 2, 3, 4, 5, 6, 7}, é dada pela tabela:<div class="scroll"><table class="t"><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>f(x)</td><td>5</td><td>2</td><td>6</td><td>4</td><td>1</td><td>7</td><td>3</td></tr></table></div>O número de pontos comuns aos gráficos de f e de sua inversa f⁻¹ é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">2</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">3</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">4</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">5</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">7</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos pares (x, y) estão nos dois gráficos.</p>
+      <div class="box idea"><b>Ideia:</b> o gráfico de f⁻¹ é formado pelos pares de f invertidos. Um ponto (a, b) está nos dois se (a, b) e (b, a) estão em f, ou seja, f(a) = b e f(b) = a.</div>
+      <div class="box exm"><b>Exemplo menor:</b> g: 1→2, 2→1, 3→3. Gráfico de g: (1,2), (2,1), (3,3). Invertendo dá os mesmos três pontos ⇒ 3 pontos comuns.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Pontos de f: (1,5), (2,2), (3,6), (4,4), (5,1), (6,7), (7,3).</li>
+        <li>Pontos de f⁻¹ (trocados): (5,1), (2,2), (6,3), (4,4), (1,5), (7,6), (3,7).</li>
+        <li>Em comum: (2,2) e (4,4) (pontos fixos), mais (1,5) e (5,1) (f troca 1 e 5).</li>
+        <li>3 → 6 → 7 → 3 é um ciclo de três: (3,6) não tem par (6,3) em f.</li>
+        <li>Total: <b>4</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) 4</span></div>
+      <div class="box trap"><b>Onde erram:</b> contar só os pontos fixos (2) e esquecer o par (1, 5) ↔ (5, 1), que fica nos dois gráficos mesmo fora da reta y = x.</div>
+      <div class="box bizu"><b>Bizu:</b> pontos comuns a f e f⁻¹ nem sempre ficam em y = x: troca de dois valores (f(a) = b e f(b) = a) também conta.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="b">
+  <header><span class="num">7</span><h3>f(x) = (3x − 1)/(x + 2)</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere a função bijetora f: ℝ − {−2} → ℝ − {3}, definida por f(x) = <span class="fr"><span>3x − 1</span><span>x + 2</span></span>.<br>Julgue as afirmações:<br>I. f⁻¹(x) = <span class="fr"><span>2x + 1</span><span>3 − x</span></span>.<br>II. O domínio de f⁻¹ é ℝ − {−2}.<br>III. A imagem de f⁻¹ é ℝ − {−2}.<br>IV. A equação f(x) = 3 não possui solução real.<br>São verdadeiras apenas:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">I e II</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">I, III e IV</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">II e IV</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">I e III</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">I, II, III e IV</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quais afirmações são verdadeiras.</p>
+      <div class="box idea"><b>Ideia:</b> ache a fórmula trocando x e y. Depois lembre: domínio de f⁻¹ = imagem de f, e imagem de f⁻¹ = domínio de f.</div>
+      <div class="box exm"><b>Exemplo menor:</b> g(x) = <span class="fr"><span>x</span><span>x − 1</span></span>: y(x − 1) = x ⇒ x = <span class="fr"><span>y</span><span>y − 1</span></span>. Ela é a própria inversa; o valor proibido 1 aparece no domínio e na imagem.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>I. y = <span class="fr"><span>3x − 1</span><span>x + 2</span></span> ⇒ yx + 2y = 3x − 1 ⇒ x(y − 3) = −1 − 2y ⇒ x = <span class="fr"><span>2y + 1</span><span>3 − y</span></span>. Verdadeira ✔.</li>
+        <li>II. D(f⁻¹) = Im(f) = ℝ − {3} (e na fórmula, 3 − x ≠ 0). Falsa ✘.</li>
+        <li>III. Im(f⁻¹) = D(f) = ℝ − {−2}. Verdadeira ✔.</li>
+        <li>IV. 3x − 1 = 3(x + 2) ⇒ −1 = 6, impossível. Verdadeira ✔ (3 não está na imagem).</li>
+        <li>Conferindo I: f(0) = −1/2 e f⁻¹(−1/2) = 0/3,5 = 0 ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">B) I, III e IV</span></div>
+      <div class="box trap"><b>Onde erram:</b> aceitar a II copiando o domínio de f. Na inversa os papéis trocam: o número proibido do domínio de f⁻¹ é o 3.</div>
+      <div class="box bizu"><b>Bizu:</b> em f(x) = <span class="fr"><span>ax + b</span><span>cx + d</span></span>, a imagem exclui a/c (a assíntota horizontal). Aqui a/c = 3.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="a">
+  <header><span class="num">8</span><h3>Gráfico com salto</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A figura mostra o gráfico de uma função f, definida no intervalo [0, 4], formado por dois segmentos de reta. Considere f como função de [0, 4] em sua imagem, onde ela é bijetora.<div class="fig"><img class="figimg" src="q8.png" alt="Gráfico de f com dois segmentos e um salto em x igual a 2" loading="lazy" style="max-width:min(100%,280px)"></div>Julgue as afirmações:<br>I. O domínio de f⁻¹ é o intervalo [1, 6].<br>II. O número 3,5 não pertence ao domínio de f⁻¹.<br>III. f⁻¹(5) = 3.<br>IV. f⁻¹(3) = 2.<br>São verdadeiras apenas:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">II e III</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">I e III</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">III e IV</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">I, II e III</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">II, III e IV</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quais afirmações são verdadeiras.</p>
+      <div class="box idea"><b>Ideia:</b> leia a imagem de f no eixo y: o primeiro segmento vai de 1 até 3 (3 aberto), o segundo de 4 até 6. Essa imagem é o domínio de f⁻¹.</div>
+      <div class="box exm"><b>Exemplo menor:</b> h(x) = x em [0, 1[ e h(x) = x + 1 em [1, 2]: Im = [0, 1[ ∪ [2, 3]. h⁻¹(1,5) não existe: 1,5 está no “buraco”.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Im(f) = [1, 3[ ∪ [4, 6] = D(f⁻¹).</li>
+        <li>I. O domínio tem um buraco entre 3 e 4. Falsa ✘.</li>
+        <li>II. 3,5 cai no buraco. Verdadeira ✔.</li>
+        <li>III. Segundo segmento: f(x) = x + 2 em [2, 4]. f(3) = 5 ⇒ f⁻¹(5) = 3. Verdadeira ✔.</li>
+        <li>IV. 3 não está na imagem (a bolinha em (2, 3) é aberta; f(2) = 4). Falsa ✘.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">A) II e III</span></div>
+      <div class="box trap"><b>Onde erram:</b> olhar só as pontas (1 e 6) e aceitar a I. Ou ler a bolinha aberta como se fosse fechada e aceitar a IV.</div>
+      <div class="box bizu"><b>Bizu:</b> domínio de f⁻¹ = projeção do gráfico de f no eixo y. Salto no gráfico = buraco no domínio da inversa.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 9 ============ -->
+<article class="ex" id="ex9" data-ans="a">
+  <header><span class="num">9</span><h3>f é a própria inversa</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere f(x) = <span class="fr"><span>2x + 3</span><span>x + k</span></span>, com k real, definida em seu domínio natural. Sabe-se que f é bijetora desse domínio em sua imagem e que f coincide com a sua própria inversa. Aplicando f sucessivamente 2027 vezes a partir de x = 5, isto é, (f ∘ f ∘ ⋯ ∘ f)(5) com 2027 aplicações, obtém-se:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">13/3</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">5</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">13/7</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">3/2</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">1</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O resultado de aplicar f 2027 vezes começando em 5.</p>
+      <div class="box idea"><b>Ideia:</b> se f = f⁻¹, então f(f(x)) = x: aplicar duas vezes volta ao início. Com 2027 aplicações (ímpar), sobra uma: o resultado é f(5). Falta só achar k.</div>
+      <div class="box exm"><b>Exemplo menor:</b> g(x) = 6 − x é a própria inversa: g(g(x)) = 6 − (6 − x) = x. Aplicando 5 vezes em 1: 5, 1, 5, 1, 5 ⇒ 5 = g(1).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Inversa de f: y(x + k) = 2x + 3 ⇒ x(y − 2) = 3 − ky ⇒ f⁻¹(x) = <span class="fr"><span>−kx + 3</span><span>x − 2</span></span>.</li>
+        <li>Para f⁻¹ = f: <span class="fr"><span>−kx + 3</span><span>x − 2</span></span> = <span class="fr"><span>2x + 3</span><span>x + k</span></span> ⇒ k = −2.</li>
+        <li>f(x) = <span class="fr"><span>2x + 3</span><span>x − 2</span></span> ⇒ f(5) = 13/3. E f(13/3) = (35/3)/(7/3) = 5 ✔, voltou.</li>
+        <li>A sequência é 5, 13/3, 5, 13/3, … Depois de um número ímpar de aplicações: <b>13/3</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>aplicações</th><th>0</th><th>1</th><th>2</th><th>3</th><th>…</th><th>2027</th></tr><tr><td>valor</td><td>5</td><td>13/3</td><td>5</td><td>13/3</td><td>…</td><td>13/3</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">A) 13/3</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 5 achando que “f ∘ f = identidade” resolve tudo. Isso só vale para um número par de aplicações.</div>
+      <div class="box bizu"><b>Bizu:</b> f(x) = <span class="fr"><span>ax + b</span><span>cx + d</span></span> é a própria inversa quando a + d = 0. Aqui a = 2, então d = k = −2.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>D</td><td>3x + 4 = 10 ⇒ x = 2 ⇒ entrada 2·2 − 1 = 3.</td></tr>
+  <tr><td>2</td><td>B</td><td>f ∘ g = 2x − 5; resolva 2x − 5 = 7.</td></tr>
+  <tr><td>3</td><td>E</td><td>Tabela: f(−1) = −1, f(1) = 3, f(2) = 11.</td></tr>
+  <tr><td>4</td><td>D</td><td>f decrescente inverte: 5 &lt; x − 3 &lt; 9.</td></tr>
+  <tr><td>5</td><td>C</td><td>Troque (x, y) por (y, x) e mantenha as bolinhas.</td></tr>
+  <tr><td>6</td><td>C</td><td>Pontos fixos 2 e 4, mais o par (1, 5) ↔ (5, 1).</td></tr>
+  <tr><td>7</td><td>B</td><td>f⁻¹ = (2x + 1)/(3 − x); D(f⁻¹) = ℝ − {3}.</td></tr>
+  <tr><td>8</td><td>A</td><td>D(f⁻¹) = [1, 3[ ∪ [4, 6]; f⁻¹(5) = 3.</td></tr>
+  <tr><td>9</td><td>A</td><td>k = −2; f ∘ f = id, ímpar sobra f(5) = 13/3.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Função Inversa – Aprofundamento<br>Questões de treino no estilo das provas militares.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='inv-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 9/9.</b> Agora tente explicar a questão 9 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+
+/* plot(svg, {xmin,xmax,ymin,ymax}, [ {f, cor, w, dash} ], extras) — desenha eixos e curvas */
+function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2],H=+s.getAttribute('viewBox').split(' ')[3],P=28;
+  const X=x=>P+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*P),Y=y=>H-P-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*P);
+  for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)el('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),stroke:'#eadfc6','stroke-width':1},s);
+  for(let y=Math.ceil(o.ymin);y<=o.ymax;y++)el('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),stroke:'#eadfc6','stroke-width':1},s);
+  el('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('text',{x:X(o.xmax)-4,y:Y(0)-6,'text-anchor':'end','font-size':12,fill:'#6b6b6b'},s,'x');
+  el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
+  (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
+  (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
+  const cid='clip'+s.id;const cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X(o.xmin),y:Y(o.ymax),width:X(o.xmax)-X(o.xmin),height:Y(o.ymin)-Y(o.ymax)},cp);
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=600,R=(o.ymax-o.ymin)*3;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-R||y>o.ymax+R){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none','clip-path':'url(#'+cid+')'},s);
+    if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
+  (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
+    if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});
+  return {X,Y};}
+
+(function(){const s=document.getElementById('g5');if(!s)return;
+  const o={xmin:-0.5,xmax:5.5,ymin:-0.5,ymax:5.5,ticks:[[1,'1'],[2,'2'],[4,'4'],[5,'5']],yticks:[[1,'1'],[2,'2'],[4,'4'],[5,'5']]};
+  const f=x=>x<=2?1+1.5*x:4+0.5*(x-2), fi=y=>y<=4?(y-1)/1.5:2+2*(y-4);
+  const g=plot(s,o,[{f:x=>x,cor:'#9a9a9a',de:-0.5,ate:5.5},{f:f,cor:'#1d4f91',de:0,ate:4},{f:fi,cor:'#a67c1f',de:1,ate:5}],
+   [[0,1,'','#1d4f91'],[2,4,'(2, 4)','#1d4f91'],[1,0,'','#a67c1f'],[4,2,'(4, 2)','#a67c1f']]);
+  [[4,5,'#1d4f91'],[5,4,'#a67c1f']].forEach(([x,y,c])=>el('circle',{cx:g.X(x),cy:g.Y(y),r:4.5,fill:'#fff',stroke:c,'stroke-width':2},s));
+  el('text',{x:g.X(0.6),y:g.Y(4.3),'font-size':12,'font-weight':700,fill:'#1d4f91'},s,'f');
+  el('text',{x:g.X(4.4),y:g.Y(1.3),'font-size':12,'font-weight':700,fill:'#a67c1f'},s,'f⁻¹');
+  el('text',{x:g.X(4.6),y:g.Y(5.2),'font-size':11,fill:'#6b6b6b'},s,'y = x');
+})();
+
+})();
+</script>
+</body>
+</html>
