@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PA – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Progressão Aritmética (aprofundamento): 10 questões de EFOMM, EsPCEx, AFA, ITA e IME, com passo a passo, exemplos, dicas e pegadinhas.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="PA – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="10 questões de PA (EFOMM, EsPCEx, AFA, ITA, IME) com resolução passo a passo, dica e exemplos.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Progressão Aritmética</h1>
+    <ul class="meta">
+      <li><b>10</b> questões</li>
+      <li>EFOMM · EsPCEx · AFA · ITA · IME</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit PA</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a>
+    <a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a><a href="#ex10">10</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>Termos de ordem ímpar e par</b><small>EFOMM 2009 (adaptada) · termo do meio</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>Treino de 576 km</b><small>EsPCEx 2021 · soma de PA vira equação do 2º grau</small></span><span class="lvl"><i class="on"></i><i></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>Triângulo retângulo em PA</b><small>AFA 2024 (adaptada) · lados x − r, x, x + r</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>Ângulos do polígono</b><small>ITA 2004 (adaptada) · duas raízes, só uma é convexa</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Nem múltiplo de 3, nem de 5</b><small>Contar com PA + descontar a interseção</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>Velas de aniversário</b><small>ITA 2019 · comprado × gasto acumulado</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>Quando a soma é máxima?</b><small>IME 2010 · último termo positivo</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>Abdominais do recruta</b><small>PA de 2ª ordem · diferenças em PA</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex9"><span class="n">9</span><span><b>Inserir meios aritméticos</b><small>k meios = k + 1 passos · desigualdade estrita</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex10"><span class="n">10</span><span><b>Pelotões Alfa e Bravo</b><small>EsPCEx 2026 · traduzir texto longo em equação</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit PA (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>Termo geral</h4><span class="f">a<sub>n</sub> = a<sub>1</sub> + (n − 1)·r</span><p>Cada passo soma a razão r. Do 1º ao n-ésimo termo são <b>n − 1</b> passos. Questões 2, 7, 9 e 10.</p><p class="exm"><b>Ex.:</b> na PA (26, 30, 34, …), a<sub>5</sub> = 26 + 4·4 = 42. Confira: 26, 30, 34, 38, <b>42</b>.</p></div>
+  <div class="tool"><h4>Soma dos n primeiros</h4><span class="f">S<sub>n</sub> = <span class="fr"><span>(a<sub>1</sub> + a<sub>n</sub>)·n</span><span>2</span></span></span><p>(primeiro + último) × quantidade ÷ 2. Questões 2, 4, 6 e 7.</p><p class="exm"><b>Ex.:</b> 1 + 2 + … + 10 = <span class="fr"><span>(1 + 10)·10</span><span>2</span></span> = 55.</p></div>
+  <div class="tool"><h4>Equidistantes e termo do meio</h4><span class="f">a<sub>1</sub> + a<sub>n</sub> = a<sub>2</sub> + a<sub>n−1</sub> = …</span><p>Com n ímpar, essa soma é o dobro do termo do meio, e S<sub>n</sub> = n · (termo do meio). Questão 1.</p><p class="exm"><b>Ex.:</b> (2, 5, 8, 11, 14): 2 + 14 = 5 + 11 = 2·8 = 16, e a soma é 5·8 = 40.</p></div>
+  <div class="tool"><h4>Três termos em PA</h4><span class="f">x − r, x, x + r</span><p>Chamar o do meio de x faz o r sumir quando você soma os três: a soma é 3x. Questão 3.</p><p class="exm"><b>Ex.:</b> lados 3, 4, 5 = 4 − 1, 4, 4 + 1; soma 12 = 3·4.</p></div>
+  <div class="tool"><h4>Inserir k meios entre a e b</h4><span class="f">r = <span class="fr"><span>b − a</span><span>k + 1</span></span></span><p>k meios ⇒ k + 2 termos ⇒ <b>k + 1</b> passos. Questão 9.</p><p class="exm"><b>Ex.:</b> entre 2 e 14, 3 meios: r = 12/4 = 3 ⇒ 2, 5, 8, 11, 14.</p></div>
+  <div class="tool"><h4>Quantos termos tem a PA?</h4><span class="f">n = <span class="fr"><span>último − primeiro</span><span>r</span></span> + 1</span><p>Serve para contar múltiplos num intervalo. Questão 5.</p><p class="exm"><b>Ex.:</b> múltiplos de 7 com 3 algarismos: 105, …, 994 ⇒ (994 − 105)/7 + 1 = 128.</p></div>
+  <div class="tool"><h4>PA de 2ª ordem</h4><span class="f">diferenças em PA</span><p>Se as diferenças entre termos seguidos formam uma PA, o termo é do 2º grau em n. Questão 8.</p><p class="exm"><b>Ex.:</b> 1, 4, 9, 16, … (diferenças 3, 5, 7: PA de razão 2) e a<sub>n</sub> = n².</p></div>
+  <div class="tool"><h4>Soma máxima (r &lt; 0)</h4><span class="f">pare no último termo positivo</span><p>Enquanto os termos são positivos, a soma cresce; o primeiro negativo faz ela cair. Questão 7.</p><p class="exm"><b>Ex.:</b> 7, 5, 3, 1, −1: somas 7, 12, 15, <b>16</b>, 15 ⇒ máxima em n = 4.</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 10</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="d">
+  <header><span class="num">1</span><h3>Termos de ordem ímpar e par</h3><span class="src">EFOMM 2009 · adaptada</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Em uma progressão aritmética cujo número de termos é ímpar, a soma dos termos de ordem ímpar é 575, e a soma dos termos de ordem par é 552. Quanto vale a soma de dois termos equidistantes dos extremos dessa progressão?</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">12</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">23</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">24</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">46</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">48</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A soma a<sub>1</sub> + a<sub>n</sub> (que é igual à soma de quaisquer dois termos equidistantes dos extremos).</p>
+      <div class="box idea"><b>Ideia:</b> com número ímpar de termos existe um <b>termo do meio</b> M. Tanto os termos de ordem ímpar quanto os de ordem par ficam simétricos em volta dele, então cada grupo soma (quantidade de termos) × M. Os ímpares têm um termo a mais, e a diferença entre as somas é exatamente M.</div>
+      <div class="box exm"><b>Exemplo menor:</b> PA (1, 3, 5, 7, 9), termo do meio 5. Ordem ímpar: 1 + 5 + 9 = 15 = 3·5. Ordem par: 3 + 7 = 10 = 2·5. Diferença: 15 − 10 = 5 = termo do meio ✔. E os equidistantes: 1 + 9 = 3 + 7 = 10 = 2·5.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Número de termos ímpar: n = 2k + 1. Ordem ímpar: a<sub>1</sub>, a<sub>3</sub>, …, a<sub>2k+1</sub> ⇒ <b>k + 1</b> termos. Ordem par: a<sub>2</sub>, …, a<sub>2k</sub> ⇒ <b>k</b> termos.</li>
+        <li>Os dois grupos são simétricos em torno do termo do meio M = a<sub>k+1</sub>, então a média de cada grupo é M: S<sub>ímpar</sub> = (k + 1)·M e S<sub>par</sub> = k·M.</li>
+        <li>Subtraindo: (k + 1)·M − k·M = M ⇒ M = 575 − 552 = <b>23</b>.</li>
+        <li>Dois equidistantes somam o dobro do termo do meio: a<sub>1</sub> + a<sub>n</sub> = 2·23 = <b>46</b>.</li>
+        <li>Bônus: k·23 = 552 ⇒ k = 24 ⇒ a PA tem n = 49 termos. E 575 + 552 = 1127 = 49·23 ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) 46</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 23: é o termo do meio, mas a pergunta é a soma de <b>dois</b> equidistantes (o dobro). Outro erro é tentar achar a<sub>1</sub> e r: há infinitas PAs que servem, e a questão não precisa deles.</div>
+      <div class="box bizu"><b>Bizu:</b> n ímpar ⇒ S<sub>n</sub> = n · (termo do meio). Sempre que aparecer “número ímpar de termos”, pense no termo do meio.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="c">
+  <header><span class="num">2</span><h3>Treino de 576 km</h3><span class="src">EsPCEx 2021</span><span class="lvl"><i class="on"></i><i></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O Cap R. Gomes é um autêntico “canga”, isto é, um militar que não apenas coopera com os membros de sua equipe, mas estimula superiores, pares e subordinados ao bom cumprimento das missões. Em particular, ele incentiva um grupo de militares a melhorar o desempenho na corrida. Para tal, criou um programa de treinamento em que é preciso correr exatamente 576 km no total, começando com 26 km na primeira semana e, a partir da segunda, acrescentando exatos 4 km a cada semana, ou seja, cada integrante do grupo deve correr exatamente 26 km na 1ª semana, 30 km na 2ª semana, 34 km na 3ª semana e assim sucessivamente. Após quantas semanas a meta de 576 km será atingida?</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">10</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">11</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">12</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">13</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">14</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O número de semanas n para que o <b>total acumulado</b> chegue a 576 km.</p>
+      <div class="box idea"><b>Ideia:</b> os km de cada semana formam a PA 26, 30, 34, … de razão 4. O total é a <b>soma</b> dessa PA: monte S<sub>n</sub> = 576 e resolva em n.</div>
+      <div class="box exm"><b>Exemplo menor:</b> se a meta fosse 90 km: 26 + 30 + 34 = 90 ⇒ 3 semanas. Pela fórmula: S<sub>3</sub> = <span class="fr"><span>(26 + 34)·3</span><span>2</span></span> = 90 ✔.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Termo geral: a<sub>n</sub> = 26 + (n − 1)·4 = 4n + 22.</li>
+        <li>Soma: S<sub>n</sub> = <span class="fr"><span>(26 + 4n + 22)·n</span><span>2</span></span> = <span class="fr"><span>(4n + 48)·n</span><span>2</span></span> = 2n<sup>2</sup> + 24n.</li>
+        <li>2n<sup>2</sup> + 24n = 576 ⇒ n<sup>2</sup> + 12n − 288 = 0.</li>
+        <li>Δ = 144 + 1152 = 1296 = 36<sup>2</sup> ⇒ n = <span class="fr"><span>−12 + 36</span><span>2</span></span> = 12. A outra raiz (−24) não serve: não existe semana negativa.</li>
+        <li>Conferindo: a<sub>12</sub> = 4·12 + 22 = 70 e S<sub>12</sub> = <span class="fr"><span>(26 + 70)·12</span><span>2</span></span> = 576 ✔.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>semana</th><th>1</th><th>2</th><th>3</th><th>…</th><th>11</th><th>12</th></tr><tr><td>km na semana</td><td>26</td><td>30</td><td>34</td><td>…</td><td>66</td><td>70</td></tr><tr><td>total acumulado</td><td>26</td><td>56</td><td>90</td><td>…</td><td>506</td><td><b>576</b></td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">C) 12</span></div>
+      <div class="box trap"><b>Onde erram:</b> procurar a semana em que se corre 576 km (a<sub>n</sub> = 576), em vez do total. Dá n = 138,5, que nem é inteiro. A meta é o <b>acumulado</b>.</div>
+      <div class="box bizu"><b>Bizu:</b> quando a pergunta é sobre o total, a fórmula é a da soma, e ela gera uma equação do 2º grau em n. Na prova, testar as alternativas também é rápido: S<sub>12</sub> = 576.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="b">
+  <header><span class="num">3</span><h3>Triângulo retângulo em PA</h3><span class="src">AFA 2024 · adaptada</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere um triângulo retângulo cujo perímetro mede 15 unidades de comprimento e que seus lados estão em uma progressão aritmética crescente. Então, a área desse triângulo, em unidades de área, é igual a:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">7,5</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">9,375</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">15,625</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">18,75</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A área de um triângulo retângulo com lados em PA e perímetro 15.</p>
+      <div class="box idea"><b>Ideia:</b> chame os lados de <b>x − r, x, x + r</b>. No perímetro o r some e sai o x direto. Depois, Pitágoras (a hipotenusa é o maior, x + r) dá o r.</div>
+      <div class="box exm"><b>Exemplo menor:</b> o triângulo 3, 4, 5 é 4 − 1, 4, 4 + 1 (PA de razão 1). Perímetro 12 = 3·4. Pitágoras: 5² = 3² + 4² ⇒ 25 = 9 + 16 ✔. Todo triângulo retângulo com lados em PA é desse tipo: 3k, 4k, 5k.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Lados 5 − r, 5, 5 + r com r &gt; 0, porque 3x = 15 ⇒ x = 5.</li>
+        <li>Hipotenusa é o maior lado: (5 + r)<sup>2</sup> = (5 − r)<sup>2</sup> + 5<sup>2</sup>.</li>
+        <li>25 + 10r + r<sup>2</sup> = 25 − 10r + r<sup>2</sup> + 25 ⇒ 20r = 25 ⇒ r = 1,25.</li>
+        <li>Lados: 3,75; 5; 6,25 (é o 3-4-5 multiplicado por 1,25).</li>
+        <li>Área = <span class="fr"><span>cateto · cateto</span><span>2</span></span> = <span class="fr"><span>3,75 · 5</span><span>2</span></span> = <b>9,375</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">B) 9,375</span></div>
+      <div class="box trap"><b>Onde erram:</b> usar a hipotenusa na área: 5·6,25/2 = 15,625 (alternativa C). Os dois lados da área são os <b>catetos</b>, os menores. E 18,75 é esquecer de dividir por 2.</div>
+      <div class="box bizu"><b>Bizu:</b> retângulo + lados em PA ⇒ 3k, 4k, 5k. Aqui 12k = 15 ⇒ k = 1,25 e a área é 6k² = 6·1,5625 = 9,375.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="a">
+  <header><span class="num">4</span><h3>Ângulos do polígono</h3><span class="src">ITA 2004 · adaptada</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere um polígono convexo em que as medidas de seus ângulos internos constituem uma progressão aritmética de razão igual a 5°, sendo 120° a medida do menor desses ângulos. Então, o número de lados desse polígono é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">9</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">12</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">16</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">9 ou 16</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">25</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O número de lados n do polígono.</p>
+      <div class="box idea"><b>Ideia:</b> a soma dos ângulos internos de um polígono de n lados é <b>(n − 2)·180°</b>. Iguale à soma da PA 120°, 125°, … e resolva. Depois confira a palavra “convexo”: todo ângulo interno tem que ser menor que 180°.</div>
+      <div class="box exm"><b>Exemplo menor:</b> pentágono convexo com ângulos em PA de razão 10°: soma = 3·180° = 540°, média 108°, então os ângulos são 88°, 98°, 108°, 118°, 128° (somam 540° ✔ e todos são &lt; 180° ✔).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Ângulos: 120°, 125°, …, último = 120° + 5(n − 1)°.</li>
+        <li>Soma da PA: <span class="fr"><span>[120 + 120 + 5(n − 1)]·n</span><span>2</span></span> = <span class="fr"><span>(235 + 5n)·n</span><span>2</span></span>.</li>
+        <li>Igualando a (n − 2)·180: 5n<sup>2</sup> + 235n = 360n − 720 ⇒ 5n<sup>2</sup> − 125n + 720 = 0 ⇒ n<sup>2</sup> − 25n + 144 = 0.</li>
+        <li>Raízes: n = 9 ou n = 16 (soma 25, produto 144).</li>
+        <li>Teste do convexo: o maior ângulo é 120 + 5(n − 1). Para n = 9: 160° ✔. Para n = 16: 195° ✘ (maior que 180°, o polígono não seria convexo).</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>n</th><th>maior ângulo</th><th>convexo?</th></tr><tr><td>9</td><td>160°</td><td>sim ✔</td></tr><tr><td>16</td><td>195°</td><td>não ✘</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">A) 9</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar D (“9 ou 16”): resolveu a equação e não voltou ao enunciado. A palavra <b>convexo</b> é justamente o que elimina o 16. Esse é o pega da questão.</div>
+      <div class="box bizu"><b>Bizu:</b> equação deu duas respostas? Volte ao enunciado e procure a palavra que elimina uma: convexo, crescente, positivo, inteiro…</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="b">
+  <header><span class="num">5</span><h3>Nem múltiplo de 3, nem de 5</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A quantidade de números naturais de três algarismos que não são múltiplos de 3 nem de 5 é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">420</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">480</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">540</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">600</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">660</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos números de 100 a 999 não são divisíveis nem por 3 nem por 5.</p>
+      <div class="box idea"><b>Ideia:</b> é mais fácil contar o contrário: conte os múltiplos de 3 e os de 5 (cada lista é uma PA), some, e tire os múltiplos de 15, que foram contados <b>duas vezes</b>. Depois tire tudo isso do total.</div>
+      <div class="box exm"><b>Exemplo menor:</b> de 1 a 30: múltiplos de 3 são 10, de 5 são 6, de 15 são 2. “Proibidos”: 10 + 6 − 2 = 14. Sobram 30 − 14 = 16. Conferindo à mão: 1, 2, 4, 7, 8, 11, 13, 14, 16, 17, 19, 22, 23, 26, 28, 29 ⇒ 16 ✔.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Números de três algarismos: 100 a 999 ⇒ 900 números.</li>
+        <li>Múltiplos de 3: 102, 105, …, 999 ⇒ (999 − 102)/3 + 1 = 300.</li>
+        <li>Múltiplos de 5: 100, 105, …, 995 ⇒ (995 − 100)/5 + 1 = 180.</li>
+        <li>Múltiplos de 15 (de 3 e de 5 ao mesmo tempo): 105, …, 990 ⇒ (990 − 105)/15 + 1 = 60.</li>
+        <li>Múltiplos de 3 <b>ou</b> de 5: 300 + 180 − 60 = 420.</li>
+        <li>Nem de 3 nem de 5: 900 − 420 = <b>480</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">B) 480</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 420: é a quantidade de múltiplos de 3 ou de 5, ou seja, dos que <b>são</b> proibidos. E esquecer de descontar os 60 múltiplos de 15 dá 900 − 480 = 420 também: as duas distrações caem na mesma alternativa errada.</div>
+      <div class="box bizu"><b>Bizu:</b> quantidade de termos de uma PA = (último − primeiro)/razão + 1. Atalho: em cada bloco de 15 números seguidos, exatamente 8 não são múltiplos de 3 nem de 5, então 900/15 · 8 = 480.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="c">
+  <header><span class="num">6</span><h3>Velas de aniversário</h3><span class="src">ITA 2019</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A cada aniversário, seu bolo tem uma quantidade de velas igual à sua idade. As velas são vendidas em pacotes com 12 unidades e todo ano é comprado apenas um novo pacote. As velas remanescentes são guardadas para os anos seguintes, desde o seu primeiro aniversário. Qual a sua idade, em anos, no primeiro ano em que as velas serão insuficientes?</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">12</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">23</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">24</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">36</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">38</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A primeira idade em que as velas guardadas mais o pacote novo não bastam para o bolo.</p>
+      <div class="box idea"><b>Ideia:</b> compare dois acumulados até a idade n: <b>comprado</b> = 12n (um pacote por ano) e <b>gasto</b> = 1 + 2 + … + n, que é a soma de uma PA. Falta vela quando o gasto passa o comprado.</div>
+      <div class="box exm"><b>Exemplo menor:</b> se o pacote tivesse 4 velas: gasto n(n + 1)/2, comprado 4n. Falta quando n(n + 1)/2 &gt; 4n ⇒ n &gt; 7 ⇒ aos 8 anos. Conferindo: aos 7, gastou 28 e comprou 28 (zerou, mas deu); aos 8 precisa de 36 e tem 32 ✘.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Comprado até a idade n: 12n velas.</li>
+        <li>Gasto até a idade n: 1 + 2 + … + n = <span class="fr"><span>n(n + 1)</span><span>2</span></span>.</li>
+        <li>Falta quando <span class="fr"><span>n(n + 1)</span><span>2</span></span> &gt; 12n ⇒ n + 1 &gt; 24 ⇒ n &gt; 23.</li>
+        <li>Primeiro inteiro: n = <b>24</b>.</li>
+        <li>Conferindo: aos 23 anos, gastou 276 e comprou 276 (estoque zera, mas é suficiente). Aos 24, precisa de 300 e só tem 288.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>idade</th><th>22</th><th>23</th><th>24</th></tr><tr><td>comprado</td><td>264</td><td>276</td><td>288</td></tr><tr><td>gasto</td><td>253</td><td>276</td><td>300</td></tr><tr><td>sobra</td><td>11</td><td>0</td><td><b>−12</b> ✘</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">C) 24</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 23: aos 23 o estoque zera, mas ainda dá para o bolo. “Insuficiente” é só aos 24. Outro erro é marcar 12 ou 13 pensando só no pacote do ano e esquecendo as velas guardadas.</div>
+      <div class="box bizu"><b>Bizu:</b> em “quando acaba?”, monte acumulado comprado × acumulado gasto. Igual (=) ainda é suficiente; a falta começa no primeiro “maior que”.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="d">
+  <header><span class="num">7</span><h3>Quando a soma é máxima?</h3><span class="src">IME 2010</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Uma progressão aritmética {a<sub>n</sub>}, onde n ∈ ℕ<sup>∗</sup>, tem a<sub>1</sub> &gt; 0 e 3a<sub>8</sub> = 5a<sub>13</sub>. Se S<sub>n</sub> é a soma dos n primeiros termos desta progressão, o valor de n para que S<sub>n</sub> seja máxima é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">10</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">11</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">19</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">20</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">21</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Até qual termo vale a pena somar para a soma ser a maior possível.</p>
+      <div class="box idea"><b>Ideia:</b> se existe soma máxima, a PA é <b>decrescente</b>. Enquanto os termos são positivos, cada um aumenta a soma; o primeiro negativo faz ela cair. Então a resposta é a posição do <b>último termo positivo</b>.</div>
+      <div class="box exm"><b>Exemplo menor:</b> PA 7, 5, 3, 1, −1, −3: as somas são 7, 12, 15, 16, 15, 12. Máxima em n = 4, que é exatamente o último termo positivo (o 1).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>3a<sub>8</sub> = 5a<sub>13</sub> ⇒ 3(a<sub>1</sub> + 7r) = 5(a<sub>1</sub> + 12r) ⇒ 3a<sub>1</sub> + 21r = 5a<sub>1</sub> + 60r ⇒ r = −<span class="fr"><span>2a<sub>1</sub></span><span>39</span></span>.</li>
+        <li>Como a<sub>1</sub> &gt; 0, temos r &lt; 0: a PA é decrescente.</li>
+        <li>a<sub>n</sub> = a<sub>1</sub> + (n − 1)·(−<span class="fr"><span>2a<sub>1</sub></span><span>39</span></span>) = a<sub>1</sub>·<span class="fr"><span>41 − 2n</span><span>39</span></span>.</li>
+        <li>a<sub>n</sub> &gt; 0 ⇔ 41 − 2n &gt; 0 ⇔ n &lt; 20,5. Então a<sub>20</sub> = a<sub>1</sub>/39 &gt; 0 e a<sub>21</sub> = −a<sub>1</sub>/39 &lt; 0.</li>
+        <li>A soma cresce até o 20º termo e cai a partir do 21º ⇒ máxima em n = <b>20</b>.</li>
+      </ol>
+      <h5>Visual (com a<sub>1</sub> = 39, a PA é 39, 37, 35, …)</h5><div class="scroll"><svg viewBox="0 0 640 210" width="640" id="bars7" role="img" aria-label="Termos da PA positivos até n igual a 20 e negativos a partir de 21"></svg></div><p class="swipe">arraste para o lado →</p>
+      <div class="box ans">Resposta: <span class="big">D) 20</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 21: é o primeiro termo negativo, e somá-lo já diminui a soma. Outro jeito de errar é tentar achar a<sub>1</sub> e r numéricos: não dá, e nem precisa (a resposta só depende da razão entre eles).</div>
+      <div class="box bizu"><b>Bizu:</b> S<sub>n</sub> é uma parábola em n com raízes em n = 0 e n = 40 (é onde a soma volta a zero). O vértice fica no meio: n = 20.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="c">
+  <header><span class="num">8</span><h3>Abdominais do recruta</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Durante o treinamento físico, um recruta fez 3 abdominais no 1º dia, 7 no 2º dia, 13 no 3º dia, 21 no 4º dia e 31 no 5º dia, mantendo esse padrão: o acréscimo de um dia para o seguinte aumenta sempre 2 unidades. No 20º dia, ele fará:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">381</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">401</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">421</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">441</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">461</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O 20º termo de uma sequência que não é PA, mas cujos acréscimos formam uma PA.</p>
+      <div class="box idea"><b>Ideia:</b> a sequência 3, 7, 13, 21, 31 não é PA, mas as <b>diferenças</b> 4, 6, 8, 10 são (razão 2). Então a<sub>20</sub> = a<sub>1</sub> + (soma das diferenças até o 20º dia).</div>
+      <div class="box exm"><b>Exemplo menor:</b> 1, 2, 4, 7, 11 (diferenças 1, 2, 3, 4). O 5º termo é 1 + (1 + 2 + 3 + 4) = 11 ✔: o primeiro termo mais a soma das diferenças.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Diferenças: 7 − 3 = 4, 13 − 7 = 6, 21 − 13 = 8, 31 − 21 = 10 ⇒ PA de razão 2 começando em 4.</li>
+        <li>Do 1º ao 20º dia são <b>19</b> diferenças: 4, 6, …, 4 + 18·2 = 40.</li>
+        <li>Soma das diferenças: <span class="fr"><span>(4 + 40)·19</span><span>2</span></span> = 418.</li>
+        <li>a<sub>20</sub> = 3 + 418 = <b>421</b>.</li>
+        <li>Fórmula fechada (bônus): a<sub>n</sub> = n<sup>2</sup> + n + 1. Confere: 1 + 1 + 1 = 3, 4 + 2 + 1 = 7, 9 + 3 + 1 = 13 ✔; a<sub>20</sub> = 400 + 20 + 1 = 421.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>dia</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>…</th><th>20</th></tr><tr><td>abdominais</td><td>3</td><td>7</td><td>13</td><td>21</td><td>31</td><td>…</td><td><b>421</b></td></tr><tr><td>acréscimo</td><td>–</td><td>4</td><td>6</td><td>8</td><td>10</td><td>…</td><td>40</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">C) 421</span></div>
+      <div class="box trap"><b>Onde erram:</b> usar 20 diferenças em vez de 19 (do 1º ao 20º dia são 19 “saltos”). Ou tratar como PA de razão 4: 3 + 19·4 = 79, que nem aparece nas alternativas.</div>
+      <div class="box bizu"><b>Bizu:</b> PA de 2ª ordem (diferenças em PA) ⇒ o termo geral é do 2º grau: a<sub>n</sub> = An² + Bn + C. Com três termos você monta o sistema e acha A, B e C.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 9 ============ -->
+<article class="ex" id="ex9" data-ans="e">
+  <header><span class="num">9</span><h3>Inserir meios aritméticos</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Entre os números 5 e 77 serão inseridos k meios aritméticos, de modo que a sequência obtida seja uma progressão aritmética de razão menor que 3/4. O menor valor possível de k é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">92</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">93</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">94</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">95</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">96</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O menor número de termos que cabem entre 5 e 77 para que a razão fique abaixo de 3/4.</p>
+      <div class="box idea"><b>Ideia:</b> inserir k meios cria uma PA com k + 2 termos, ou seja, <b>k + 1 passos</b> de 5 até 77: r = (77 − 5)/(k + 1) = 72/(k + 1). Quanto mais meios, menor a razão.</div>
+      <div class="box exm"><b>Exemplo menor:</b> inserir 3 meios entre 2 e 14: são 4 passos, r = 12/4 = 3 ⇒ 2, 5, 8, 11, 14 ✔.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>r = <span class="fr"><span>72</span><span>k + 1</span></span>.</li>
+        <li>r &lt; 3/4 ⇒ <span class="fr"><span>72</span><span>k + 1</span></span> &lt; <span class="fr"><span>3</span><span>4</span></span> ⇒ 288 &lt; 3(k + 1) ⇒ k + 1 &gt; 96 ⇒ k &gt; 95.</li>
+        <li>Menor inteiro: k = <b>96</b>.</li>
+        <li>Conferindo: k = 95 dá r = 72/96 = 3/4, igual e não menor ✘. k = 96 dá r = 72/97 ≈ 0,742 &lt; 0,75 ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">E) 96</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 95: com k = 95 a razão é exatamente 3/4, e o enunciado pede “menor que” (desigualdade estrita). Outro erro é confundir número de meios com número de passos (k meios são k + 1 passos).</div>
+      <div class="box bizu"><b>Bizu:</b> desenhe com poucos meios: 5 _ _ 77 tem 2 meios e 3 intervalos. k meios ⇒ k + 2 termos ⇒ k + 1 intervalos.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 10 ============ -->
+<article class="ex" id="ex10" data-ans="e">
+  <header><span class="num">10</span><h3>Pelotões Alfa e Bravo</h3><span class="src">EsPCEx 2026</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header>
+  <div class="card">
+    <div class="enun">Dois pelotões, Alfa e Bravo, estão fazendo um treino de corrida, ambos mantendo formação em fila, ou seja, com os militares dispostos em coluna, um atrás do outro. No pelotão Alfa, os militares usam camisas numeradas que formam uma progressão aritmética (PA), com o número da camisa do primeiro militar igual a 1, do segundo igual a 4, do terceiro igual a 7, e assim, sucessivamente, até o último militar. No pelotão Bravo, as camisas também são numeradas e formam a PA 5, 9, 13, 17, …. Em certo instante, ambos os pelotões, que correm em sentidos opostos em vias retilíneas e paralelas, aproximaram-se de uma guarita. O primeiro militar de cada um dos pelotões passou pela guarita ao mesmo tempo e, em seguida, para cada 1 militar do pelotão Alfa que passou pela guarita, passaram 3 militares do pelotão Bravo. No momento em que o último militar do pelotão Bravo passou pela guarita, a diferença entre o número de sua camisa e o número da camisa do militar do pelotão Alfa que passou ao mesmo tempo que ele é igual ao número da camisa do último militar do pelotão Alfa. Sabendo que, no momento em que esses dois militares estavam passando pela guarita, ainda faltavam passar 19 militares do pelotão Alfa, o número total de militares desses dois pelotões é igual a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">76</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">114</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">95</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">133</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">57</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos militares há nos dois pelotões juntos.</p>
+      <div class="box idea"><b>Ideia:</b> dê nome às posições. O j-ésimo do Alfa veste 3j − 2; o i-ésimo do Bravo veste 4i + 1. Como os primeiros passam juntos e depois passam 3 do Bravo para cada 1 do Alfa, quando o Alfa <b>j</b> passa, passa junto o Bravo <b>3j − 2</b>.</div>
+      <div class="box exm"><b>Exemplo menor:</b> Alfa 1 passa junto com Bravo 1. Depois passam os Bravo 2, 3 e 4 enquanto passa o Alfa 2, então o Alfa 2 “casa” com o Bravo 4. O Alfa 3 casa com o Bravo 7. Padrão: Alfa j ↔ Bravo 3j − 2.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Camisas: Alfa a<sub>j</sub> = 1 + 3(j − 1) = 3j − 2. Bravo b<sub>i</sub> = 5 + 4(i − 1) = 4i + 1.</li>
+        <li>O último do Bravo é o de número 3j − 2, e ele passa junto com o Alfa j.</li>
+        <li>Ainda faltavam 19 do Alfa ⇒ o Alfa tem j + 19 militares, e o último veste 3(j + 19) − 2 = 3j + 55.</li>
+        <li>Condição do enunciado: [4(3j − 2) + 1] − (3j − 2) = 3j + 55 ⇒ 9j − 5 = 3j + 55 ⇒ 6j = 60 ⇒ j = 10.</li>
+        <li>Alfa: 10 + 19 = 29 militares. Bravo: 3·10 − 2 = 28 militares. Total: <b>57</b>.</li>
+        <li>Conferindo: o último Bravo (28º) veste 4·28 + 1 = 113; o Alfa 10º veste 28; 113 − 28 = 85, e o último Alfa (29º) veste 3·29 − 2 = 85 ✔.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>Alfa (posição)</th><th>1</th><th>2</th><th>3</th><th>…</th><th>10</th></tr><tr><td>camisa Alfa</td><td>1</td><td>4</td><td>7</td><td>…</td><td>28</td></tr><tr><td>Bravo que passa junto</td><td>1º</td><td>4º</td><td>7º</td><td>…</td><td>28º (último)</td></tr><tr><td>camisa Bravo</td><td>5</td><td>17</td><td>29</td><td>…</td><td>113</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">E) 57</span></div>
+      <div class="box trap"><b>Onde erram:</b> achar que o Alfa j passa com o Bravo 3j (esquecendo que os primeiros passam juntos). Com esse modelo a equação dá j = 52/6, que nem é inteiro: sinal de que a tradução estava errada. Outro erro é responder só um pelotão (29 ou 28).</div>
+      <div class="box bizu"><b>Bizu:</b> texto longo de PA: traduza cada frase numa equação e dê nome a cada posição (j-ésimo, i-ésimo). No fim, confira com os números de verdade.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>D</td><td>n ímpar: a diferença entre as somas de ordem ímpar e par é o termo do meio; equidistantes somam o dobro.</td></tr>
+  <tr><td>2</td><td>C</td><td>Total acumulado = soma da PA ⇒ equação do 2º grau em n; descarte a raiz negativa.</td></tr>
+  <tr><td>3</td><td>B</td><td>Lados em PA: x − r, x, x + r. Retângulo em PA é sempre 3k, 4k, 5k.</td></tr>
+  <tr><td>4</td><td>A</td><td>Soma dos ângulos internos = (n − 2)·180°. Convexo elimina a raiz com ângulo ≥ 180°.</td></tr>
+  <tr><td>5</td><td>B</td><td>Conte múltiplos com PA e use 3 ou 5 = 3 + 5 − 15. Depois tire do total.</td></tr>
+  <tr><td>6</td><td>C</td><td>Comprado (12n) × gasto (n(n+1)/2). Igual ainda dá; falta no primeiro “maior”.</td></tr>
+  <tr><td>7</td><td>D</td><td>Soma máxima na PA decrescente: pare no último termo positivo.</td></tr>
+  <tr><td>8</td><td>C</td><td>PA de 2ª ordem: a<sub>n</sub> = a<sub>1</sub> + soma das diferenças (n − 1 diferenças).</td></tr>
+  <tr><td>9</td><td>E</td><td>k meios = k + 1 passos: r = (b − a)/(k + 1). Atenção à desigualdade estrita.</td></tr>
+  <tr><td>10</td><td>E</td><td>Nomeie as posições: Alfa j ↔ Bravo 3j − 2. Traduza e confira com números.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Progressão Aritmética – Aprofundamento<br>Questões de concursos (EFOMM, EsPCEx, AFA, ITA, IME); as sem banca são questões de treino.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='pa-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 10/10.</b> Agora tente explicar a questão 10 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+/* Q7 barras */
+(function(){const s=document.getElementById('bars7');if(!s)return;const Z=105,K=2.2,W=22;
+  el('line',{x1:20,y1:Z,x2:630,y2:Z,stroke:'#0d0d0d','stroke-width':1.5},s);
+  for(let n=1;n<=26;n++){const v=41-2*n,x=20+(n-1)*23.4,h=Math.abs(v)*K,pos=v>0;
+    el('rect',{x:x,y:pos?Z-h:Z,width:W-4,height:Math.max(h,1.5),fill:n===20?'#1f7a4d':(pos?'#e8c874':'#f1b8b2'),stroke:n===20||n===21?'#0d0d0d':'none','stroke-width':1.5},s);
+    if(n%5===0||n===1||n===21)el('text',{x:x+(W-4)/2,y:pos?Z+16:Z-6,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,String(n));}
+  el('text',{x:20+19*23.4+9,y:Z-14,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#1f7a4d'},s,'a₂₀ > 0');
+  el('text',{x:20+20*23.4+9,y:Z+30,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#b3261e'},s,'a₂₁ < 0');
+  el('text',{x:150,y:24,'font-size':13,'font-weight':700,fill:'#0d0d0d'},s,'positivos: a soma cresce');
+  el('text',{x:470,y:196,'font-size':13,'font-weight':700,fill:'#b3261e','text-anchor':'middle'},s,'negativos: a soma cai');
+})();
+})();
+</script>
+</body>
+</html>

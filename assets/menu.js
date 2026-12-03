@@ -5,7 +5,17 @@
    ========================================================= */
 window.MATERIAS = [
   {
-    pasta: 'pg-aprofundamento',          // nome da pasta
+    pasta: 'pa-aprofundamento',
+    aba: 'PA · Aprofundamento',
+    titulo: 'Progressão Aritmética',
+    nivel: 'Aprofundamento',
+    desc: 'Termo do meio, soma de PA, polígonos, contagem de múltiplos, soma máxima e PA de 2ª ordem.',
+    bancas: 'EFOMM · EsPCEx · AFA · ITA · IME',
+    questoes: 10,
+    chave: 'pa-aprof-respostas'
+  },
+  {
+    pasta: 'pg-aprofundamento',         // nome da pasta
     aba: 'PG · Aprofundamento',           // texto da aba
     titulo: 'Progressão Geométrica',
     nivel: 'Aprofundamento',
