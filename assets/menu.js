@@ -12,9 +12,24 @@ window.MATERIAS = [
     desc: 'Recorrências, log de PG, produto, somas em blocos e equidistantes.',
     bancas: 'AFA · EFOMM · EN · ITA',
     questoes: 10,
-    chave: 'pg-aprof-respostas'           // onde a página salva as respostas
+    chave: 'pg-aprof-respostas',          // onde a página salva as respostas
+    libera: '2026-12-05T11:00:00-03:00'   // bloqueada até aqui (horário de Brasília). Apague a linha para liberar sempre.
   }
 ];
+
+/* bloqueio por data: true enquanto a matéria ainda não foi liberada */
+window.bloqueada = function (m) { return !!m.libera && Date.now() < new Date(m.libera).getTime(); };
+window.contagem = function (ms) {
+  var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
+      mi = Math.floor(s % 3600 / 60), se = s % 60, p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return { d: d, h: p(h), m: p(mi), s: p(se), curto: (d ? d + 'd ' : '') + p(h) + 'h ' + p(mi) + 'min' };
+};
+window.dataLibera = function (m) {
+  var dias = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  var t = new Date(new Date(m.libera).getTime() - 3 * 3600e3);            // em horário de Brasília
+  var dd = ('0' + t.getUTCDate()).slice(-2), mm = ('0' + (t.getUTCMonth() + 1)).slice(-2);
+  return dias[t.getUTCDay()] + ', ' + dd + '/' + mm + ', às ' + t.getUTCHours() + 'h';
+};
 
 (function () {
   var me = document.currentScript;
@@ -36,6 +51,20 @@ window.MATERIAS = [
   + '.tabs button{flex:0 0 auto;align-self:center;width:38px;height:38px;border:1px solid #444;border-radius:4px;background:transparent;color:#e8c874;font-size:17px;cursor:pointer}'
   + '.tabs button:hover{border-color:#c9a24a}'
   + '.tabs :focus-visible{outline:3px solid #c9a24a;outline-offset:-3px}'
+  + '.tabs a .lk{font-size:12px}'
+  + 'html.locked body>*:not(.tabs):not(#lock){display:none!important}'
+  + '#lock{min-height:calc(100vh - 47px);display:flex;align-items:center;justify-content:center;padding:32px 18px;text-align:center;color:#fff;'
+  + 'background:radial-gradient(700px 300px at 50% 0%,rgba(232,200,116,.16),transparent 70%),linear-gradient(180deg,#151410,#0d0d0d);font-family:Barlow,system-ui,sans-serif}'
+  + '#lock .bx{max-width:520px}'
+  + '#lock img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}'
+  + '#lock .ey{display:inline-block;margin-top:18px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:#e8c874;padding:4px 11px;border-radius:2px}'
+  + '#lock h1{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(30px,7vw,46px);line-height:1.05;margin:12px 0 6px;letter-spacing:.6px}'
+  + '#lock p{color:#d9d2c0;margin:8px 0 0}'
+  + '#lock .cd{display:flex;justify-content:center;gap:10px;margin:26px 0 8px}'
+  + '#lock .cd div{min-width:70px;padding:12px 6px 8px;border:1px solid rgba(232,200,116,.4);background:rgba(255,255,255,.04);border-radius:4px}'
+  + '#lock .cd b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1;color:#e8c874;font-variant-numeric:tabular-nums}'
+  + '#lock .cd span{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#bfb69f}'
+  + '@media (max-width:400px){#lock .cd{gap:6px}#lock .cd div{min-width:62px}#lock .cd b{font-size:32px}}'
   + '@media print{.tabs{display:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -50,11 +79,36 @@ window.MATERIAS = [
     var url = root + m.pasta + '/';
     var cls = (here === url ? 'on ' : '') + (feitas(m) >= m.questoes ? 'done' : '');
     html += '<a href="' + url + '" class="' + cls + '"' + (here === url ? ' aria-current="page"' : '') + '>'
-      + '<span class="dot" title="lista concluída"></span>' + m.aba + '</a>';
+      + '<span class="dot" title="lista concluída"></span>' + (bloqueada(m) ? '<span class="lk" data-lk="' + m.pasta + '">🔒</span>' : '') + m.aba + '</a>';
   });
   html += '<span class="sp"></span><button type="button" id="themeTab" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro">◐</button></div>';
   nav.innerHTML = html;
   document.body.insertBefore(nav, document.body.firstChild);
+
+  /* matéria bloqueada: esconde o conteúdo e mostra a contagem até a liberação */
+  var atual = MATERIAS.filter(function (m) { return here === root + m.pasta + '/'; })[0];
+  if (atual && bloqueada(atual)) {
+    document.documentElement.classList.add('locked');
+    var lk = document.createElement('section'); lk.id = 'lock';
+    lk.innerHTML = '<div class="bx"><img src="' + root + 'assets/logo.png" alt="Você Sargento"><br>'
+      + '<span class="ey">🔒 Gabarito bloqueado</span><h1>' + atual.titulo + '</h1>'
+      + '<p>Este gabarito será liberado <b>' + dataLibera(atual) + '</b> (horário de Brasília), depois da aula.</p>'
+      + '<div class="cd" aria-live="polite"><div><b id="cdD">0</b><span>dias</span></div><div><b id="cdH">00</b><span>horas</span></div>'
+      + '<div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>seg</span></div></div>'
+      + '<p>Até lá, resolva a lista no papel. Quando liberar, esta página abre sozinha.</p></div>';
+    nav.after(lk);
+    var alvo = new Date(atual.libera).getTime();
+    var tick = function () {
+      var c = contagem(alvo - Date.now());
+      document.getElementById('cdD').textContent = c.d; document.getElementById('cdH').textContent = c.h;
+      document.getElementById('cdM').textContent = c.m; document.getElementById('cdS').textContent = c.s;
+      if (Date.now() >= alvo) {
+        clearInterval(iv); lk.remove(); document.documentElement.classList.remove('locked');
+        var i = nav.querySelector('[data-lk="' + atual.pasta + '"]'); if (i) i.remove();
+      }
+    };
+    var iv = setInterval(tick, 1000); tick();
+  }
 
   /* deixa a aba atual visível no celular */
   var on = nav.querySelector('a.on');
