@@ -5,6 +5,16 @@
    ========================================================= */
 window.MATERIAS = [
   {
+    "pasta": "injetora-aprofundamento",
+    "aba": "Injetora",
+    "titulo": "Injetora, Sobrejetora e Bijetora",
+    "nivel": "Aprofundamento",
+    "desc": "Classificar funções por tabela e gráfico, restrições bijetoras, contagem e funções por partes.",
+    "bancas": "EsPCEx · treino",
+    "questoes": 9,
+    "chave": "inj-aprof-respostas"
+  },
+  {
     "pasta": "inversa-aprofundamento",
     "aba": "Inversa",
     "titulo": "Função Inversa",

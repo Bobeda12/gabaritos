@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Injetora, Sobrejetora e Bijetora – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Injetora, Sobrejetora e Bijetora (aprofundamento): tabelas, gráficos, restrições, contagem de funções, funções por partes e bijeção entre ℤ e ℕ.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Injetora, Sobrejetora e Bijetora – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="Gabarito comentado da lista de Injetora, Sobrejetora e Bijetora (aprofundamento): tabelas, gráficos, restrições, contagem de funções, funções por partes e bijeção entre ℤ e ℕ.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.figimg{height:auto;background:#fff;padding:8px;border:1px solid var(--line);border-radius:4px}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Injetora, Sobrejetora e Bijetora</h1>
+    <ul class="meta">
+      <li><b>9</b> questões</li>
+      <li>EsPCEx · treino</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit Injetora</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>Tabelas de f e g</b><small>classificar f, g e g ∘ f</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>f(f(3x − 5)) = 9</b><small>injetora “cancela” f</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>A com 5, B com 4</b><small>casa dos pombos</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>Restrição pelo gráfico</b><small>teste da reta horizontal</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>f(x) = ax + b bijetora</b><small>crescente ou decrescente</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>Bijeção sem ponto fixo</b><small>completar a tabela</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>Funções não injetoras</b><small>EsPCEx 2016 · total − injetoras</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>Função por partes com k</b><small>sobreposição × buraco</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex9"><span class="n">9</span><span><b>Bijeção de ℤ em ℕ</b><small>pares e ímpares</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit Injetora (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>Injetora</h4><span class="f">x₁ ≠ x₂ ⇒ f(x₁) ≠ f(x₂)</span><p>Elementos diferentes têm imagens diferentes. No gráfico: toda reta horizontal corta no máximo uma vez. Questões 1, 2, 4 e 8.</p><p class="exm"><b>Ex.:</b> f(x) = x² em ℝ não é injetora: f(−2) = f(2) = 4.</p></div>
+  <div class="tool"><h4>Sobrejetora</h4><span class="f">Im(f) = contradomínio</span><p>Todo elemento do contradomínio é atingido. Depende do contradomínio escolhido! Questões 1, 4, 5 e 8.</p><p class="exm"><b>Ex.:</b> f(x) = x² de ℝ em [0, +∞[ é sobrejetora; de ℝ em ℝ não é (−1 nunca aparece).</p></div>
+  <div class="tool"><h4>Bijetora</h4><span class="f">injetora e sobrejetora</span><p>Cada elemento do contradomínio é imagem de exatamente um. Só bijetoras têm inversa. Questões 4, 5, 6 e 9.</p><p class="exm"><b>Ex.:</b> f(x) = 2x + 1 de ℝ em ℝ: cada y vem de x = (y − 1)/2.</p></div>
+  <div class="tool"><h4>Contagem (finitos)</h4><span class="f">injetora exige #A ≤ #B; sobrejetora exige #A ≥ #B</span><p>Casa dos pombos: 5 pombos em 4 casas, alguma casa fica com dois. Questão 3.</p><p class="exm"><b>Ex.:</b> De {1, 2, 3} em {a, b} não existe injetora; sempre dois números “dividem” a mesma letra.</p></div>
+  <div class="tool"><h4>Quantas funções</h4><span class="f">total = #B<sup>#A</sup>  ·  injetoras = #B·(#B − 1)·…</span><p>Cada elemento de A escolhe uma imagem. Injetora: cada escolha tira uma opção. Questão 7.</p><p class="exm"><b>Ex.:</b> De {1, 2} em {a, b, c}: 3² = 9 funções, 3·2 = 6 injetoras.</p></div>
+  <div class="tool"><h4>Cancelar f</h4><span class="f">f injetora: f(a) = f(b) ⇒ a = b</span><p>Permite “tirar o f” dos dois lados de uma igualdade. Questão 2.</p><p class="exm"><b>Ex.:</b> f injetora com f(2) = 7: f(x + 1) = 7 ⇒ x + 1 = 2 ⇒ x = 1.</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 9</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="d">
+  <header><span class="num">1</span><h3>Tabelas de f e g</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sejam A = {1, 2}, B = {1, 2, 3} e C = {1, 2}. As funções f: A → B e g: B → C são dadas pelas tabelas:<div class="scroll"><table class="t"><tr><th>x</th><th>1</th><th>2</th></tr><tr><td>f(x)</td><td>3</td><td>1</td></tr></table></div><div class="scroll"><table class="t"><tr><th>x</th><th>1</th><th>2</th><th>3</th></tr><tr><td>g(x)</td><td>2</td><td>2</td><td>1</td></tr></table></div>Analise as afirmativas:<br>I. A função g ∘ f: A → C é bijetora.<br>II. A função f é sobrejetora.<br>III. A função g é injetora.<br>IV. A função g é sobrejetora.<br>Estão corretas:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">apenas I.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">apenas I e II.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">apenas II e III.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">apenas I e IV.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">apenas I, II e IV.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quais afirmativas são verdadeiras.</p>
+      <div class="box idea"><b>Ideia:</b> para cada função, olhe a linha das imagens: tem repetição? (então não é injetora). Falta algum elemento do contradomínio? (então não é sobrejetora).</div>
+      <div class="box exm"><b>Exemplo menor:</b> h: {1, 2, 3} → {a, b} com h(1) = a, h(2) = a, h(3) = b. Repete a ⇒ não injetora. Atinge a e b ⇒ sobrejetora.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>g ∘ f: (g ∘ f)(1) = g(3) = 1 e (g ∘ f)(2) = g(1) = 2. Imagens 1 e 2, sem repetição, cobrindo C ⇒ bijetora. I ✔.</li>
+        <li>f: imagens {3, 1}; o 2 de B não é atingido. II ✘.</li>
+        <li>g: g(1) = g(2) = 2. III ✘.</li>
+        <li>g: imagens {2, 1} = C. IV ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) apenas I e IV</span></div>
+      <div class="box trap"><b>Onde erram:</b> achar que g ∘ f não pode ser bijetora porque g não é injetora. A composta só usa g em 3 e 1 (as imagens de f), e ali g não repete.</div>
+      <div class="box bizu"><b>Bizu:</b> monte a tabela da composta antes de classificar. Classificar g ∘ f pelas propriedades de f e g sozinhas engana.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="c">
+  <header><span class="num">2</span><h3>f(f(3x − 5)) = 9</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja f: ℝ → ℝ uma função injetora tal que f(1) = 4 e f(4) = 9. O valor de x que satisfaz f(f(3x − 5)) = 9 é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">1</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">3</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">2</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">14/3</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">não é possível determinar, pois a lei de f não foi dada.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O x que torna verdadeira a igualdade.</p>
+      <div class="box idea"><b>Ideia:</b> como f é injetora, f(a) = f(b) obriga a = b. Use isso para “descascar” um f de cada vez, de fora para dentro.</div>
+      <div class="box exm"><b>Exemplo menor:</b> g injetora com g(5) = 0: g(2x) = 0 ⇒ g(2x) = g(5) ⇒ 2x = 5 ⇒ x = 5/2.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>f(f(3x − 5)) = 9 = f(4) ⇒ f(3x − 5) = 4 (injetora).</li>
+        <li>f(3x − 5) = 4 = f(1) ⇒ 3x − 5 = 1 ⇒ x = <b>2</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) 2</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar E: a lei de f não é necessária, só os dois valores dados e a injetividade.</div>
+      <div class="box bizu"><b>Bizu:</b> injetora = pode cancelar f. Se a função não fosse injetora, f(a) = f(b) não diria nada sobre a e b.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="e">
+  <header><span class="num">3</span><h3>A com 5, B com 4</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sejam A = {1, 2, 3, 4, 5} e B = {6, 7, 8, 9}. Analise as afirmativas:<br>I. Existe uma função f: A → B injetora.<br>II. Para qualquer função f: A → B, existem dois elementos distintos de A com a mesma imagem.<br>III. Existe uma função g: B → A sobrejetora.<br>IV. Existe uma função g: B → A injetora.<br>Estão corretas:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">apenas IV.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">apenas I e III.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">apenas I e IV.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">apenas II e III.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">apenas II e IV.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quais afirmativas são verdadeiras.</p>
+      <div class="box idea"><b>Ideia:</b> só importa o tamanho dos conjuntos. Ir do maior (5) para o menor (4): alguém repete. Ir do menor para o maior: não dá para cobrir tudo.</div>
+      <div class="box exm"><b>Exemplo menor:</b> 3 alunos e 2 cadeiras: dois sentam juntos (não injetora). 2 alunos e 3 cadeiras: uma cadeira fica vazia (não sobrejetora).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>I. 5 elementos em 4 imagens: alguma imagem se repete. Não existe injetora ✘.</li>
+        <li>II. É exatamente a casa dos pombos ✔.</li>
+        <li>III. B tem 4 elementos e só gera até 4 imagens; não cobre os 5 de A ✘.</li>
+        <li>IV. Basta g(6) = 1, g(7) = 2, g(8) = 3, g(9) = 4 ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">E) apenas II e IV</span></div>
+      <div class="box trap"><b>Onde erram:</b> confundir as direções: de A (5) para B (4) é que falha a injetora; de B para A é que falha a sobrejetora.</div>
+      <div class="box bizu"><b>Bizu:</b> conjuntos finitos: injetora precisa #domínio ≤ #contradomínio; sobrejetora precisa #domínio ≥ #contradomínio; bijetora, tamanhos iguais.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="d">
+  <header><span class="num">4</span><h3>Restrição pelo gráfico</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O gráfico abaixo representa uma função f definida no intervalo [0, 8], formado por segmentos de reta.<div class="fig"><img class="figimg" src="q4.png" alt="Gráfico de f com pontos 0 1, 2 5, 4 3, 6 6 e 8 0" loading="lazy" style="max-width:min(100%,380px)"></div>Em qual das alternativas a restrição de f indicada é uma função bijetora?</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">f: [0, 4] → [1, 5]</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">f: [0, 2] → [1, 6]</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">f: [2, 6] → [3, 6]</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">f: [6, 8] → [0, 6]</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">f: [6, 8] → [0, 5]</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A restrição que é injetora e sobrejetora.</p>
+      <div class="box idea"><b>Ideia:</b> leia os pontos: (0, 1), (2, 5), (4, 3), (6, 6), (8, 0). Injetora no trecho: o gráfico só sobe ou só desce. Sobrejetora: os valores do trecho cobrem exatamente o contradomínio.</div>
+      <div class="box exm"><b>Exemplo menor:</b> em [0, 2], f sobe de 1 a 5: é bijetora de [0, 2] em [1, 5]. Mas de [0, 2] em [1, 6] não é, porque 6 nunca é atingido.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>a) Em [0, 4] f sobe até 5 e desce até 3: valores entre 3 e 5 repetem ✘.</li>
+        <li>b) Em [0, 2] f só sobe (injetora), mas a imagem é [1, 5], não [1, 6] ✘.</li>
+        <li>c) Em [2, 6] desce de 5 a 3 e sobe a 6: repete valores entre 3 e 5 ✘.</li>
+        <li>d) Em [6, 8] f só desce, de 6 até 0: imagem exatamente [0, 6] ✔.</li>
+        <li>e) Mesmo trecho, mas 6 está fora de [0, 5]: f(6) = 6 sairia do contradomínio, então nem é função assim ✘.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) f: [6, 8] → [0, 6]</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar B porque o trecho é crescente: esquecer de conferir se a imagem bate com o contradomínio.</div>
+      <div class="box bizu"><b>Bizu:</b> bijetora em gráfico: monótona no trecho (injetora) e imagem = contradomínio (sobrejetora). Confira as duas coisas.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="c">
+  <header><span class="num">5</span><h3>f(x) = ax + b bijetora</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A função f: [0, 2] → [1, 5], dada por f(x) = ax + b, com a e b reais, é bijetora. Os possíveis valores de a são:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">apenas 2.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">apenas −2.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">2 ou −2.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">1/2 ou −1/2.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">apenas 4.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os valores possíveis da inclinação a.</p>
+      <div class="box idea"><b>Ideia:</b> uma reta bijetora de [0, 2] em [1, 5] liga as pontas: ou (0, 1) com (2, 5) (crescente), ou (0, 5) com (2, 1) (decrescente).</div>
+      <div class="box exm"><b>Exemplo menor:</b> g: [0, 1] → [0, 3] afim bijetora: g(x) = 3x (de 0 a 3) ou g(x) = 3 − 3x (de 3 a 0). a = 3 ou −3.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Crescente: f(0) = 1 e f(2) = 5 ⇒ a = (5 − 1)/2 = 2, b = 1.</li>
+        <li>Decrescente: f(0) = 5 e f(2) = 1 ⇒ a = (1 − 5)/2 = −2, b = 5.</li>
+        <li>Logo a = <b>2 ou −2</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) 2 ou −2</span></div>
+      <div class="box trap"><b>Onde erram:</b> só considerar a reta crescente e marcar A.</div>
+      <div class="box bizu"><b>Bizu:</b> afim bijetora entre intervalos: as pontas do domínio vão nas pontas do contradomínio, em qualquer das duas ordens.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="a">
+  <header><span class="num">6</span><h3>Bijeção sem ponto fixo</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja A = {1, 2, 3, 4, 5} e seja f: A → A uma função bijetora tal que f(x) ≠ x para todo x ∈ A. Sabe-se que f(1) = 3, f(3) = 5 e f(f(2)) = 2. O valor de f(5) é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">1</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">2</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">3</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">4</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">5</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O valor de f(5).</p>
+      <div class="box idea"><b>Ideia:</b> bijetora em conjunto finito: cada número de 1 a 5 aparece exatamente uma vez como imagem. Monte a tabela e veja o que sobra.</div>
+      <div class="box exm"><b>Exemplo menor:</b> B = {1, 2, 3}, bijetora sem ponto fixo, f(1) = 2: sobram imagens {1, 3} para 2 e 3; f(3) ≠ 3 ⇒ f(3) = 1 e f(2) = 3.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Imagens já usadas: 3 e 5. Sobram 1, 2, 4 para f(2), f(4), f(5).</li>
+        <li>f(2) ≠ 2. Se f(2) = 1, então f(f(2)) = f(1) = 3 ≠ 2 ✘. Logo f(2) = 4.</li>
+        <li>f(f(2)) = f(4) = 2 ✔. Sobra f(5) = <b>1</b>.</li>
+        <li>Tabela final: 1→3, 2→4, 3→5, 4→2, 5→1. Sem ponto fixo e sem repetição ✔.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>f(x)</td><td>3</td><td>4</td><td>5</td><td>2</td><td>1</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">A) 1</span></div>
+      <div class="box trap"><b>Onde erram:</b> testar f(2) = 1 e não conferir a condição f(f(2)) = 2.</div>
+      <div class="box bizu"><b>Bizu:</b> bijeção de um conjunto finito nele mesmo é uma “troca de lugares”: cada valor sai uma vez e entra uma vez.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="b">
+  <header><span class="num">7</span><h3>Funções não injetoras</h3><span class="src">EsPCEx 2016 · adaptada</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere os conjuntos A = {1, 3, 5} e B = {2, 4, 6, 8}. O número de funções de A em B que não são injetoras é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">24</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">40</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">36</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">60</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">64</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantas funções de A em B repetem alguma imagem.</p>
+      <div class="box idea"><b>Ideia:</b> contar “não injetoras” direto é chato. Conte <b>todas</b> as funções e tire as injetoras.</div>
+      <div class="box exm"><b>Exemplo menor:</b> De {1, 2} em {a, b, c}: total 3·3 = 9; injetoras 3·2 = 6; não injetoras 3 (aa, bb, cc).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Total: cada elemento de A escolhe 1 de 4 imagens ⇒ 4·4·4 = 64.</li>
+        <li>Injetoras: 4 escolhas para f(1), 3 para f(3), 2 para f(5) ⇒ 24.</li>
+        <li>Não injetoras: 64 − 24 = <b>40</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">B) 40</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 24 (são as injetoras) ou 64 (são todas).</div>
+      <div class="box bizu"><b>Bizu:</b> “quantas NÃO são” → total menos as que são. Funções de A em B: #B<sup>#A</sup>.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="a">
+  <header><span class="num">8</span><h3>Função por partes com k</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere a função f: ℝ → ℝ definida por f(x) = x + 3, se x &lt; 1, e f(x) = 2x + k, se x ≥ 1, em que k é uma constante real. Os valores de k para os quais f é injetora e os valores de k para os quais f é sobrejetora são, respectivamente:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">k ≥ 2 e k ≤ 2</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">k ≤ 2 e k ≥ 2</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">k &gt; 2 e k &lt; 2</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">k ≥ 4 e k ≤ 4</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">k = 2 e k = 2</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Para quais k f é injetora; para quais é sobrejetora.</p>
+      <div class="box idea"><b>Ideia:</b> os dois pedaços são crescentes. O primeiro cobre ]−∞, 4[ (chega perto de 4 sem atingir). O segundo cobre [2 + k, +∞[. Se os pedaços se sobrepõem, algum valor repete; se sobra um buraco, algum valor falta.</div>
+      <div class="box exm"><b>Exemplo menor:</b> k = 5: segundo pedaço começa em 7. Os valores de 4 a 7 ficam sem ninguém ⇒ não sobrejetora (mas injetora). k = 0: começa em 2; valores de 2 a 4 aparecem duas vezes ⇒ não injetora (mas sobrejetora).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Pedaço 1: x &lt; 1 ⇒ x + 3 &lt; 4. Imagem ]−∞, 4[.</li>
+        <li>Pedaço 2: x ≥ 1 ⇒ 2x + k ≥ 2 + k. Imagem [2 + k, +∞[.</li>
+        <li>Injetora: não pode haver sobreposição ⇒ 2 + k ≥ 4 ⇒ <b>k ≥ 2</b>.</li>
+        <li>Sobrejetora: não pode haver buraco ⇒ 2 + k ≤ 4 ⇒ <b>k ≤ 2</b>.</li>
+        <li>Com k = 2 as duas valem: f é bijetora.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 420 300" width="420" id="g8" role="img" aria-label="Gráfico da função por partes com k igual a 2, sem salto nem sobreposição"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">A) k ≥ 2 e k ≤ 2</span></div>
+      <div class="box trap"><b>Onde erram:</b> usar o valor 4 (onde termina o primeiro pedaço) como resposta e marcar D. A condição é sobre 2 + k, não sobre k.</div>
+      <div class="box bizu"><b>Bizu:</b> função por partes crescente: compare onde um pedaço termina com onde o outro começa. Sobrepôs, perde injetora; abriu buraco, perde sobrejetora.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 9 ============ -->
+<article class="ex" id="ex9" data-ans="c">
+  <header><span class="num">9</span><h3>Bijeção de ℤ em ℕ</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere ℕ = {0, 1, 2, 3, …} e a função f: ℤ → ℕ definida por f(n) = 2n, se n ≥ 0, e f(n) = −2n − 1, se n &lt; 0.<br>Analise as afirmativas:<br>I. f é injetora.<br>II. f é sobrejetora.<br>III. A função g: ℕ → ℤ, dada por g(n) = n, é injetora, mas não é sobrejetora.<br>IV. Como ℕ está contido em ℤ e ℕ ≠ ℤ, não existe função bijetora de ℤ em ℕ.<br>Estão corretas:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">apenas I.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">apenas I e II.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">apenas I, II e III.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">apenas II e IV.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">I, II, III e IV.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quais afirmativas são verdadeiras.</p>
+      <div class="box idea"><b>Ideia:</b> faça uma tabela: os n ≥ 0 vão para os pares (0, 2, 4, …) e os n &lt; 0 vão para os ímpares (1, 3, 5, …). Cada natural aparece uma única vez.</div>
+      <div class="box exm"><b>Exemplo menor:</b> n = 3 ⇒ 6; n = −3 ⇒ 5; n = −1 ⇒ 1; n = 0 ⇒ 0. Para chegar em 7: ímpar, vem de −2n − 1 = 7 ⇒ n = −4.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>I. Dentro de cada parte f é injetora, e uma parte dá pares enquanto a outra dá ímpares: nunca coincidem ✔.</li>
+        <li>II. Natural par m vem de n = m/2 ≥ 0; ímpar m vem de n = −(m + 1)/2 &lt; 0 ✔.</li>
+        <li>III. g(n) = n é injetora, mas nenhum natural vai em −1 ✔.</li>
+        <li>IV. A própria f é uma bijeção de ℤ em ℕ ✘. Com conjuntos infinitos, “estar contido” não impede bijeção.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>n</th><th>… −3</th><th>−2</th><th>−1</th><th>0</th><th>1</th><th>2</th><th>3 …</th></tr><tr><td>f(n)</td><td>… 5</td><td>3</td><td>1</td><td>0</td><td>2</td><td>4</td><td>6 …</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">C) apenas I, II e III</span></div>
+      <div class="box trap"><b>Onde erram:</b> aceitar a IV usando a intuição dos conjuntos finitos (“ℕ é menor que ℤ”). A questão mostra justamente o contrário.</div>
+      <div class="box bizu"><b>Bizu:</b> para provar sobrejetora, pegue um elemento qualquer do contradomínio e mostre de onde ele vem. Separar pares e ímpares é o truque clássico para ℤ e ℕ.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>D</td><td>g ∘ f: 1 → 1, 2 → 2 (bijetora); g atinge todo C.</td></tr>
+  <tr><td>2</td><td>C</td><td>Injetora cancela f: f(3x − 5) = 4 = f(1).</td></tr>
+  <tr><td>3</td><td>E</td><td>Casa dos pombos: de 5 em 4 repete; de 4 em 5 dá injetora.</td></tr>
+  <tr><td>4</td><td>D</td><td>Em [6, 8] f desce de 6 a 0: bijetora em [0, 6].</td></tr>
+  <tr><td>5</td><td>C</td><td>Reta ligando as pontas, subindo ou descendo: a = ±2.</td></tr>
+  <tr><td>6</td><td>A</td><td>Sobram 1, 2, 4; f(2) = 4, f(4) = 2, f(5) = 1.</td></tr>
+  <tr><td>7</td><td>B</td><td>4³ − 4·3·2 = 64 − 24 = 40.</td></tr>
+  <tr><td>8</td><td>A</td><td>Começo do 2º pedaço (2 + k) contra o fim do 1º (4).</td></tr>
+  <tr><td>9</td><td>C</td><td>Pares ← n ≥ 0, ímpares ← n &lt; 0: f é bijeção.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Injetora, Sobrejetora e Bijetora – Aprofundamento<br>A questão 7 é adaptada da EsPCEx 2016; as demais são questões de treino.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='inj-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 9/9.</b> Agora tente explicar a questão 9 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+
+/* plot(svg, {xmin,xmax,ymin,ymax}, [ {f, cor, w, dash} ], extras) — desenha eixos e curvas */
+function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2],H=+s.getAttribute('viewBox').split(' ')[3],P=28;
+  const X=x=>P+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*P),Y=y=>H-P-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*P);
+  for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)el('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),stroke:'#eadfc6','stroke-width':1},s);
+  for(let y=Math.ceil(o.ymin);y<=o.ymax;y++)el('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),stroke:'#eadfc6','stroke-width':1},s);
+  el('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('text',{x:X(o.xmax)-4,y:Y(0)-6,'text-anchor':'end','font-size':12,fill:'#6b6b6b'},s,'x');
+  el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
+  (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
+  (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
+  const cid='clip'+s.id;const cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X(o.xmin),y:Y(o.ymax),width:X(o.xmax)-X(o.xmin),height:Y(o.ymin)-Y(o.ymax)},cp);
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=600,R=(o.ymax-o.ymin)*3;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-R||y>o.ymax+R){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none','clip-path':'url(#'+cid+')'},s);
+    if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
+  (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
+    if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});
+  return {X,Y};}
+
+(function(){const s=document.getElementById('g8');if(!s)return;
+  const o={xmin:-3,xmax:4,ymin:-1,ymax:10,ticks:[[1,'1']],yticks:[[4,'4']]};
+  const g=plot(s,o,[{f:x=>x+3,cor:'#1d4f91',de:-3,ate:1,rot:[-2.6,1.6,'x + 3']},{f:x=>2*x+2,cor:'#a67c1f',de:1,ate:4,rot:[2.6,8.8,'2x + 2']}],[[1,4,'(1, 4)','#1f7a4d']]);
+  el('text',{x:g.X(-2.8),y:g.Y(8.8),'font-size':12,'font-weight':700,fill:'#1f7a4d'},s,'k = 2: emenda certinha');
+})();
+
+})();
+</script>
+</body>
+</html>
