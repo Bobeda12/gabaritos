@@ -1,5 +1,15 @@
 [
   {
+    "pasta": "inicio-funcoes-aprofundamento",
+    "aba": "Funções",
+    "titulo": "Início de Funções",
+    "nivel": "Aprofundamento",
+    "desc": "Leitura de gráficos, domínio, função afim em problemas, equações funcionais e recorrências periódicas.",
+    "bancas": "AFA · EsPCEx · EFOMM · EPCAR",
+    "questoes": 10,
+    "chave": "ini-aprof-respostas"
+  },
+  {
     "pasta": "composta-aprofundamento",
     "aba": "Composta",
     "titulo": "Função Composta",
