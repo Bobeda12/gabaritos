@@ -5,6 +5,16 @@
    ========================================================= */
 window.MATERIAS = [
   {
+    "pasta": "quadratica-aprofundamento",
+    "aba": "Quadrática",
+    "titulo": "Função Quadrática",
+    "nivel": "Aprofundamento",
+    "desc": "Sinais dos coeficientes, vértice, imagem em intervalo, posição das raízes, reta × parábola e função por partes.",
+    "bancas": "EEAR · AFA · CN · EN · EsPCEx",
+    "questoes": 10,
+    "chave": "quad-aprof-respostas"
+  },
+  {
     "pasta": "exponencial-aprofundamento",
     "aba": "Exponencial",
     "titulo": "Função Exponencial",

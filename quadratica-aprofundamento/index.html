@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Função Quadrática – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Função Quadrática (aprofundamento): sinais dos coeficientes, vértice, imagem em intervalo, posição das raízes, reta x parábola e funções por partes.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Função Quadrática – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="Gabarito comentado da lista de Função Quadrática (aprofundamento): sinais dos coeficientes, vértice, imagem em intervalo, posição das raízes, reta x parábola e funções por partes.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.figimg{height:auto;background:#fff;padding:8px;border:1px solid var(--line);border-radius:4px}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Função Quadrática</h1>
+    <ul class="meta">
+      <li><b>10</b> questões</li>
+      <li>EEAR · AFA · CN · EN · EsPCEx</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit Quadrática</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a><a href="#ex10">10</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>Sinais de a, b e c</b><small>EEAR 2018 (adaptada) · f(1) e f(−1) pelo gráfico</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>Raízes opostas</b><small>AFA 2012 · vértice no eixo y</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>Losango na parábola</b><small>Colégio Naval 2020 · simetria + vértice</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>Reta corta a parábola</b><small>Colégio Naval 2026 · distância entre raízes</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Imagem em intervalos</b><small>o vértice está dentro ou fora?</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>Positiva para todo x</b><small>a &gt; 0 e Δ &lt; 0 · não esqueça m = 1</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>Raízes de lados opostos do 1</b><small>Colégio Naval 2019 · a·f(1) &lt; 0</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>Lugar dos vértices</b><small>Escola Naval 2018 · eliminar o parâmetro</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex9"><span class="n">9</span><span><b>f e sua inversa</b><small>EsPCEx 2021 · crescente ⇒ encontro na reta y = x</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex10"><span class="n">10</span><span><b>Função por partes</b><small>EsPCEx 2026 · ler o gráfico e montar as peças</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit Quadrática (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>Forma geral e sinais</h4><span class="f">f(x) = ax<sup>2</sup> + bx + c</span><p>a &gt; 0: concavidade para cima. c = f(0): onde corta o eixo y. Questões 1 e 6.</p><p class="exm"><b>Ex.:</b> f(x) = x² − 4x + 3 corta o eixo y em 3 e tem concavidade para cima.</p></div>
+  <div class="tool"><h4>Vértice</h4><span class="f">x<sub>v</sub> = −<span class="fr"><span>b</span><span>2a</span></span>, y<sub>v</sub> = −<span class="fr"><span>Δ</span><span>4a</span></span></span><p>O vértice é o ponto de mínimo (a &gt; 0) ou máximo (a &lt; 0). Questões 2, 3, 5 e 8.</p><p class="exm"><b>Ex.:</b> x² − 4x + 3: x<sub>v</sub> = 2, y<sub>v</sub> = 4 − 8 + 3 = −1.</p></div>
+  <div class="tool"><h4>Soma e produto</h4><span class="f">x₁ + x₂ = −<span class="fr"><span>b</span><span>a</span></span>, x₁·x₂ = <span class="fr"><span>c</span><span>a</span></span></span><p>Raízes opostas ⇒ soma 0 ⇒ b = 0. Questões 1, 2 e 4.</p><p class="exm"><b>Ex.:</b> x² − 5x + 6: soma 5, produto 6 ⇒ raízes 2 e 3.</p></div>
+  <div class="tool"><h4>Distância entre raízes</h4><span class="f">|x₁ − x₂| = <span class="fr"><span>√Δ</span><span>|a|</span></span></span><p>Ou (x₁ − x₂)² = (x₁ + x₂)² − 4x₁x₂. Questão 4.</p><p class="exm"><b>Ex.:</b> x² − 6x + 8: (x₁ − x₂)² = 36 − 32 = 4 ⇒ distância 2 (raízes 2 e 4).</p></div>
+  <div class="tool"><h4>Sinal para todo x</h4><span class="f">f(x) &gt; 0 ∀x ⇔ a &gt; 0 e Δ &lt; 0</span><p>Se o coeficiente de x² pode zerar, teste esse caso separado. Questão 6.</p><p class="exm"><b>Ex.:</b> x² + 2x + 5: a = 1 &gt; 0 e Δ = 4 − 20 &lt; 0 ⇒ sempre positiva.</p></div>
+  <div class="tool"><h4>Número entre as raízes</h4><span class="f">x₁ &lt; k &lt; x₂ ⇔ a·f(k) &lt; 0</span><p>Não precisa calcular as raízes: basta o sinal de a·f(k). Questão 7.</p><p class="exm"><b>Ex.:</b> x² − 5x + 4 (raízes 1 e 4): f(2) = −2 e a = 1 ⇒ a·f(2) &lt; 0 ⇒ 2 está entre as raízes ✔.</p></div>
+  <div class="tool"><h4>Imagem num intervalo</h4><span class="f">teste extremos + vértice (se estiver dentro)</span><p>O maior e o menor valor estão nas pontas do intervalo ou no vértice. Questão 5.</p><p class="exm"><b>Ex.:</b> x² em [−1, 2]: f(−1) = 1, f(2) = 4, vértice f(0) = 0 ⇒ imagem [0, 4].</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 10</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="c">
+  <header><span class="num">1</span><h3>Sinais de a, b e c</h3><span class="src">EEAR 2018 · adaptada</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A função f(x) = ax<sup>2</sup> + bx + c, cuja soma das raízes é 2, é representada graficamente por uma parábola com concavidade voltada para cima e que passa pelo ponto (0, −1).<br>Considere as afirmações:<br>I. b · c &gt; 0<br>II. a · b · c &lt; 0<br>III. a + b + c &lt; 0<br>IV. a − b + c &gt; 0<br>São necessariamente verdadeiras:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">apenas I.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">apenas I e II.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">apenas I e III.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">apenas II e IV.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">apenas I, III e IV.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quais afirmações valem para qualquer parábola com essas características.</p>
+      <div class="box idea"><b>Ideia:</b> traduza cada informação: concavidade para cima ⇒ a &gt; 0; passa por (0, −1) ⇒ c = −1; soma das raízes 2 ⇒ −b/a = 2 ⇒ b = −2a &lt; 0. E repare que a + b + c = f(1) e a − b + c = f(−1).</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x) = x² − 2x − 1 (a = 1): b·c = 2 &gt; 0 ✔; abc = 2 &gt; 0 (II falsa); f(1) = −2 &lt; 0 ✔; f(−1) = 2 &gt; 0. Mas com a = 0,1: f(−1) = 0,1 + 0,2 − 1 = −0,7 &lt; 0, então a IV nem sempre vale.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>a &gt; 0, c = −1, b = −2a &lt; 0.</li>
+        <li>I. b·c = (−2a)(−1) = 2a &gt; 0 ✔ sempre.</li>
+        <li>II. a·b·c = a·(−2a)·(−1) = 2a² &gt; 0 ⇒ “&lt; 0” é falsa.</li>
+        <li>III. a + b + c = f(1) = a − 2a − 1 = −a − 1 &lt; 0 ✔ sempre.</li>
+        <li>IV. a − b + c = f(−1) = 3a − 1: depende de a (positivo se a &gt; 1/3, negativo se a &lt; 1/3). Não é <b>necessariamente</b> verdadeira.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) apenas I e III</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar E por testar só com a = 1 (aí a IV dá certo). “Necessariamente” exige valer para <b>todo</b> a &gt; 0. Um contraexemplo (a = 0,1) derruba.</div>
+      <div class="box bizu"><b>Bizu:</b> a + b + c é f(1) e a − b + c é f(−1). Em questão de sinais, procure esses valores no gráfico.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="a">
+  <header><span class="num">2</span><h3>Raízes opostas</h3><span class="src">AFA 2012</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere f uma função quadrática de raízes reais e opostas. O gráfico de f intercepta o gráfico da função real g definida por g(x) = −2 em exatamente um ponto. Se f(√3) = 4 e D(f) = D(g) = ℝ, então, é INCORRETO afirmar que</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">f(x) − g(x) &gt; 0, ∀x ∈ ℝ</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">o produto das raízes de f é um número ímpar.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">a função real h definida por h(x) = g(x) − f(x) admite valor máximo.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">f é crescente ∀x ∈ [1, +∞[</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Descobrir f e achar a afirmação errada.</p>
+      <div class="box idea"><b>Ideia:</b> raízes opostas (r e −r) ⇒ soma 0 ⇒ b = 0 ⇒ f(x) = ax² + c, com vértice no eixo y. Encontrar a reta y = −2 em um único ponto significa que ela toca o vértice: c = −2.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x) = x² − 9: raízes 3 e −3 (opostas), vértice em (0, −9). A reta y = −9 toca a parábola só no vértice.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>f(x) = ax² + c (raízes opostas ⇒ b = 0).</li>
+        <li>Um único encontro com y = −2 ⇒ vértice em (0, −2) ⇒ c = −2.</li>
+        <li>f(√3) = 3a − 2 = 4 ⇒ a = 2 ⇒ f(x) = 2x² − 2 (raízes ±1).</li>
+        <li>A) f(x) − g(x) = 2x² − 2 + 2 = 2x² ≥ 0, mas em x = 0 vale <b>0</b>, não é &gt; 0. INCORRETA.</li>
+        <li>B) produto das raízes = 1·(−1) = −1: ímpar ✔.</li>
+        <li>C) h(x) = −2 − (2x² − 2) = −2x²: concavidade para baixo, máximo 0 ✔.</li>
+        <li>D) vértice em x = 0, a &gt; 0 ⇒ crescente para x ≥ 0, em particular em [1, +∞[ ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">A) é a incorreta</span></div>
+      <div class="box trap"><b>Onde erram:</b> não perceber que f − g = 2x² zera em x = 0: “maior ou igual” não é “maior”. Ou achar que −1 não é ímpar (ímpar inclui negativos).</div>
+      <div class="box bizu"><b>Bizu:</b> reta horizontal que toca a parábola em um só ponto passa pelo vértice: y<sub>v</sub> é o valor da reta.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="d">
+  <header><span class="num">3</span><h3>Losango na parábola</h3><span class="src">Colégio Naval 2020</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Observe a figura a seguir.<div class="fig"><img class="figimg" src="q3.png" alt="Parábola com losango ABCD inscrito" loading="lazy" style="max-width:min(100%,320px)"></div>Na figura, a parábola é a representação gráfica no plano cartesiano da função y = −x<sup>2</sup> + 14x − 33. Sabe-se, sobre o losango ABCD de diagonais AC e BD, com AC paralelo ao eixo de x e BD paralelo ao eixo de y, que o produto das abscissas dos vértices A e C é igual a 40 e que o vértice B é o ponto de ordenada máxima da função. É correto afirmar que a área do losango em unidades de área é igual a:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">72</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">64</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">60</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">54</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">48</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A área do losango (diagonal maior × diagonal menor ÷ 2).</p>
+      <div class="box idea"><b>Ideia:</b> A e C estão na parábola e na mesma altura, então são simétricos em relação ao eixo x = 7: as abscissas somam 14. Com produto 40, são 4 e 10. B é o vértice. Num losango as diagonais se cortam ao meio, e isso dá o D.</div>
+      <div class="box exm"><b>Exemplo menor:</b> losango com diagonais 6 e 4: área = 6·4/2 = 12 (são 4 triângulos retângulos de catetos 3 e 2, cada um com área 3).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Vértice: x<sub>v</sub> = 7, y<sub>v</sub> = −49 + 98 − 33 = 16 ⇒ B = (7, 16).</li>
+        <li>A e C: soma das abscissas 14 (simetria) e produto 40 ⇒ 4 e 10.</li>
+        <li>Altura de A e C: y(4) = −16 + 56 − 33 = 7. Então AC = 10 − 4 = 6, na altura y = 7.</li>
+        <li>Diagonais se cortam ao meio: centro (7, 7). B está 9 acima ⇒ D está 9 abaixo: D = (7, −2). BD = 18.</li>
+        <li>Área = (AC · BD)/2 = (6 · 18)/2 = <b>54</b>.</li>
+      </ol>
+      <h5>Visual com os valores</h5><figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 420 330" width="420" id="g3" role="img" aria-label="Parábola com losango de vértices A(4,7), B(7,16), C(10,7) e D(7,-2)"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">D) 54</span></div>
+      <div class="box trap"><b>Onde erram:</b> achar que D está no eixo x (a figura engana: D aparece perto do eixo). Com D = (7, 0), BD = 16 e a área daria 48 (alternativa E). Use a propriedade do losango: as diagonais se cortam no ponto médio.</div>
+      <div class="box bizu"><b>Bizu:</b> pontos da parábola na mesma altura são simétricos em relação ao eixo x = x<sub>v</sub>: a média das abscissas é x<sub>v</sub>.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="e">
+  <header><span class="num">4</span><h3>Reta corta a parábola</h3><span class="src">Colégio Naval 2026</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere a parábola P definida por y = x<sup>2</sup> − 4x + k e a reta R definida por y = 2x + 1. Sabe-se que a reta R intersecta a parábola P em dois pontos distintos A e B, cuja distância entre si é igual a 2√5. O valor do parâmetro k é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">5</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">6</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">7</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">8</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">9</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O k que deixa A e B a 2√5 de distância.</p>
+      <div class="box idea"><b>Ideia:</b> iguale as equações para achar as abscissas de A e B. Como os dois estão na reta de inclinação 2, a distância entre eles é |x₁ − x₂|·√(1 + 2²) = |x₁ − x₂|·√5.</div>
+      <div class="box exm"><b>Exemplo menor:</b> na reta y = 2x, os pontos x = 1 e x = 3 são (1, 2) e (3, 6): distância √(2² + 4²) = √20 = 2√5 = |3 − 1|·√5 ✔.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>x² − 4x + k = 2x + 1 ⇒ x² − 6x + (k − 1) = 0.</li>
+        <li>Distância: |x₁ − x₂|·√5 = 2√5 ⇒ |x₁ − x₂| = 2.</li>
+        <li>(x₁ − x₂)² = (x₁ + x₂)² − 4x₁x₂ = 36 − 4(k − 1) = 4 ⇒ k − 1 = 8 ⇒ k = <b>9</b>.</li>
+        <li>Conferindo: x² − 6x + 8 = 0 ⇒ x = 2 e 4 ⇒ A(2, 5) e B(4, 9) ⇒ distância √(4 + 16) = 2√5 ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">E) 9</span></div>
+      <div class="box trap"><b>Onde erram:</b> usar só a diferença das abscissas como distância (|x₁ − x₂| = 2√5), esquecendo que a reta é inclinada e os pontos também diferem em y.</div>
+      <div class="box bizu"><b>Bizu:</b> dois pontos numa reta de inclinação m: distância = |Δx|·√(1 + m²).</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="e">
+  <header><span class="num">5</span><h3>Imagem em intervalos</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja f(x) = x<sup>2</sup> − 6x + 5. Os conjuntos imagem de f restrita ao intervalo [−1, 2] e de f restrita ao intervalo [2, 5] são, respectivamente:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">[−4, 12] e [−4, 0]</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">[−3, 12] e [−3, 0]</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">[−4, 12] e [−3, 0]</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">[0, 12] e [−4, 0]</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">[−3, 12] e [−4, 0]</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os valores que f assume em cada intervalo.</p>
+      <div class="box idea"><b>Ideia:</b> o vértice é x = 3. No intervalo [−1, 2] ele está <b>fora</b> (f só desce ali), então basta olhar as pontas. Em [2, 5] ele está <b>dentro</b>, e o mínimo é o y do vértice.</div>
+      <div class="box exm"><b>Exemplo menor:</b> x² em [1, 3]: vértice (x = 0) fora ⇒ imagem [1, 9]. x² em [−1, 3]: vértice dentro ⇒ imagem [0, 9] (o mínimo é 0, no vértice).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Vértice: x<sub>v</sub> = 3, f(3) = 9 − 18 + 5 = −4.</li>
+        <li>[−1, 2] (à esquerda do vértice, f decrescente): f(−1) = 12, f(2) = −3 ⇒ <b>[−3, 12]</b>.</li>
+        <li>[2, 5] (contém o vértice): mínimo −4; nas pontas f(2) = −3 e f(5) = 0 ⇒ máximo 0 ⇒ <b>[−4, 0]</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>x</th><th>−1</th><th>2</th><th>3 (vértice)</th><th>5</th></tr><tr><td>f(x)</td><td>12</td><td>−3</td><td>−4</td><td>0</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">E) [−3, 12] e [−4, 0]</span></div>
+      <div class="box trap"><b>Onde erram:</b> usar o mínimo −4 no primeiro intervalo (alternativas A e C): o vértice x = 3 não está em [−1, 2]. Ou esquecer o vértice no segundo intervalo e responder [−3, 0].</div>
+      <div class="box bizu"><b>Bizu:</b> imagem em intervalo: calcule f nas duas pontas e, se o vértice estiver dentro, também nele. O menor e o maior desses números são as pontas da imagem.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="c">
+  <header><span class="num">6</span><h3>Positiva para todo x</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O conjunto dos valores reais de m para os quais (m − 1)x<sup>2</sup> − 2(m − 1)x + 3 &gt; 0 para todo x real é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">{m ∈ ℝ | 1 &lt; m &lt; 4}</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">{m ∈ ℝ | m &lt; 4}</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">{m ∈ ℝ | 1 ≤ m &lt; 4}</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">{m ∈ ℝ | m ≥ 1}</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">{m ∈ ℝ | 1 &lt; m ≤ 4}</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Para quais m a expressão é positiva para qualquer x.</p>
+      <div class="box idea"><b>Ideia:</b> se m ≠ 1 é uma parábola, que é sempre positiva quando a &gt; 0 e Δ &lt; 0. <b>Mas</b> se m = 1 o x² some e sobra 3 &gt; 0, que também vale para todo x.</div>
+      <div class="box exm"><b>Exemplo menor:</b> x² + 1 &gt; 0 para todo x (a &gt; 0, Δ = −4 &lt; 0). E a “expressão” 0x² + 0x + 3 = 3 também é sempre positiva.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Caso m = 1: a expressão vira 3 &gt; 0 ✔ para todo x.</li>
+        <li>Caso m ≠ 1: precisa de m − 1 &gt; 0 (concavidade para cima) e Δ &lt; 0.</li>
+        <li>Δ = 4(m − 1)² − 12(m − 1) = 4(m − 1)(m − 1 − 3) = 4(m − 1)(m − 4) &lt; 0 ⇒ 1 &lt; m &lt; 4.</li>
+        <li>Juntando os dois casos: <b>1 ≤ m &lt; 4</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) 1 ≤ m &lt; 4</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar A: resolveu só o caso “parábola” e esqueceu de testar m = 1, quando o coeficiente de x² zera.</div>
+      <div class="box bizu"><b>Bizu:</b> coeficiente de x² com parâmetro? Teste separado o valor que zera esse coeficiente.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="a">
+  <header><span class="num">7</span><h3>Raízes de lados opostos do 1</h3><span class="src">Colégio Naval 2019</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja y = mx<sup>2</sup> + (m − 1)x − 16 um trinômio do 2º grau na variável ‘x’ e com ‘m’ pertencente ao conjunto dos números reais. Sabendo-se que as raízes r<sub>1</sub> e r<sub>2</sub> de y são tais que r<sub>1</sub> &lt; 1 &lt; r<sub>2</sub>, a soma dos possíveis valores inteiros e distintos de ‘m’ é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">36</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">42</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">49</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">53</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">64</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os m inteiros que deixam o 1 entre as raízes, e a soma deles.</p>
+      <div class="box idea"><b>Ideia:</b> k está entre as raízes ⇔ a·f(k) &lt; 0. Se a &gt; 0, a parábola está abaixo do eixo entre as raízes; se a &lt; 0, acima. Nos dois casos, a e f(k) têm sinais opostos.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x) = x² − 5x + 4 (raízes 1 e 4): f(2) = −2 &lt; 0 com a = 1 &gt; 0 ⇒ a·f(2) &lt; 0 ⇒ 2 está entre as raízes ✔. f(5) = 4 ⇒ a·f(5) &gt; 0 ⇒ 5 está fora ✔.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>f(1) = m + (m − 1) − 16 = 2m − 17.</li>
+        <li>Condição: m·f(1) &lt; 0 ⇒ m(2m − 17) &lt; 0 ⇒ 0 &lt; m &lt; 8,5.</li>
+        <li>m ≠ 0 já garantido (trinômio do 2º grau). Inteiros: 1, 2, 3, 4, 5, 6, 7, 8.</li>
+        <li>Soma: 1 + 2 + … + 8 = <b>36</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">A) 36</span></div>
+      <div class="box trap"><b>Onde erram:</b> resolver só f(1) &lt; 0 (dá m &lt; 8,5 e infinitos inteiros negativos) sem multiplicar pelo sinal de a. Com m negativo a parábola vira para baixo e a condição muda.</div>
+      <div class="box bizu"><b>Bizu:</b> a·f(k) &lt; 0 resolve “k entre as raízes” sem calcular raiz nenhuma, e já cobre os dois sinais de a.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="d">
+  <header><span class="num">8</span><h3>Lugar dos vértices</h3><span class="src">Escola Naval 2018</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja a família de funções reais f, definidas por f(x) = 2x<sup>2</sup> + bx + 3, sendo b ∈ ℝ, e seja a função real g, definida pelo lugar geométrico dos pontos extremos das funções f. Sendo assim, o valor de g(7) é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">101</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">−101</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">95</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">−95</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">−98</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A curva formada por todos os vértices quando b varia, e o valor dela em x = 7.</p>
+      <div class="box idea"><b>Ideia:</b> escreva o vértice em função de b e <b>elimine o b</b>: isole b na expressão do x<sub>v</sub> e substitua no y<sub>v</sub>.</div>
+      <div class="box exm"><b>Exemplo menor:</b> família x² + bx: vértice (−b/2, −b²/4). Com x = −b/2 ⇒ b = −2x ⇒ y = −(4x²)/4 = −x². Os vértices ficam todos na parábola y = −x².</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>x<sub>v</sub> = −b/4 e y<sub>v</sub> = 3 − b²/8 (de −Δ/4a = −(b² − 24)/8).</li>
+        <li>Isolando: b = −4x<sub>v</sub>.</li>
+        <li>y<sub>v</sub> = 3 − 16x<sub>v</sub>²/8 = 3 − 2x<sub>v</sub>² ⇒ g(x) = 3 − 2x².</li>
+        <li>g(7) = 3 − 98 = <b>−95</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>b</th><th>x<sub>v</sub></th><th>y<sub>v</sub></th><th>3 − 2x<sub>v</sub>²</th></tr><tr><td>0</td><td>0</td><td>3</td><td>3 ✔</td></tr><tr><td>−4</td><td>1</td><td>1</td><td>1 ✔</td></tr><tr><td>−28</td><td>7</td><td>−95</td><td>−95 ✔</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">D) −95</span></div>
+      <div class="box trap"><b>Onde erram:</b> calcular f(7) para algum b em vez do lugar dos vértices. Ou errar o sinal e marcar 95 ou −101 (esquecer o 3 ou somar errado).</div>
+      <div class="box bizu"><b>Bizu:</b> lugar geométrico com parâmetro: escreva x e y do ponto em função do parâmetro e elimine-o.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 9 ============ -->
+<article class="ex" id="ex9" data-ans="b">
+  <header><span class="num">9</span><h3>f e sua inversa</h3><span class="src">EsPCEx 2021</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere a função f : [−1, +∞) → [−7, +∞), onde f(x) = x<sup>2</sup> + 2x − 6. Sabendo que a função f tem uma inversa f<sup>−1</sup> e sendo I(a, b) o ponto de interseção dos gráficos de f e f<sup>−1</sup>, a soma a + b pertence ao intervalo</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">(−∞, 0].</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">(0, 5].</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">(5, 10].</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">(10, 15].</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">(15, +∞).</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O ponto em que f encontra sua inversa.</p>
+      <div class="box idea"><b>Ideia:</b> no domínio dado (x ≥ −1, à direita do vértice), f é <b>crescente</b>. Uma função crescente encontra sua inversa sobre a reta y = x. Então basta resolver f(x) = x.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x) = x² em [0, +∞) e f<sup>−1</sup>(x) = √x se encontram em (0, 0) e (1, 1): justamente onde x² = x, sobre a reta y = x.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>f é crescente em [−1, +∞) (o vértice é x = −1).</li>
+        <li>f(x) = x ⇒ x² + 2x − 6 = x ⇒ x² + x − 6 = 0 ⇒ x = 2 ou x = −3.</li>
+        <li>x = −3 está fora do domínio ⇒ I = (2, 2).</li>
+        <li>a + b = 4 ∈ <b>(0, 5]</b>.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 420 320" width="420" id="g9" role="img" aria-label="Gráfico de f e de sua inversa se encontrando no ponto (2,2) da reta y igual a x"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) (0, 5]</span></div>
+      <div class="box trap"><b>Onde erram:</b> calcular a inversa “na raça” e resolver f(x) = f<sup>−1</sup>(x) com raízes quadradas (dá muito trabalho), ou aceitar x = −3, que está fora do domínio.</div>
+      <div class="box bizu"><b>Bizu:</b> gráfico da inversa é o espelho na reta y = x. Se f é crescente, os encontros com a inversa estão em cima dessa reta.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 10 ============ -->
+<article class="ex" id="ex10" data-ans="b">
+  <header><span class="num">10</span><h3>Função por partes</h3><span class="src">EsPCEx 2026</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header>
+  <div class="card">
+    <div class="enun">Considere as constantes reais a, b, c, m, q, r e s e a função real definida pela sentença:<br>f(x) = 2x<sup>2</sup> + (s + 1)x + q, se x ≤ 0<br>f(x) = mx + q, se 0 &lt; x &lt; 2<br>f(x) = ax<sup>2</sup> + bx + c, se x ≥ 2<br>Considere também o gráfico de f:<div class="fig"><img class="figimg" src="q10.png" alt="Gráfico da função por partes, fora de escala" loading="lazy" style="max-width:min(100%,420px)"></div>O valor de f(10) é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">27.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">21.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">18.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">24.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">15.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Montar a última parte da função e calcular f(10).</p>
+      <div class="box idea"><b>Ideia:</b> leia o gráfico peça por peça, da esquerda para a direita. A parte da esquerda dá q, s e r; a reta do meio liga (0, −1) ao pico (2, s); a parábola da direita começa no pico, tem raiz em r e eixo de simetria em x = 4,5.</div>
+      <div class="box exm"><b>Exemplo menor:</b> uma parábola com raízes 3 e 6 é a(x − 3)(x − 6); o eixo fica no meio, em x = 4,5. Se ela passa por (2, 3): a·(−1)·(−4) = 3 ⇒ a = 3/4.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Esquerda: passa por (0, −1) ⇒ q = −1.</li>
+        <li>Vértice da esquerda em x = −1: −(s + 1)/(2·2) = −1 ⇒ s = 3.</li>
+        <li>Mínimo da esquerda: f(−1) = 2 − (3 + 1) − 1 = −3 = −r ⇒ r = 3.</li>
+        <li>Meio: reta de (0, −1) até (2, s) = (2, 3) ⇒ m = 2 (confere: 2·2 − 1 = 3).</li>
+        <li>Direita: raiz em r = 3 e eixo em x = 4,5 ⇒ a outra raiz é 6 ⇒ f(x) = a(x − 3)(x − 6). Passa por (2, 3): 4a = 3 ⇒ a = 3/4.</li>
+        <li>f(10) = (3/4)·7·4 = <b>21</b>.</li>
+      </ol>
+      <h5>Visual em escala (com os valores encontrados)</h5><figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 440 320" width="440" id="g10" role="img" aria-label="Gráfico da função por partes em escala"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) 21</span></div>
+      <div class="box trap"><b>Onde erram:</b> achar que a outra raiz da direita é 4,5 + 4,5 = 9 (o eixo fica no <b>meio</b> das raízes: 3 e 6). Ou ler o pico como sendo a parábola da esquerda e travar no s.</div>
+      <div class="box bizu"><b>Bizu:</b> função por partes com gráfico: cada “pedaço” tem poucas incógnitas. Comece pelo pedaço com mais informação (aqui o da esquerda) e use os pontos de emenda para passar para o próximo.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>C</td><td>a &gt; 0, c = f(0), b = −2a. a + b + c = f(1), a − b + c = f(−1).</td></tr>
+  <tr><td>2</td><td>A</td><td>Raízes opostas ⇒ b = 0; reta tocando em um ponto passa pelo vértice.</td></tr>
+  <tr><td>3</td><td>D</td><td>Pontos na mesma altura são simétricos ao eixo; diagonais do losango se cortam ao meio.</td></tr>
+  <tr><td>4</td><td>E</td><td>Distância na reta de inclinação m = |Δx|·√(1 + m²).</td></tr>
+  <tr><td>5</td><td>E</td><td>Imagem em intervalo: pontas + vértice (se estiver dentro).</td></tr>
+  <tr><td>6</td><td>C</td><td>a &gt; 0 e Δ &lt; 0, mais o caso em que o coeficiente de x² zera.</td></tr>
+  <tr><td>7</td><td>A</td><td>k entre as raízes ⇔ a·f(k) &lt; 0.</td></tr>
+  <tr><td>8</td><td>D</td><td>Lugar dos vértices: escreva x<sub>v</sub> e y<sub>v</sub> com o parâmetro e elimine.</td></tr>
+  <tr><td>9</td><td>B</td><td>f crescente encontra f<sup>−1</sup> na reta y = x: resolva f(x) = x.</td></tr>
+  <tr><td>10</td><td>B</td><td>Leia o gráfico pedaço por pedaço; eixo de simetria no meio das raízes.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Função Quadrática – Aprofundamento<br>Questões de concursos (EEAR, AFA, Colégio Naval, Escola Naval, EsPCEx); as sem banca são questões de treino.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='quad-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 10/10.</b> Agora tente explicar a questão 10 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+
+/* plot(svg, {xmin,xmax,ymin,ymax}, [ {f, cor, w, dash} ], extras) — desenha eixos e curvas */
+function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2],H=+s.getAttribute('viewBox').split(' ')[3],P=28;
+  const X=x=>P+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*P),Y=y=>H-P-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*P);
+  for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)el('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),stroke:'#eadfc6','stroke-width':1},s);
+  for(let y=Math.ceil(o.ymin);y<=o.ymax;y++)el('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),stroke:'#eadfc6','stroke-width':1},s);
+  el('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('text',{x:X(o.xmax)-4,y:Y(0)-6,'text-anchor':'end','font-size':12,fill:'#6b6b6b'},s,'x');
+  el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
+  (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
+  (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
+  const cid='clip'+s.id;const cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X(o.xmin),y:Y(o.ymax),width:X(o.xmax)-X(o.xmin),height:Y(o.ymin)-Y(o.ymax)},cp);
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=600,R=(o.ymax-o.ymin)*3;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-R||y>o.ymax+R){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none','clip-path':'url(#'+cid+')'},s);
+    if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
+  (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
+    if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});
+  return {X,Y};}
+
+(function(){const s=document.getElementById('g3');if(!s)return;
+  const g=plot(s,{xmin:-1,xmax:13,ymin:-4,ymax:18,ticks:[[4,'4'],[7,'7'],[10,'10']],yticks:[[7,'7'],[16,'16'],[-2,'−2']]},
+    [{f:x=>-x*x+14*x-33,cor:'#0d0d0d',w:2}],[]);
+  const P=[[4,7],[7,16],[10,7],[7,-2]].map(([x,y])=>g.X(x)+','+g.Y(y)).join(' ');
+  el('polygon',{points:P,fill:'rgba(232,200,116,.45)',stroke:'#a67c1f','stroke-width':2},s);
+  el('line',{x1:g.X(4),y1:g.Y(7),x2:g.X(10),y2:g.Y(7),stroke:'#1d4f91','stroke-dasharray':'5 4','stroke-width':1.5},s);
+  el('line',{x1:g.X(7),y1:g.Y(16),x2:g.X(7),y2:g.Y(-2),stroke:'#1d4f91','stroke-dasharray':'5 4','stroke-width':1.5},s);
+  [['A',4,7,-16,4],['B',7,16,6,-6],['C',10,7,6,4],['D',7,-2,6,12]].forEach(([t,x,y,dx,dy])=>{el('circle',{cx:g.X(x),cy:g.Y(y),r:4,fill:'#0d0d0d'},s);el('text',{x:g.X(x)+dx,y:g.Y(y)+dy,'font-size':13,'font-weight':700},s,t);});
+  el('text',{x:g.X(7)+8,y:g.Y(11.5),'font-size':12,'font-weight':700,fill:'#1d4f91'},s,'BD = 18');
+  el('text',{x:g.X(8.2),y:g.Y(7)-6,'font-size':12,'font-weight':700,fill:'#1d4f91'},s,'AC = 6');
+})();
+(function(){const s=document.getElementById('g9');if(!s)return;
+  const fi=x=>-1+Math.sqrt(x+7);
+  plot(s,{xmin:-8,xmax:5,ymin:-8,ymax:5,ticks:[[2,'2'],[-7,'−7']],yticks:[[2,'2'],[-7,'−7']]},
+    [{f:x=>x*x+2*x-6,de:-1,cor:'#a67c1f',rot:[0.4,4,'f']},{f:fi,de:-7,cor:'#1d4f91',rot:[3.2,0.5,'f⁻¹']},{f:x=>x,cor:'#6b6b6b',dash:'5 4',w:1.5,rot:[-6.5,-5.2,'y = x']}],
+    [[2,2,'I(2, 2)','#1f7a4d']]);
+})();
+(function(){const s=document.getElementById('g10');if(!s)return;
+  const f=x=>x<=0?2*x*x+4*x-1:(x<2?2*x-1:0.75*(x-3)*(x-6));
+  plot(s,{xmin:-3,xmax:7.5,ymin:-4,ymax:5,ticks:[[-1,'−1'],[2,'2'],[3,'3'],[4.5,'4,5'],[6,'6']],yticks:[[3,'3 = s'],[-3,'−3 = −r'],[-1,'−1']]},
+    [{f:f,cor:'#7a3db8'}],[[-1,-3,''],[0,-1,''],[2,3,'(2, 3)'],[3,0,''],[6,0,''],[4.5,-1.6875,'']]);
+})();
+
+})();
+</script>
+</body>
+</html>

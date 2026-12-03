@@ -29,6 +29,9 @@ def svgbox(id_, w, h, label, scroll=True):
         return f'<div class="scroll">{svg}</div><p class="swipe">arraste para o lado →</p>'
     return f'<figure style="margin:10px 0;text-align:center">{svg}</figure>'
 
+def img(src, alt, w=420):
+    return f'<img class="figimg" src="{src}" alt="{alt}" loading="lazy" style="max-width:min(100%,{w}px)">'
+
 def tool(h, f, p, ex):
     return f'  <div class="tool"><h4>{h}</h4><span class="f">{f}</span><p>{p}</p><p class="exm"><b>Ex.:</b> {ex}</p></div>'
 
@@ -103,6 +106,7 @@ def build(c):
         s = s[:i] + new + s[j:]
 
     rep('<title>PG – Aprofundamento · Gabarito comentado</title>', f'<title>{c.PAGE_TITLE}</title>')
+    rep('.enun .fig{text-align:center;margin:12px 0}', '.enun .fig{text-align:center;margin:12px 0}\n.figimg{height:auto;background:#fff;padding:8px;border:1px solid var(--line);border-radius:4px}')
     s = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{c.DESC}">', s)
     s = re.sub(r'<meta property="og:title"[^>]*>', f'<meta property="og:title" content="{c.PAGE_TITLE}">', s)
     s = re.sub(r'<meta property="og:description"[^>]*>', f'<meta property="og:description" content="{c.DESC}">', s)
