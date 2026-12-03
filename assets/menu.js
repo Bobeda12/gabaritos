@@ -5,6 +5,16 @@
    ========================================================= */
 window.MATERIAS = [
   {
+    "pasta": "composta-aprofundamento",
+    "aba": "Composta",
+    "titulo": "Função Composta",
+    "nivel": "Aprofundamento",
+    "desc": "Achar f a partir de f(ax + b), ordem da composição, tabelas, gráficos, f(f(x)) = k e ciclos.",
+    "bancas": "AFA · EFOMM · treino",
+    "questoes": 8,
+    "chave": "comp-aprof-respostas"
+  },
+  {
     "pasta": "dominio-aprofundamento",
     "aba": "Domínio",
     "titulo": "Domínio, Contradomínio e Imagem",

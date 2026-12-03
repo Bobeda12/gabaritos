@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Função Composta – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Função Composta (aprofundamento): achar f a partir de f(2x − 1), ordem da composição, tabelas, gráficos, f(f(x)) = k e compostas repetidas com ciclos.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Função Composta – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="Gabarito comentado da lista de Função Composta (aprofundamento): achar f a partir de f(2x − 1), ordem da composição, tabelas, gráficos, f(f(x)) = k e compostas repetidas com ciclos.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.figimg{height:auto;background:#fff;padding:8px;border:1px solid var(--line);border-radius:4px}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Função Composta</h1>
+    <ul class="meta">
+      <li><b>8</b> questões</li>
+      <li>AFA · EFOMM · treino</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit Composta</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>f(2x − 1) = 4x² + 2x</b><small>troca de variável</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>f ∘ g × g ∘ f</b><small>a ordem importa</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>f(g(1)) = 10 e g(f(1)) = 8</b><small>sistema com a e b</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>Tabela de f e g</b><small>f(g(x)) = g(f(x)) ponto a ponto</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Raízes de f(g(x))</b><small>g(x) tem que ser raiz de f</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>f(f(x)) = 6 pelo gráfico</b><small>resolver em camadas</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>f ∘ f ∘ f(x) = x</b><small>AFA 2011 · ciclos</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>f²⁰²²(4)</b><small>EFOMM 2022 · período do ciclo</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit Composta (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>O que é f ∘ g</h4><span class="f">(f ∘ g)(x) = f(g(x))</span><p>Primeiro aplica g, depois f: lê-se de dentro para fora. Questões 2, 3 e 4.</p><p class="exm"><b>Ex.:</b> f(x) = x + 1, g(x) = 2x: f(g(3)) = f(6) = 7; g(f(3)) = g(4) = 8.</p></div>
+  <div class="tool"><h4>Ordem importa</h4><span class="f">em geral f ∘ g ≠ g ∘ f</span><p>Teste com um número antes de acreditar numa igualdade. Questão 2.</p><p class="exm"><b>Ex.:</b> f(x) = x², g(x) = x + 1: f(g(1)) = 4, g(f(1)) = 2.</p></div>
+  <div class="tool"><h4>Achar f de f(ax + b)</h4><span class="f">chame t = ax + b e isole x</span><p>Substitua x por (t − b)/a no lado direito; depois troque t por x. Questão 1.</p><p class="exm"><b>Ex.:</b> f(x + 1) = 2x ⇒ t = x + 1, x = t − 1 ⇒ f(t) = 2t − 2.</p></div>
+  <div class="tool"><h4>Resolver f(g(x)) = k</h4><span class="f">camadas: primeiro f(u) = k, depois g(x) = u</span><p>Ache todos os u com f(u) = k; para cada um, resolva g(x) = u. Questões 5 e 6.</p><p class="exm"><b>Ex.:</b> f(u) = u², f(g(x)) = 9 com g(x) = x − 1: u = ±3 ⇒ x = 4 ou x = −2.</p></div>
+  <div class="tool"><h4>Gráfico e f(x) = k</h4><span class="f">conte os cortes com a reta y = k</span><p>Cada corte da reta horizontal com o gráfico é uma solução. Questão 6.</p><p class="exm"><b>Ex.:</b> Um “V” com vértice em (0, 0) cortado por y = 2 ⇒ 2 soluções.</p></div>
+  <div class="tool"><h4>Compostas repetidas</h4><span class="f">ciclo de tamanho p ⇒ fⁿ depende de n mod p</span><p>Siga a sequência até ela voltar ao começo; depois use o resto da divisão. Questões 7 e 8.</p><p class="exm"><b>Ex.:</b> f: 1→2→3→1 (ciclo 3). f¹⁰(1): 10 = 3·3 + 1 ⇒ f¹⁰(1) = f(1) = 2.</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 8</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="a">
+  <header><span class="num">1</span><h3>f(2x − 1) = 4x² + 2x</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sabe-se que f(2x − 1) = 4x² + 2x para todo x real. A lei da função f é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">f(x) = x² + 3x + 2</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">f(x) = 4x² + 2x</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">f(x) = x² + x</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">f(x) = 2x² + 3x + 2</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">f(x) = x² + 4x + 3</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A fórmula de f(x).</p>
+      <div class="box idea"><b>Ideia:</b> o que entra em f é 2x − 1. Chame isso de t, escreva x em função de t e substitua.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x + 2) = x² ⇒ t = x + 2 ⇒ x = t − 2 ⇒ f(t) = (t − 2)². Conferindo: f(5) = 9 = 3² ✔ (x = 3).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>t = 2x − 1 ⇒ x = (t + 1)/2.</li>
+        <li>4x² = (t + 1)² = t² + 2t + 1 e 2x = t + 1.</li>
+        <li>f(t) = t² + 2t + 1 + t + 1 = t² + 3t + 2 ⇒ <b>f(x) = x² + 3x + 2</b>.</li>
+        <li>Teste: x = 1 dá f(1) = 4 + 2 = 6; pela resposta, f(1) = 1 + 3 + 2 = 6 ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">A) f(x) = x² + 3x + 2</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar B, achando que f é o lado direito. Esse é o valor de f no ponto 2x − 1, não em x.</div>
+      <div class="box bizu"><b>Bizu:</b> sempre teste a resposta com um número: escolha x, calcule 2x − 1 e veja se a fórmula encontrada dá o mesmo valor.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="c">
+  <header><span class="num">2</span><h3>f ∘ g × g ∘ f</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere as funções reais f(x) = 2x + 1 e g(x) = x² e analise as afirmações abaixo.<br>I) (f ∘ g)(x) = (g ∘ f)(x) para todo x real.<br>II) f(f(x)) = [f(x)]² para todo x real.<br>III) (f ∘ g)(0) = f(0).<br>IV) (f ∘ g)(−1) = (f ∘ g)(1).<br>São verdadeiras apenas as afirmações:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">I e II</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">II e III</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">III e IV</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">I e IV</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">I, III e IV</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quais afirmações são verdadeiras.</p>
+      <div class="box idea"><b>Ideia:</b> calcule as compostas: f(g(x)) = 2x² + 1 e g(f(x)) = (2x + 1)². Depois teste cada afirmação com números.</div>
+      <div class="box exm"><b>Exemplo menor:</b> x = 1: f(g(1)) = f(1) = 3, g(f(1)) = g(3) = 9. Já mostra que f ∘ g ≠ g ∘ f.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>I. 2x² + 1 × (2x + 1)²: em x = 1 dá 3 e 9 ✘.</li>
+        <li>II. f(f(x)) = 2(2x + 1) + 1 = 4x + 3; [f(x)]² = (2x + 1)². Em x = 0: 3 × 1 ✘.</li>
+        <li>III. (f ∘ g)(0) = f(0) = 1, porque g(0) = 0 ✔.</li>
+        <li>IV. g(−1) = g(1) = 1 ⇒ f(g(−1)) = f(g(1)) = 3 ✔.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>x</th><th>g(x)</th><th>f(g(x))</th><th>f(x)</th><th>g(f(x))</th></tr><tr><td>−1</td><td>1</td><td>3</td><td>−1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>3</td><td>3</td><td>9</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">C) III e IV</span></div>
+      <div class="box trap"><b>Onde erram:</b> confundir f(f(x)) (aplicar f duas vezes) com [f(x)]² (elevar o resultado ao quadrado).</div>
+      <div class="box bizu"><b>Bizu:</b> f ∘ f é “f de f”, não “f vezes f”. E g par (g(−x) = g(x)) faz f ∘ g par também.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="d">
+  <header><span class="num">3</span><h3>f(g(1)) = 10 e g(f(1)) = 8</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sejam f e g funções reais definidas por f(x) = 3x + a e g(x) = x + b, com a e b reais. Sabendo que f(g(1)) = 10 e g(f(1)) = 8, o valor do produto a · b é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">1</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">2</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">3</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">4</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">5</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O produto a · b.</p>
+      <div class="box idea"><b>Ideia:</b> calcule as duas compostas em x = 1 de dentro para fora e monte um sistema em a e b.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x) = x + a, g(x) = 2x: f(g(1)) = 2 + a = 5 ⇒ a = 3.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>g(1) = 1 + b ⇒ f(g(1)) = 3(1 + b) + a = 10 ⇒ a + 3b = 7.</li>
+        <li>f(1) = 3 + a ⇒ g(f(1)) = 3 + a + b = 8 ⇒ a + b = 5.</li>
+        <li>Subtraindo: 2b = 2 ⇒ b = 1 e a = 4.</li>
+        <li>a · b = <b>4</b>. Conferindo: g(1) = 2, f(2) = 10 ✔; f(1) = 7, g(7) = 8 ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) 4</span></div>
+      <div class="box trap"><b>Onde erram:</b> calcular f(g(1)) como f(1)·g(1) ou errar a ordem (aplicar f primeiro na primeira equação).</div>
+      <div class="box bizu"><b>Bizu:</b> composição em um ponto: calcule o de dentro como número, depois jogue no de fora.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="c">
+  <header><span class="num">4</span><h3>Tabela de f e g</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A tabela abaixo apresenta todos os valores de duas funções f e g, definidas no conjunto {1, 2, 3, 4, 5}.<div class="scroll"><table class="t"><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>f(x)</td><td>2</td><td>1</td><td>4</td><td>5</td><td>3</td></tr><tr><td>g(x)</td><td>3</td><td>5</td><td>4</td><td>1</td><td>2</td></tr></table></div>O número de valores de x para os quais f(g(x)) = g(f(x)) é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">0</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">1</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">2</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">3</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">5</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos x satisfazem f(g(x)) = g(f(x)).</p>
+      <div class="box idea"><b>Ideia:</b> não há atalho: calcule as duas compostas para cada x, lendo a tabela duas vezes.</div>
+      <div class="box exm"><b>Exemplo menor:</b> x = 1: g(1) = 3 ⇒ f(3) = 4. f(1) = 2 ⇒ g(2) = 5. Deu 4 × 5, diferente.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Monte as duas linhas (tabela abaixo).</li>
+        <li>Coincidem em x = 2 (3 = 3) e x = 4 (2 = 2).</li>
+        <li>Resposta: <b>2</b> valores.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>g(x)</td><td>3</td><td>5</td><td>4</td><td>1</td><td>2</td></tr><tr><td>f(g(x))</td><td>4</td><td>3</td><td>5</td><td>2</td><td>1</td></tr><tr><td>f(x)</td><td>2</td><td>1</td><td>4</td><td>5</td><td>3</td></tr><tr><td>g(f(x))</td><td>5</td><td>3</td><td>1</td><td>2</td><td>4</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">C) 2</span></div>
+      <div class="box trap"><b>Onde erram:</b> ler a linha errada da tabela no segundo passo (usar f onde era g). Escreva a linha intermediária.</div>
+      <div class="box bizu"><b>Bizu:</b> em tabelas, escreva a linha do “de dentro” antes de calcular a composta.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="b">
+  <header><span class="num">5</span><h3>Raízes de f(g(x))</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O gráfico abaixo representa uma função real f.<div class="fig"><img class="figimg" src="q5.png" alt="Gráfico de f com raízes em menos 2 e 3" loading="lazy" style="max-width:min(100%,420px)"></div>Sendo g(x) = 2x − 1, as raízes reais da função composta f(g(x)) são:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">−2 e 3</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">−1/2 e 2</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">−5 e 5</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">−3/2 e 1</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">−1 e 4</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os x com f(g(x)) = 0.</p>
+      <div class="box idea"><b>Ideia:</b> f(g(x)) = 0 exige que g(x) seja uma raiz de f. No gráfico, f corta o eixo x em −2 e 3.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f com raízes 1 e 4, g(x) = x + 1: x + 1 = 1 ⇒ x = 0; x + 1 = 4 ⇒ x = 3.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Raízes de f: u = −2 e u = 3.</li>
+        <li>2x − 1 = −2 ⇒ x = −1/2.</li>
+        <li>2x − 1 = 3 ⇒ x = 2.</li>
+        <li>Raízes de f ∘ g: <b>−1/2 e 2</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">B) −1/2 e 2</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar A (as raízes de f) ou calcular g(−2) e g(3) (dá −5 e 5, alternativa C): é g(x) que tem que valer −2 e 3, não x.</div>
+      <div class="box bizu"><b>Bizu:</b> raiz de f(g(x)): resolva g(x) = (cada raiz de f).</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="d">
+  <header><span class="num">6</span><h3>f(f(x)) = 6 pelo gráfico</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O gráfico abaixo representa a função f: [0, 6] → ℝ, formada por três segmentos de reta.<div class="fig"><img class="figimg" src="q6.png" alt="Gráfico de f com três segmentos: 0 2, 2 6, 4 0 e 6 4" loading="lazy" style="max-width:min(100%,320px)"></div>O número de soluções da equação f(f(x)) = 6 é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">0</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">1</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">2</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">3</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">4</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos x satisfazem f(f(x)) = 6.</p>
+      <div class="box idea"><b>Ideia:</b> chame u = f(x). Primeiro: para quais u temos f(u) = 6? Depois conte quantos x dão f(x) = u.</div>
+      <div class="box exm"><b>Exemplo menor:</b> g com máximo 4 só em x = 1: g(g(x)) = 4 ⇔ g(x) = 1. Basta contar cortes de y = 1 com o gráfico.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Pontos do gráfico: (0, 2), (2, 6), (4, 0), (6, 4).</li>
+        <li>f(u) = 6 só em u = 2 (o pico). Então f(f(x)) = 6 ⇔ f(x) = 2.</li>
+        <li>f(x) = 2: x = 0 (início), um x entre 2 e 4 (descida de 6 até 0: x = 10/3) e um x entre 4 e 6 (subida de 0 a 4: x = 5).</li>
+        <li>Total: <b>3</b> soluções.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 400 300" width="400" id="g6" role="img" aria-label="Gráfico de f cortado pela reta y igual a 2 em três pontos"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">D) 3</span></div>
+      <div class="box trap"><b>Onde erram:</b> contar só os cortes do segundo segmento ou esquecer o x = 0, na ponta do gráfico.</div>
+      <div class="box bizu"><b>Bizu:</b> f(f(x)) = k: ache os u com f(u) = k e depois conte os cortes de y = u com o gráfico.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="c">
+  <header><span class="num">7</span><h3>f ∘ f ∘ f(x) = x</h3><span class="src">AFA 2011 · adaptada</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere o conjunto A = {0, 1, 2, 3, 4} e a função f: A → A tal que f(4) = 2 e f(x) = x + 1, se x ≠ 4. A soma dos valores de x para os quais (f ∘ f ∘ f)(x) = x é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">4</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">5</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">9</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">10</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A soma dos x que voltam a si mesmos depois de três aplicações.</p>
+      <div class="box idea"><b>Ideia:</b> faça o “mapa de setas”: 0 → 1 → 2 → 3 → 4 → 2. Quem está num ciclo de tamanho 3 volta a si depois de 3 passos.</div>
+      <div class="box exm"><b>Exemplo menor:</b> h: 1 → 2 → 1 e 3 → 3. h(h(x)) = x para todos (ciclo 2 e ponto fixo).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Setas: 0→1, 1→2, 2→3, 3→4, 4→2.</li>
+        <li>Ciclo: 2 → 3 → 4 → 2 (tamanho 3). Então f³(2) = 2, f³(3) = 3, f³(4) = 4.</li>
+        <li>f³(0) = 3 e f³(1) = 4: não voltam.</li>
+        <li>Soma: 2 + 3 + 4 = <b>9</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>f(x)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>2</td></tr><tr><td>f(f(x))</td><td>2</td><td>3</td><td>4</td><td>2</td><td>3</td></tr><tr><td>f³(x)</td><td>3</td><td>4</td><td>2</td><td>3</td><td>4</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">C) 9</span></div>
+      <div class="box trap"><b>Onde erram:</b> incluir o 0 ou o 1 (soma 10): eles entram no ciclo, mas não voltam ao ponto de partida.</div>
+      <div class="box bizu"><b>Bizu:</b> compostas repetidas em conjunto finito: desenhe as setas e procure os ciclos.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="b">
+  <header><span class="num">8</span><h3>f²⁰²²(4)</h3><span class="src">EFOMM 2022</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja a função f definida por f(1) = 4; f(2) = 1; f(3) = 3; f(4) = 5 e f(5) = 2. Considere, por exemplo, que f³(x) = f(f(f(x))) é a composta de f três vezes e que fⁿ(x) é a n-ésima composta da função f. O valor de f²⁰²²(4) é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">1</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">2</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">4</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">5</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">6</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O resultado de aplicar f 2022 vezes a partir de 4.</p>
+      <div class="box idea"><b>Ideia:</b> siga 4 pelas setas até voltar a ele: 4 → 5 → 2 → 1 → 4. Ciclo de tamanho 4. Só importa o resto de 2022 por 4.</div>
+      <div class="box exm"><b>Exemplo menor:</b> ciclo a → b → c → a (tamanho 3): f⁷(a) = f¹(a) = b, porque 7 = 2·3 + 1.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>f(4) = 5, f²(4) = 2, f³(4) = 1, f⁴(4) = 4 (voltou).</li>
+        <li>2022 = 4·505 + 2 ⇒ f²⁰²²(4) = f²(4).</li>
+        <li>f²(4) = <b>2</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>…</th><th>2022</th></tr><tr><td>fⁿ(4)</td><td>4</td><td>5</td><td>2</td><td>1</td><td>4</td><td>…</td><td>2</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">B) 2</span></div>
+      <div class="box trap"><b>Onde erram:</b> errar o resto (2022 é par, mas o ciclo é de tamanho 4, não 2) ou começar a contagem do 1 em vez do 0.</div>
+      <div class="box bizu"><b>Bizu:</b> fⁿ dentro de um ciclo de tamanho p: calcule n mod p e ande só esse resto.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>A</td><td>t = 2x − 1, x = (t + 1)/2 ⇒ f(t) = t² + 3t + 2.</td></tr>
+  <tr><td>2</td><td>C</td><td>f ∘ g = 2x² + 1, g ∘ f = (2x + 1)²: só III e IV.</td></tr>
+  <tr><td>3</td><td>D</td><td>a + 3b = 7 e a + b = 5 ⇒ a = 4, b = 1.</td></tr>
+  <tr><td>4</td><td>C</td><td>Linhas f(g(x)) e g(f(x)) coincidem em x = 2 e 4.</td></tr>
+  <tr><td>5</td><td>B</td><td>2x − 1 = −2 ou 3 ⇒ x = −1/2 ou 2.</td></tr>
+  <tr><td>6</td><td>D</td><td>f(u) = 6 só em u = 2; y = 2 corta três vezes.</td></tr>
+  <tr><td>7</td><td>C</td><td>Ciclo 2 → 3 → 4 → 2: soma 9.</td></tr>
+  <tr><td>8</td><td>B</td><td>Ciclo 4 → 5 → 2 → 1; 2022 mod 4 = 2 ⇒ 2.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Função Composta – Aprofundamento<br>Questões 7 (AFA 2011, adaptada) e 8 (EFOMM 2022); as demais são questões de treino.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='comp-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 8/8.</b> Agora tente explicar a questão 8 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+
+/* plot(svg, {xmin,xmax,ymin,ymax}, [ {f, cor, w, dash} ], extras) — desenha eixos e curvas */
+function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2],H=+s.getAttribute('viewBox').split(' ')[3],P=28;
+  const X=x=>P+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*P),Y=y=>H-P-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*P);
+  for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)el('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),stroke:'#eadfc6','stroke-width':1},s);
+  for(let y=Math.ceil(o.ymin);y<=o.ymax;y++)el('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),stroke:'#eadfc6','stroke-width':1},s);
+  el('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('text',{x:X(o.xmax)-4,y:Y(0)-6,'text-anchor':'end','font-size':12,fill:'#6b6b6b'},s,'x');
+  el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
+  (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
+  (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
+  const cid='clip'+s.id;const cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X(o.xmin),y:Y(o.ymax),width:X(o.xmax)-X(o.xmin),height:Y(o.ymin)-Y(o.ymax)},cp);
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=600,R=(o.ymax-o.ymin)*3;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-R||y>o.ymax+R){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none','clip-path':'url(#'+cid+')'},s);
+    if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
+  (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
+    if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});
+  return {X,Y};}
+
+(function(){const s=document.getElementById('g6');if(!s)return;
+  const o={xmin:-0.5,xmax:6.5,ymin:-0.5,ymax:6.8,ticks:[[2,'2'],[4,'4'],[5,'5'],[6,'6']],yticks:[[2,'2'],[6,'6']]};
+  const g=plot(s,o,[{f:x=>np(x),cor:'#1d4f91',de:0,ate:6}],[[0,2,'x = 0','#1f7a4d'],[10/3,2,'10/3','#1f7a4d'],[5,2,'x = 5','#1f7a4d'],[2,6,'(2, 6)']]);
+  function np(x){return x<=2?2+2*x:x<=4?6-3*(x-2):2*(x-4);}
+  el('line',{x1:g.X(o.xmin),y1:g.Y(2),x2:g.X(o.xmax),y2:g.Y(2),stroke:'#1f7a4d','stroke-dasharray':'6 4','stroke-width':1.3},s);
+  el('text',{x:g.X(5.6),y:g.Y(2.3),'font-size':12,'font-weight':700,fill:'#1f7a4d'},s,'y = 2');
+})();
+
+})();
+</script>
+</body>
+</html>
