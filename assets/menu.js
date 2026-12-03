@@ -5,6 +5,16 @@
    ========================================================= */
 window.MATERIAS = [
   {
+    "pasta": "inequacoes-aprofundamento",
+    "aba": "Inequações",
+    "titulo": "Inequações",
+    "nivel": "Aprofundamento",
+    "desc": "1º grau com parâmetro, inequações-quociente, quadro de sinais e leitura de gráficos.",
+    "bancas": "CN · IME · EFOMM · EsPCEx · AFA",
+    "questoes": 8,
+    "chave": "ineq-aprof-respostas"
+  },
+  {
     "pasta": "quadratica-aprofundamento",
     "aba": "Quadrática",
     "titulo": "Função Quadrática",

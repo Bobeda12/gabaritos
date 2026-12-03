@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inequações – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Inequações (aprofundamento): 1º grau com parâmetro, inequações-quociente, produto e quociente com quadro de sinais e leitura de gráficos.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Inequações – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="Gabarito comentado da lista de Inequações (aprofundamento): 1º grau com parâmetro, inequações-quociente, produto e quociente com quadro de sinais e leitura de gráficos.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.figimg{height:auto;background:#fff;padding:8px;border:1px solid var(--line);border-radius:4px}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Inequações</h1>
+    <ul class="meta">
+      <li><b>8</b> questões</li>
+      <li>CN · IME · EFOMM · EsPCEx · AFA</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit Inequações</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>Descobrir o a</b><small>1º grau: quando a desigualdade inverte</small></span><span class="lvl"><i class="on"></i><i></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>Frações com x² − 1</b><small>Colégio Naval 2016 · nunca multiplique por x</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>Sistema com quociente</b><small>IME 2016 · passar tudo para um lado</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>Quadrado sobre trinômio</b><small>Colégio Naval 2015 · o zero do numerador conta</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Produto de retas</b><small>EFOMM 2009 · expoente par não muda sinal</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>f / g pelo gráfico</b><small>EsPCEx 2017 · sinais opostos</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>Cúbica sobre reta</b><small>Colégio Naval 2025 · fatorar pela raiz do denominador</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>Conjunto universo</b><small>AFA 2018 · resolver e depois filtrar</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit Inequações (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>1º grau</h4><span class="f">ax &gt; b</span><p>Dividir por número negativo <b>inverte</b> a desigualdade. Questão 1.</p><p class="exm"><b>Ex.:</b> −2x &gt; 6 ⇒ x &lt; −3 (inverteu porque dividiu por −2).</p></div>
+  <div class="tool"><h4>Passe tudo para um lado</h4><span class="f"><span class="fr"><span>P(x)</span><span>Q(x)</span></span> ≥ k ⇒ <span class="fr"><span>P(x) − kQ(x)</span><span>Q(x)</span></span> ≥ 0</span><p>Nunca multiplique os dois lados por algo com x: você não sabe o sinal. Questões 2, 3 e 7.</p><p class="exm"><b>Ex.:</b> <span class="fr"><span>1</span><span>x</span></span> &gt; 1 ⇒ <span class="fr"><span>1 − x</span><span>x</span></span> &gt; 0 ⇒ 0 &lt; x &lt; 1 (e não x &lt; 1).</p></div>
+  <div class="tool"><h4>Quadro de sinais</h4><span class="f">estude o sinal de cada fator</span><p>Marque as raízes na reta, veja o sinal de cada fator em cada pedaço e multiplique os sinais. Questões 3, 4, 5 e 6.</p><p class="exm"><b>Ex.:</b> (x − 1)(x − 3) &lt; 0: entre 1 e 3 um fator é + e o outro −, produto − ⇒ 1 &lt; x &lt; 3.</p></div>
+  <div class="tool"><h4>Denominador</h4><span class="f">nunca pode ser zero</span><p>Raiz do denominador entra no quadro, mas sempre com intervalo <b>aberto</b>. Questões 2 a 7.</p><p class="exm"><b>Ex.:</b> <span class="fr"><span>x</span><span>x − 2</span></span> ≥ 0: x ≤ 0 ou x &gt; 2 (o 2 fica de fora).</p></div>
+  <div class="tool"><h4>Potências</h4><span class="f">expoente par: ≥ 0; ímpar: mesmo sinal da base</span><p>Fator com expoente par não muda o sinal do produto (só zera na raiz). Questões 4 e 5.</p><p class="exm"><b>Ex.:</b> (x − 2)² (x + 1) ≥ 0 ⇔ x ≥ −1 (o x = 2 já está incluso).</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 8</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="a">
+  <header><span class="num">1</span><h3>Descobrir o a</h3><span class="lvl"><i class="on"></i><i></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sabe-se que o conjunto solução, em ℝ, da inequação ax + 3 &gt; 2x − 1 é S = ]−∞, 4[. O valor de a é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">1</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">−1</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">−2</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">2</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">3</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O a que faz a solução ser x &lt; 4.</p>
+      <div class="box idea"><b>Ideia:</b> isolando x: (a − 2)x &gt; −4. Para a resposta virar “x <b>menor</b> que algo”, a desigualdade precisa inverter, então a − 2 tem que ser negativo.</div>
+      <div class="box exm"><b>Exemplo menor:</b> −x &gt; −4 ⇒ x &lt; 4 (dividiu por −1 e inverteu). É exatamente a solução pedida: então a − 2 = −1.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>ax + 3 &gt; 2x − 1 ⇒ (a − 2)x &gt; −4.</li>
+        <li>Como S = ]−∞, 4[ (x menor que 4), a divisão por a − 2 inverteu: a − 2 &lt; 0.</li>
+        <li>x &lt; <span class="fr"><span>−4</span><span>a − 2</span></span> = 4 ⇒ a − 2 = −1 ⇒ a = <b>1</b>.</li>
+        <li>Conferindo: x + 3 &gt; 2x − 1 ⇒ 4 &gt; x ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">A) 1</span></div>
+      <div class="box trap"><b>Onde erram:</b> esquecer de inverter: fazendo −4/(a − 2) = 4 sem pensar no sinal, a conta até dá a = 1, mas quem tenta a − 2 = 1 (achando que x &gt; …) chega em a = 3, que daria x &gt; −4.</div>
+      <div class="box bizu"><b>Bizu:</b> solução do tipo “x menor que” vindo de “&gt;” ⇒ o coeficiente de x é negativo.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="c">
+  <header><span class="num">2</span><h3>Frações com x² − 1</h3><span class="src">Colégio Naval 2016</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja “A” o conjunto solução da inequação <span class="fr"><span>1</span><span>x − 1</span></span> − <span class="fr"><span>1</span><span>x + 1</span></span> ≥ <span class="fr"><span>1</span><span>x² − 1</span></span> no universo dos números reais, ℝ. O conjunto ℝ − A é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">{−1, +1}.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">]−1, +1].</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">[−1, +1].</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">]−∞, +1].</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">]−1, ∞[.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os reais que <b>não</b> estão na solução (o complementar).</p>
+      <div class="box idea"><b>Ideia:</b> faça a subtração do lado esquerdo: <span class="fr"><span>1</span><span>x − 1</span></span> − <span class="fr"><span>1</span><span>x + 1</span></span> = <span class="fr"><span>2</span><span>x² − 1</span></span>. Aí fica <span class="fr"><span>2</span><span>x² − 1</span></span> ≥ <span class="fr"><span>1</span><span>x² − 1</span></span>, ou seja, <span class="fr"><span>1</span><span>x² − 1</span></span> ≥ 0.</div>
+      <div class="box exm"><b>Exemplo menor:</b> <span class="fr"><span>1</span><span>y</span></span> ≥ 0 só quando y &gt; 0 (nunca é zero, e y = 0 é proibido). Então basta x² − 1 &gt; 0.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><span class="fr"><span>(x + 1) − (x − 1)</span><span>x² − 1</span></span> = <span class="fr"><span>2</span><span>x² − 1</span></span>.</li>
+        <li><span class="fr"><span>2</span><span>x² − 1</span></span> − <span class="fr"><span>1</span><span>x² − 1</span></span> ≥ 0 ⇒ <span class="fr"><span>1</span><span>x² − 1</span></span> ≥ 0.</li>
+        <li>Fração com numerador 1 é ≥ 0 ⇔ denominador &gt; 0: x² − 1 &gt; 0 ⇒ x &lt; −1 ou x &gt; 1.</li>
+        <li>A = ]−∞, −1[ ∪ ]1, +∞[. Complementar: ℝ − A = <b>[−1, 1]</b>.</li>
+        <li>Os pontos ±1 ficam no complementar porque não estão em A (zeram o denominador).</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) [−1, +1]</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar A (só {−1, 1}) ou B, esquecendo que todo o intervalo entre −1 e 1 deixa x² − 1 negativo. Ou multiplicar tudo por x² − 1 sem saber o sinal.</div>
+      <div class="box bizu"><b>Bizu:</b> ℝ − A é tudo que <b>não</b> resolve, incluindo os valores proibidos. Resolva A primeiro, depois complemente.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="d">
+  <header><span class="num">3</span><h3>Sistema com quociente</h3><span class="src">IME 2016</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O sistema de inequações abaixo admite k soluções inteiras.<br><span class="fr"><span>x² − 2x − 14</span><span>x</span></span> &gt; 3<br>x ≤ 12<br>Pode-se afirmar que:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">0 ≤ k &lt; 2</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">2 ≤ k &lt; 4</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">4 ≤ k &lt; 6</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">6 ≤ k &lt; 8</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">k ≥ 8</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos inteiros satisfazem as duas condições.</p>
+      <div class="box idea"><b>Ideia:</b> passe o 3 para a esquerda e junte numa fração só. Depois faça o quadro de sinais com as raízes do numerador e do denominador.</div>
+      <div class="box exm"><b>Exemplo menor:</b> <span class="fr"><span>x − 2</span><span>x</span></span> &gt; 0: raízes 0 e 2. Antes de 0: (−)/(−) = +; entre 0 e 2: (−)/(+) = −; depois de 2: + ⇒ x &lt; 0 ou x &gt; 2.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><span class="fr"><span>x² − 2x − 14 − 3x</span><span>x</span></span> &gt; 0 ⇒ <span class="fr"><span>x² − 5x − 14</span><span>x</span></span> &gt; 0 ⇒ <span class="fr"><span>(x − 7)(x + 2)</span><span>x</span></span> &gt; 0.</li>
+        <li>Raízes: −2, 0 e 7. Pelo quadro de sinais: positivo em −2 &lt; x &lt; 0 ou x &gt; 7.</li>
+        <li>Com x ≤ 12: inteiros −1 e 8, 9, 10, 11, 12.</li>
+        <li>k = 6 ⇒ <b>6 ≤ k &lt; 8</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th></th><th>x &lt; −2</th><th>−2 &lt; x &lt; 0</th><th>0 &lt; x &lt; 7</th><th>x &gt; 7</th></tr><tr><td>x + 2</td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td></tr><tr><td>x</td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td></tr><tr><td>x − 7</td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td></tr><tr><td>fração</td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">D) 6 ≤ k &lt; 8</span></div>
+      <div class="box trap"><b>Onde erram:</b> multiplicar os dois lados por x achando que x é positivo: perde o intervalo −2 &lt; x &lt; 0 (e o −1). Aí contaria só 5 inteiros e marcaria C.</div>
+      <div class="box bizu"><b>Bizu:</b> inequação com x no denominador: passe tudo para um lado e faça o quadro de sinais. Multiplicar por x só se você souber o sinal dele.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="b">
+  <header><span class="num">4</span><h3>Quadrado sobre trinômio</h3><span class="src">Colégio Naval 2015</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja S a soma dos valores inteiros que satisfazem a inequação <span class="fr"><span>(5x − 40)²</span><span>x² − 10x + 21</span></span> ≤ 0. Sendo assim, pode-se afirmar que</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">S é um número divisível por 7.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">S é um número primo.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">S² é divisível por 5.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">√S é um número racional.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">3S + 1 é um número ímpar.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A soma dos inteiros que resolvem e a propriedade de S.</p>
+      <div class="box idea"><b>Ideia:</b> o numerador é um quadrado: nunca é negativo, e só zera em x = 8. Então a fração é ≤ 0 quando o denominador é negativo <b>ou</b> quando o numerador é zero.</div>
+      <div class="box exm"><b>Exemplo menor:</b> <span class="fr"><span>(x − 1)²</span><span>x − 3</span></span> ≤ 0: vale para x &lt; 3 (denominador negativo) e também para x = 1 (numerador zero), que já está nesse intervalo.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Numerador (5x − 40)² ≥ 0, zero só em x = 8.</li>
+        <li>Denominador x² − 10x + 21 = (x − 3)(x − 7) &lt; 0 ⇔ 3 &lt; x &lt; 7 (e ≠ 0 sempre).</li>
+        <li>Soluções: 3 &lt; x &lt; 7 ou x = 8. Inteiros: 4, 5, 6 e 8.</li>
+        <li>S = 4 + 5 + 6 + 8 = 23, que é <b>primo</b>.</li>
+        <li>Conferindo as outras: 23 não é múltiplo de 7; 23² = 529 não é múltiplo de 5; √23 é irracional; 3·23 + 1 = 70 é par.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">B) S é primo</span></div>
+      <div class="box trap"><b>Onde erram:</b> esquecer o x = 8 (numerador zero também satisfaz “≤ 0”): S daria 15 e nenhuma alternativa bateria direito. Ou incluir 3 e 7, que zeram o denominador.</div>
+      <div class="box bizu"><b>Bizu:</b> em “≤ 0” ou “≥ 0”, as raízes do <b>numerador</b> entram na resposta; as do denominador nunca.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="c">
+  <header><span class="num">5</span><h3>Produto de retas</h3><span class="src">EFOMM 2009</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Os gráficos das três funções polinomiais do 1º grau a, b e c, definidas, respectivamente, por a(x), b(x) e c(x), estão representados abaixo.<div class="fig"><img class="figimg" src="q5.png" alt="Gráficos das retas a, b e c" loading="lazy" style="max-width:min(100%,380px)"></div>Nessas condições, o conjunto solução da inequação <span class="fr"><span>(a(x))⁵ · (b(x))⁶</span><span>(c(x))³</span></span> ≥ 0 é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">(−4; −1) ∪ [3; +∞)</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">[−4; −1] ∪ [3; +∞)</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">(−∞; −4) ∪ [−1; +∞)</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">[4; +∞)</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">ℝ − {4}</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Onde a fração é positiva ou zero.</p>
+      <div class="box idea"><b>Ideia:</b> expoente par (b⁶) nunca deixa o produto negativo, só zera. Expoente ímpar mantém o sinal da base. Então o sinal da fração é o sinal de a(x)·c(x), e os zeros vêm de a ou b.</div>
+      <div class="box exm"><b>Exemplo menor:</b> (x − 2)³ tem o mesmo sinal de (x − 2); (x − 2)⁶ é sempre ≥ 0. Por isso só os fatores de expoente ímpar decidem o sinal.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Pelo gráfico: a(x) = x + 1 (raiz −1), b(x) = 3 − x (raiz 3), c(x) = x + 4 (raiz −4).</li>
+        <li>Sinal da fração = sinal de a(x)·c(x) = sinal de (x + 1)(x + 4), com c(x) ≠ 0 (x ≠ −4).</li>
+        <li>(x + 1)(x + 4) &gt; 0 ⇔ x &lt; −4 ou x &gt; −1.</li>
+        <li>Zeros permitidos (“≥”): a(x) = 0 em x = −1 e b(x) = 0 em x = 3 (que já está em x &gt; −1).</li>
+        <li>S = <b>(−∞; −4) ∪ [−1; +∞)</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th></th><th>x &lt; −4</th><th>−4 &lt; x &lt; −1</th><th>−1 &lt; x &lt; 3</th><th>x &gt; 3</th></tr><tr><td>a⁵ (x + 1)</td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td></tr><tr><td>b⁶</td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td></tr><tr><td>c³ (x + 4)</td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td></tr><tr><td>fração</td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">C) (−∞; −4) ∪ [−1; +∞)</span></div>
+      <div class="box trap"><b>Onde erram:</b> tratar b⁶ como se mudasse o sinal depois de x = 3 (aí aparece o “[3; +∞)” das alternativas A e B). Ou incluir −4, que zera o denominador.</div>
+      <div class="box bizu"><b>Bizu:</b> num produto/quociente de potências, troque cada expoente ímpar por 1 e jogue fora os pares (anotando só os zeros deles).</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="b">
+  <header><span class="num">6</span><h3>f / g pelo gráfico</h3><span class="src">EsPCEx 2017</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Na figura estão representados os gráficos das funções reais f (quadrática) e g (modular) definidas em ℝ. Todas as raízes das funções f e g também estão representadas na figura. Sendo h(x) = <span class="fr"><span>f(x)</span><span>g(x)</span></span>, assinale a alternativa que apresenta os intervalos onde h assume valores negativos.<div class="fig"><img class="figimg" src="q6.png" alt="Gráficos de f quadrática e g modular" loading="lazy" style="max-width:min(100%,460px)"></div></div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">]−3, −1] ∪ ]6, 8]</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">]−∞, −3[ ∪ ]−1, 6[ ∪ ]8, +∞[</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">]−∞, 2[ ∪ [4, +∞[</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">]−∞, −3[ ∪ [−1, 2[ ∪ [7, +∞[</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">]−3, −1] ∪ [2, 4[ ∪ ]6, 8]</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Onde f/g é negativa.</p>
+      <div class="box idea"><b>Ideia:</b> quociente negativo ⇔ f e g com sinais <b>opostos</b>. Leia no gráfico onde cada uma está acima ou abaixo do eixo x. Pontos onde f = 0 dão h = 0 (não negativo), e onde g = 0, h nem existe.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f = x − 1 e g = x − 3: entre 1 e 3, f &gt; 0 e g &lt; 0 ⇒ f/g &lt; 0. Fora disso têm o mesmo sinal.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>f (parábola para cima, raízes −1 e 8): negativa entre −1 e 8, positiva fora.</li>
+        <li>g (módulo virado para baixo, raízes −3 e 6): positiva entre −3 e 6, negativa fora.</li>
+        <li>Sinais opostos: x &lt; −3 (f +, g −), −1 &lt; x &lt; 6 (f −, g +) e x &gt; 8 (f +, g −).</li>
+        <li>Extremos todos abertos: em −1 e 8, h = 0; em −3 e 6, g = 0 e h não existe.</li>
+        <li>Resposta: <b>]−∞, −3[ ∪ ]−1, 6[ ∪ ]8, +∞[</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th></th><th>x &lt; −3</th><th>−3 &lt; x &lt; −1</th><th>−1 &lt; x &lt; 6</th><th>6 &lt; x &lt; 8</th><th>x &gt; 8</th></tr><tr><td>f</td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td></tr><tr><td>g</td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td></tr><tr><td>f / g</td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td><td><b style="color:var(--ok);font-size:20px">+</b></td><td><b style="color:var(--bad);font-size:20px">−</b></td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">B) ]−∞, −3[ ∪ ]−1, 6[ ∪ ]8, +∞[</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar A ou E pegando os intervalos onde h é <b>positiva</b>. Ou fechar os colchetes em −1 e 8: ali h = 0, que não é negativo.</div>
+      <div class="box bizu"><b>Bizu:</b> f/g &lt; 0 é o mesmo que f·g &lt; 0 (com g ≠ 0). Monte o quadro com as quatro raízes lidas no gráfico.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="c">
+  <header><span class="num">7</span><h3>Cúbica sobre reta</h3><span class="src">Colégio Naval 2025</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O conjunto solução S da inequação <span class="fr"><span>x³ + x² + 5x + 14</span><span>5x + 10</span></span> ≥ 1 é tal que S é dado pelo intervalo:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">]−2, ∞[</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">]−∞, −2[</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">ℝ − {−2}</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">{ }</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">]−∞, −2]</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os x que satisfazem a desigualdade.</p>
+      <div class="box idea"><b>Ideia:</b> passe o 1 para a esquerda. O numerador vira x³ + x² + 4, que zera em x = −2, a mesma raiz do denominador. Fatore e simplifique.</div>
+      <div class="box exm"><b>Exemplo menor:</b> x³ + 8 = (x + 2)(x² − 2x + 4): quando você sabe uma raiz, divide o polinômio por (x − raiz).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><span class="fr"><span>x³ + x² + 5x + 14 − 5x − 10</span><span>5(x + 2)</span></span> ≥ 0 ⇒ <span class="fr"><span>x³ + x² + 4</span><span>5(x + 2)</span></span> ≥ 0.</li>
+        <li>x = −2 zera o numerador: −8 + 4 + 4 = 0. Então x³ + x² + 4 = (x + 2)(x² − x + 2).</li>
+        <li>Para x ≠ −2: <span class="fr"><span>(x + 2)(x² − x + 2)</span><span>5(x + 2)</span></span> = <span class="fr"><span>x² − x + 2</span><span>5</span></span>.</li>
+        <li>x² − x + 2 tem Δ = 1 − 8 &lt; 0 e a &gt; 0 ⇒ sempre positivo.</li>
+        <li>Vale para todo x, menos x = −2 (denominador zero): S = <b>ℝ − {−2}</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) ℝ − {−2}</span></div>
+      <div class="box trap"><b>Onde erram:</b> cortar (x + 2) e esquecer que x = −2 continua proibido. Ou multiplicar por 5x + 10 sem saber o sinal e achar só um lado (A ou B).</div>
+      <div class="box bizu"><b>Bizu:</b> numerador e denominador com a mesma raiz? Fatore e simplifique, mas guarde a raiz do denominador como valor proibido.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="b">
+  <header><span class="num">8</span><h3>Conjunto universo</h3><span class="src">AFA 2018</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sobre a inequação <span class="fr"><span>3x² + 2x</span><span>x</span></span> ≥ x³, considerando o conjunto universo U ⊂ ℝ, é INCORRETO afirmar que possui conjunto solução</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">unitário se U = {x ∈ ℝ | x &gt; 0 e x = 2k, k ∈ ℤ*₊}</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">vazio se U = [2, +∞[</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">com infinitas soluções se U = {x ∈ ℝ | x = 2k + 1, k ∈ ℤ₋}</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">com infinitas soluções se U = {x ∈ ℝ* | x ≤ 2}</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Resolver em ℝ e depois ver o que sobra em cada universo.</p>
+      <div class="box idea"><b>Ideia:</b> resolva uma vez só em ℝ e depois “filtre” por cada U. Simplificando a fração (x ≠ 0): 3x + 2 ≥ x³.</div>
+      <div class="box exm"><b>Exemplo menor:</b> se a solução em ℝ é x ≤ 2, em U = {1, 2, 3} sobram {1, 2}; em U = {5, 6} não sobra nada.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>x ≠ 0: (3x² + 2x)/x = 3x + 2 ⇒ 3x + 2 ≥ x³ ⇒ x³ − 3x − 2 ≤ 0.</li>
+        <li>x = −1 é raiz: x³ − 3x − 2 = (x + 1)²(x − 2).</li>
+        <li>(x + 1)² ≥ 0 ⇒ o sinal é o de (x − 2): ≤ 0 ⇔ x ≤ 2. Solução em ℝ: x ≤ 2, x ≠ 0.</li>
+        <li>a) U = {2, 4, 6, …} ⇒ só o 2 ⇒ unitário ✔ (correta).</li>
+        <li>b) U = [2, +∞[ ⇒ sobra o 2 ⇒ <b>não</b> é vazio ⇒ INCORRETA.</li>
+        <li>c) U = {1, −1, −3, −5, …} (k ≤ 0) ⇒ todos ≤ 2 ⇒ infinitas ✔.</li>
+        <li>d) U = {x ≠ 0, x ≤ 2} ⇒ todo U é solução ⇒ infinitas ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">B) é a incorreta</span></div>
+      <div class="box trap"><b>Onde erram:</b> esquecer que o 2 resolve (x³ − 3x − 2 = 0 em x = 2, e a inequação é “≥”). Ou esquecer o x ≠ 0 e se confundir na d.</div>
+      <div class="box bizu"><b>Bizu:</b> questão de “conjunto universo”: resolva em ℝ uma vez só e depois intersecte com cada U.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>A</td><td>Solução “x &lt; …” vindo de “&gt;”: o coeficiente de x é negativo.</td></tr>
+  <tr><td>2</td><td>C</td><td>Junte as frações: 1/(x² − 1) ≥ 0 ⇔ x² − 1 &gt; 0. ℝ − A inclui ±1.</td></tr>
+  <tr><td>3</td><td>D</td><td>Passe tudo para um lado e faça o quadro de sinais.</td></tr>
+  <tr><td>4</td><td>B</td><td>Raiz do numerador entra em “≤ 0” (x = 8); as do denominador nunca.</td></tr>
+  <tr><td>5</td><td>C</td><td>Expoente par só zera; o sinal vem de a·c.</td></tr>
+  <tr><td>6</td><td>B</td><td>f/g &lt; 0 ⇔ sinais opostos; extremos abertos.</td></tr>
+  <tr><td>7</td><td>C</td><td>Fatore pela raiz comum, simplifique e guarde x ≠ −2.</td></tr>
+  <tr><td>8</td><td>B</td><td>Resolva em ℝ (x ≤ 2, x ≠ 0) e filtre por cada universo.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Inequações – Aprofundamento<br>Questões de concursos (Colégio Naval, IME, EFOMM, EsPCEx, AFA); as sem banca são questões de treino.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='ineq-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 8/8.</b> Agora tente explicar a questão 8 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+
+/* plot(svg, {xmin,xmax,ymin,ymax}, [ {f, cor, w, dash} ], extras) — desenha eixos e curvas */
+function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2],H=+s.getAttribute('viewBox').split(' ')[3],P=28;
+  const X=x=>P+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*P),Y=y=>H-P-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*P);
+  for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)el('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),stroke:'#eadfc6','stroke-width':1},s);
+  for(let y=Math.ceil(o.ymin);y<=o.ymax;y++)el('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),stroke:'#eadfc6','stroke-width':1},s);
+  el('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('text',{x:X(o.xmax)-4,y:Y(0)-6,'text-anchor':'end','font-size':12,fill:'#6b6b6b'},s,'x');
+  el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
+  (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
+  (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
+  const cid='clip'+s.id;const cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X(o.xmin),y:Y(o.ymax),width:X(o.xmax)-X(o.xmin),height:Y(o.ymin)-Y(o.ymax)},cp);
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=600,R=(o.ymax-o.ymin)*3;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-R||y>o.ymax+R){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none','clip-path':'url(#'+cid+')'},s);
+    if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
+  (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
+    if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});
+  return {X,Y};}
+
+})();
+</script>
+</body>
+</html>
