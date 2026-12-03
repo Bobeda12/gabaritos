@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Função Modular – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Função Modular (aprofundamento): distância na reta, equações e inequações com módulo, imagem, área, gráficos com f(|x|) e |f(x)| e módulos encaixados.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Função Modular – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="Gabarito comentado da lista de Função Modular (aprofundamento): distância na reta, equações e inequações com módulo, imagem, área, gráficos com f(|x|) e |f(x)| e módulos encaixados.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.figimg{height:auto;background:#fff;padding:8px;border:1px solid var(--line);border-radius:4px}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Função Modular</h1>
+    <ul class="meta">
+      <li><b>9</b> questões</li>
+      <li>EsPCEx · treino</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit Modular</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>|x − 1| &lt; |x + 3|</b><small>módulo como distância</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>|x − 1| + |x − 7| = 10</b><small>soma de distâncias</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>Afim decrescente</b><small>EsPCEx 2009 · coeficiente negativo</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>Imagem de |2x − 4| − |x + 1|</b><small>função por partes</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Área sob y = 6</b><small>gráfico em “banheira” · trapézio</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>Inequação com três módulos</b><small>pontos críticos e intervalos</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>f(|x|) e |f(x)|</b><small>transformações de gráfico</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>| ||x| − 1| − 1 | = 1/2</b><small>módulos encaixados, de fora para dentro</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex9"><span class="n">9</span><span><b>f(f(x)) = 0</b><small>composição: resolva em camadas</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit Modular (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>Definição</h4><span class="f">|a| = a se a ≥ 0; |a| = −a se a &lt; 0</span><p>O módulo “apaga o sinal”. Por isso |a| ≥ 0 sempre. Questões 3, 4 e 6.</p><p class="exm"><b>Ex.:</b> |5| = 5, |−5| = 5, |0| = 0.</p></div>
+  <div class="tool"><h4>Módulo é distância</h4><span class="f">|x − a| = distância de x até a</span><p>Pensar em distância resolve muita coisa sem conta. Questões 1 e 2.</p><p class="exm"><b>Ex.:</b> |x − 2| = 3: pontos a 3 unidades do 2 ⇒ x = −1 ou x = 5.</p></div>
+  <div class="tool"><h4>Equação e inequação</h4><span class="f">|u| = k ⇔ u = ±k  ·  |u| &lt; k ⇔ −k &lt; u &lt; k</span><p>Só vale com k ≥ 0. E |u| &gt; k ⇔ u &lt; −k ou u &gt; k. Questões 3, 8 e 9.</p><p class="exm"><b>Ex.:</b> |x − 1| &lt; 2 ⇔ −2 &lt; x − 1 &lt; 2 ⇔ −1 &lt; x &lt; 3.</p></div>
+  <div class="tool"><h4>Pontos críticos</h4><span class="f">onde cada módulo zera</span><p>Com vários módulos, marque os zeros na reta e resolva intervalo por intervalo, sem módulo. Questões 4, 5 e 6.</p><p class="exm"><b>Ex.:</b> |x| + |x − 2|: zeros em 0 e 2. Entre eles vale x + (2 − x) = 2.</p></div>
+  <div class="tool"><h4>f(|x|)</h4><span class="f">copia a parte x ≥ 0 no lado esquerdo</span><p>Apaga o que existe em x &lt; 0 e espelha o lado direito no eixo y. Questão 7.</p><p class="exm"><b>Ex.:</b> f(x) = x − 1 ⇒ f(|x|) = |x| − 1: um “V” com vértice em (0, −1).</p></div>
+  <div class="tool"><h4>|f(x)|</h4><span class="f">rebate para cima o que está abaixo do eixo x</span><p>O gráfico nunca fica negativo. Questões 7 e 8.</p><p class="exm"><b>Ex.:</b> |x − 1|: a reta x − 1 com a parte negativa (x &lt; 1) virada para cima.</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 9</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="c">
+  <header><span class="num">1</span><h3>|x − 1| &lt; |x + 3|</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Quantos números inteiros x satisfazem, simultaneamente, as condições<br>|x − 1| &lt; |x + 3| e |x| ≤ 4?</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">3</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">4</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">5</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">6</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">9</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos inteiros cumprem as duas condições ao mesmo tempo.</p>
+      <div class="box idea"><b>Ideia:</b> |x − 1| é a distância de x até 1 e |x + 3| é a distância de x até −3. A primeira condição diz: “x está mais perto de 1 do que de −3”. O ponto que fica no meio dos dois é −1.</div>
+      <div class="box exm"><b>Exemplo menor:</b> |x − 0| &lt; |x − 4| (mais perto de 0 que de 4): o meio é 2, então x &lt; 2. Teste x = 1: 1 &lt; 3 ✔; x = 3: 3 &lt; 1 ✘.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Ponto médio entre −3 e 1: (−3 + 1)/2 = −1. Mais perto de 1 ⇒ <b>x &gt; −1</b>.</li>
+        <li>Pela conta: elevando ao quadrado (os dois lados são ≥ 0), x² − 2x + 1 &lt; x² + 6x + 9 ⇒ −8x &lt; 8 ⇒ x &gt; −1.</li>
+        <li>|x| ≤ 4 ⇔ −4 ≤ x ≤ 4.</li>
+        <li>Juntando: −1 &lt; x ≤ 4 ⇒ inteiros 0, 1, 2, 3, 4 ⇒ <b>5</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) 5</span></div>
+      <div class="box trap"><b>Onde erram:</b> contar o −1 (lá as distâncias são iguais, 2 = 2, e a desigualdade é estrita) ou marcar 9, que é só a contagem de |x| ≤ 4.</div>
+      <div class="box bizu"><b>Bizu:</b> |x − a| &lt; |x − b| ⇔ x está do lado de a em relação ao ponto médio (a + b)/2.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="b">
+  <header><span class="num">2</span><h3>|x − 1| + |x − 7| = 10</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A soma das soluções reais da equação |x − 1| + |x − 7| = 10 é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">6</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">8</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">9</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">10</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">16</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A soma de todos os x que resolvem a equação.</p>
+      <div class="box idea"><b>Ideia:</b> é a soma das distâncias de x até 1 e até 7. Entre 1 e 7 essa soma vale sempre 6 (a distância entre eles). Para chegar a 10, x precisa sair do intervalo e “sobrar” 2 de cada lado.</div>
+      <div class="box exm"><b>Exemplo menor:</b> |x| + |x − 4| = 6: entre 0 e 4 a soma é 4; sobram 2, divididos em 1 para cada lado ⇒ x = −1 ou x = 5. Soma = 4.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Pontos críticos: 1 e 7.</li>
+        <li>x ≥ 7: (x − 1) + (x − 7) = 10 ⇒ 2x = 18 ⇒ x = 9 ✔.</li>
+        <li>1 ≤ x &lt; 7: (x − 1) + (7 − x) = 6 ≠ 10 ⇒ nenhuma solução.</li>
+        <li>x &lt; 1: (1 − x) + (7 − x) = 10 ⇒ −2x = 2 ⇒ x = −1 ✔.</li>
+        <li>Soma: 9 + (−1) = <b>8</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">B) 8</span></div>
+      <div class="box trap"><b>Onde erram:</b> resolver só “abrindo tudo com sinal +” (dá x = 9) e esquecer o caso x &lt; 1. Ou aceitar raiz de um intervalo onde ela não cai.</div>
+      <div class="box bizu"><b>Bizu:</b> as soluções de |x − a| + |x − b| = k são simétricas em relação a (a + b)/2. Então a soma é a + b = 1 + 7 = 8, direto.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="d">
+  <header><span class="num">3</span><h3>Afim decrescente</h3><span class="src">EsPCEx 2009</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Dada a função real modular f(x) = 8 + (|4k − 3| − 7) x, em que k é real. Todos os valores de k para que a função dada seja decrescente pertencem ao conjunto</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">k &gt; 2,5</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">k &lt; −1</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">−2,5 &lt; k &lt; −1</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">−1 &lt; k &lt; 2,5</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">k &lt; −1 ou k &gt; 2,5</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os k que deixam a função decrescente.</p>
+      <div class="box idea"><b>Ideia:</b> apesar do nome, f é uma função <b>afim</b> em x: f(x) = 8 + a·x, com a = |4k − 3| − 7. Afim é decrescente quando o coeficiente de x é negativo.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x) = 8 + (|k| − 2)x decresce se |k| &lt; 2 ⇔ −2 &lt; k &lt; 2. Teste k = 0: f(x) = 8 − 2x, decresce ✔.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Decrescente ⇔ |4k − 3| − 7 &lt; 0 ⇔ |4k − 3| &lt; 7.</li>
+        <li>−7 &lt; 4k − 3 &lt; 7 ⇒ −4 &lt; 4k &lt; 10 ⇒ <b>−1 &lt; k &lt; 2,5</b>.</li>
+        <li>Conferindo com k = 0: coeficiente |−3| − 7 = −4 &lt; 0 ✔. Com k = 3: |9| − 7 = 2 &gt; 0, cresce.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) −1 &lt; k &lt; 2,5</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar E: resolveu |4k − 3| &gt; 7, que é a condição para a função ser crescente.</div>
+      <div class="box bizu"><b>Bizu:</b> |u| &lt; k vira um “sanduíche” −k &lt; u &lt; k; |u| &gt; k vira “ou”.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="a">
+  <header><span class="num">4</span><h3>Imagem de |2x − 4| − |x + 1|</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere a função f: ℝ → ℝ dada por f(x) = |2x − 4| − |x + 1|. O conjunto imagem de f é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">[−3, +∞[</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">[−3, 3]</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">[0, +∞[</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">[6, +∞[</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">ℝ</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Todos os valores que f(x) assume.</p>
+      <div class="box idea"><b>Ideia:</b> com dois módulos, quebre a reta nos zeros (x = −1 e x = 2). Em cada pedaço f vira uma reta comum. Desenhe e veja até onde o gráfico desce e sobe.</div>
+      <div class="box exm"><b>Exemplo menor:</b> g(x) = |x| − 1 tem mínimo −1 em x = 0 e sobe para os dois lados ⇒ Im = [−1, +∞[.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>x &lt; −1: (4 − 2x) − (−x − 1) = −x + 5. Vai de +∞ até 6 (em x = −1).</li>
+        <li>−1 ≤ x &lt; 2: (4 − 2x) − (x + 1) = −3x + 3. Desce de 6 até −3 (em x = 2).</li>
+        <li>x ≥ 2: (2x − 4) − (x + 1) = x − 5. Sobe de −3 até +∞.</li>
+        <li>Menor valor: f(2) = −3; não há teto. <b>Im = [−3, +∞[</b>.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 420 300" width="420" id="g4" role="img" aria-label="Gráfico de módulo de 2x menos 4 menos módulo de x mais 1, com mínimo menos 3 em x igual a 2"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">A) [−3, +∞[</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar C achando que “módulo nunca dá negativo”: aqui é uma <b>diferença</b> de módulos, que pode ser negativa.</div>
+      <div class="box bizu"><b>Bizu:</b> soma ou diferença de módulos é uma poligonal: o mínimo (ou máximo) está sempre em um dos pontos críticos. Basta calcular f neles e olhar as pontas.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="a">
+  <header><span class="num">5</span><h3>Área sob y = 6</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A área da região do plano limitada pelo gráfico da função f(x) = |x + 1| + |x − 3| e pela reta y = 6 é igual a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">10</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">12</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">16</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">20</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">24</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A área entre o gráfico de f e a reta horizontal y = 6.</p>
+      <div class="box idea"><b>Ideia:</b> entre −1 e 3, f vale sempre 4 (distância entre −1 e 3). Fora disso sobe com inclinação 2. O gráfico tem forma de “banheira”, e a região até y = 6 é um trapézio.</div>
+      <div class="box exm"><b>Exemplo menor:</b> |x| + |x − 2| e a reta y = 4: fundo plano y = 2 de 0 a 2; corta y = 4 em x = −1 e x = 3. Trapézio de bases 4 e 2, altura 2: área (4 + 2)·2/2 = 6.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>−1 ≤ x ≤ 3: f(x) = (x + 1) + (3 − x) = 4.</li>
+        <li>x &gt; 3: f(x) = 2x − 2 = 6 ⇒ x = 4. x &lt; −1: f(x) = −2x + 2 = 6 ⇒ x = −2.</li>
+        <li>Trapézio entre y = 4 e y = 6: base maior de −2 a 4 (6), base menor de −1 a 3 (4), altura 6 − 4 = 2.</li>
+        <li>Área = (6 + 4)·2/2 = <b>10</b>.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 420 300" width="420" id="g5" role="img" aria-label="Gráfico em forma de banheira com o trapézio entre y igual a 4 e y igual a 6 destacado"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">A) 10</span></div>
+      <div class="box trap"><b>Onde erram:</b> calcular a área até o eixo x (a região é limitada pelo gráfico e pela reta, não pelo eixo) ou tratar a figura como triângulo, ignorando o fundo plano.</div>
+      <div class="box bizu"><b>Bizu:</b> |x − a| + |x − b| tem fundo plano de altura |a − b| entre a e b, e sobe com inclinação 2 fora. Desenhe antes de calcular área.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="d">
+  <header><span class="num">6</span><h3>Inequação com três módulos</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O conjunto solução, em ℝ, da inequação |x − 1| + |x + 3| ≤ |2x + 1| + 2 é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">[−3/2, 1/2]</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">]−∞, −3] ∪ [1, +∞[</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">ℝ</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">]−∞, −3/2] ∪ [1/2, +∞[</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">[−3, −3/2] ∪ [1/2, 1]</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Todos os x que satisfazem a desigualdade.</p>
+      <div class="box idea"><b>Ideia:</b> pontos críticos: −3, −1/2 e 1. Eles dividem a reta em 4 intervalos; em cada um os módulos “abrem” com sinal fixo e sobra uma inequação do 1º grau.</div>
+      <div class="box exm"><b>Exemplo menor:</b> |x| ≤ |x − 2|: zeros 0 e 2. x &lt; 0: −x ≤ 2 − x sempre ✔; 0 ≤ x &lt; 2: x ≤ 2 − x ⇒ x ≤ 1; x ≥ 2: x ≤ x − 2 nunca. S = ]−∞, 1].</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>x &lt; −3: (1 − x) + (−x − 3) ≤ (−2x − 1) + 2 ⇒ −2x − 2 ≤ −2x + 1 ⇒ −2 ≤ 1, <b>sempre</b> ✔.</li>
+        <li>−3 ≤ x &lt; −1/2: (1 − x) + (x + 3) ≤ (−2x − 1) + 2 ⇒ 4 ≤ −2x + 1 ⇒ x ≤ −3/2. Fica [−3, −3/2].</li>
+        <li>−1/2 ≤ x &lt; 1: 4 ≤ (2x + 1) + 2 ⇒ x ≥ 1/2. Fica [1/2, 1[.</li>
+        <li>x ≥ 1: (x − 1) + (x + 3) ≤ 2x + 3 ⇒ 2x + 2 ≤ 2x + 3, <b>sempre</b> ✔.</li>
+        <li>União: <b>]−∞, −3/2] ∪ [1/2, +∞[</b>. Teste x = 0 (fora): 1 + 3 = 4 ≤ 1 + 2 = 3? ✘, coerente.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>intervalo</th><th>vira</th><th>solução</th></tr><tr><td>x &lt; −3</td><td>−2 ≤ 1</td><td>todo o intervalo</td></tr><tr><td>−3 ≤ x &lt; −1/2</td><td>x ≤ −3/2</td><td>[−3, −3/2]</td></tr><tr><td>−1/2 ≤ x &lt; 1</td><td>x ≥ 1/2</td><td>[1/2, 1[</td></tr><tr><td>x ≥ 1</td><td>2 ≤ 3</td><td>todo o intervalo</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">D) ]−∞, −3/2] ∪ [1/2, +∞[</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar E: resolveu só os dois intervalos do meio e esqueceu que nos de fora a desigualdade vale sempre.</div>
+      <div class="box bizu"><b>Bizu:</b> quando um intervalo vira algo como “−2 ≤ 1”, o intervalo <b>inteiro</b> entra na solução; se vira “3 ≤ 1”, nenhum ponto dele entra.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="e">
+  <header><span class="num">7</span><h3>f(|x|) e |f(x)|</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O gráfico abaixo representa a função f: [−3, 3] → ℝ, formada por três segmentos de reta.<div class="fig"><img class="figimg" src="q7.png" alt="Gráfico de f formado por três segmentos de reta" loading="lazy" style="max-width:min(100%,380px)"></div>Considere as afirmações:<br>I. A equação f(|x|) = 1 tem exatamente duas soluções.<br>II. A equação |f(x)| = 1 tem exatamente seis soluções.<br>III. f(|x|) = f(x) para todo x ∈ [−3, 3].<br>IV. A equação f(|x|) = 2 tem exatamente duas soluções.<br>Estão corretas apenas</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">I e III.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">II e III.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">I, II e IV.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">II, III e IV.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">I e II.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quais afirmações são verdadeiras.</p>
+      <div class="box idea"><b>Ideia:</b> leia os pontos do gráfico: (−3, −1), (−1, 2), (1, −2), (3, 1). Para f(|x|), vale só a parte x ≥ 0, espelhada para a esquerda. Para |f(x)|, a parte abaixo do eixo x sobe.</div>
+      <div class="box exm"><b>Exemplo menor:</b> g(x) = x em [−2, 2]: g(|x|) = |x| (um “V”) e |g(x)| = |x| também. Mas g(|x|) = g(x) só para x ≥ 0: g(−1) = −1 e g(|−1|) = 1.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Na parte x ≥ 0, f desce de 0 até −2 (em x = 1) e sobe até 1 (em x = 3). O maior valor ali é 1, só em x = 3.</li>
+        <li>I. f(|x|) = 1 ⇔ |x| = 3 ⇔ x = ±3: <b>duas</b> soluções ✔.</li>
+        <li>II. |f(x)| = 1 ⇔ f(x) = 1 ou f(x) = −1. f = 1 em x = −5/3, x = −1/2 e x = 3; f = −1 em x = −3, x = 1/2 e x = 5/3: <b>seis</b> ✔.</li>
+        <li>III. x = −1: f(|−1|) = f(1) = −2, mas f(−1) = 2 ✘.</li>
+        <li>IV. Em x ≥ 0, f nunca chega a 2, então f(|x|) = 2 não tem solução ✘.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 440 300" width="440" id="g7" role="img" aria-label="Gráfico de f com as retas y igual a 1 e y igual a menos 1 marcando as seis soluções de módulo de f igual a 1"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">E) I e II</span></div>
+      <div class="box trap"><b>Onde erram:</b> em IV, olhar o pico 2 que aparece em x = −1: em f(|x|) a parte esquerda original é <b>apagada</b> e trocada pelo espelho da direita.</div>
+      <div class="box bizu"><b>Bizu:</b> f(|x|): use só x ≥ 0 e espelhe. |f(x)|: rebata para cima. Em |f(x)| = k, conte os cortes com y = k e com y = −k.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="b">
+  <header><span class="num">8</span><h3>| ||x| − 1| − 1 | = 1/2</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O número de soluções reais da equação | ||x| − 1| − 1 | = <span class="fr"><span>1</span><span>2</span></span> é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">4</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">6</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">8</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">10</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">12</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos x resolvem a equação.</p>
+      <div class="box idea"><b>Ideia:</b> tire os módulos <b>de fora para dentro</b>, usando |u| = k ⇔ u = ±k. Em cada etapa, descarte o caso em que um módulo teria que ser negativo.</div>
+      <div class="box exm"><b>Exemplo menor:</b> ||x| − 1| = 1 ⇒ |x| − 1 = ±1 ⇒ |x| = 2 ou |x| = 0 ⇒ x = ±2 ou x = 0: três soluções.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Fora: ||x| − 1| − 1 = ±1/2 ⇒ ||x| − 1| = 3/2 ou ||x| − 1| = 1/2.</li>
+        <li>||x| − 1| = 3/2 ⇒ |x| − 1 = ±3/2 ⇒ |x| = 5/2 ou |x| = −1/2 (não serve) ⇒ x = ±5/2: 2 soluções.</li>
+        <li>||x| − 1| = 1/2 ⇒ |x| = 3/2 ou |x| = 1/2 ⇒ x = ±3/2, ±1/2: 4 soluções.</li>
+        <li>Total: <b>6</b>.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 420 260" width="420" id="g8" role="img" aria-label="Gráfico em W duplo cortado pela reta y igual a meio em seis pontos"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) 6</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 8 contando |x| = −1/2 como se desse ±1/2. Módulo nunca é negativo: esse ramo morre ali.</div>
+      <div class="box bizu"><b>Bizu:</b> cada camada de módulo pode dobrar as soluções, mas só os valores ≥ 0 sobrevivem. Conte no fim e confira no gráfico.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 9 ============ -->
+<article class="ex" id="ex9" data-ans="e">
+  <header><span class="num">9</span><h3>f(f(x)) = 0</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja f: ℝ → ℝ a função dada por f(x) = |x − 3| − 2. A soma de todas as soluções reais da equação f(f(x)) = 0 é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">3</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">6</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">8</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">10</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">12</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A soma de todos os x com f(f(x)) = 0.</p>
+      <div class="box idea"><b>Ideia:</b> chame y = f(x). Primeiro descubra quais y têm f(y) = 0; depois, para cada um, resolva f(x) = y.</div>
+      <div class="box exm"><b>Exemplo menor:</b> g(x) = |x| − 1: g(y) = 0 ⇒ y = ±1. g(x) = 1 ⇒ x = ±2; g(x) = −1 ⇒ x = 0. Soluções de g(g(x)) = 0: −2, 0, 2.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>f(y) = 0 ⇔ |y − 3| = 2 ⇔ y = 1 ou y = 5.</li>
+        <li>f(x) = 1 ⇔ |x − 3| = 3 ⇔ x = 0 ou x = 6.</li>
+        <li>f(x) = 5 ⇔ |x − 3| = 7 ⇔ x = −4 ou x = 10.</li>
+        <li>Soma: 0 + 6 − 4 + 10 = <b>12</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>y com f(y) = 0</th><th>f(x) = y</th><th>soluções x</th></tr><tr><td>1</td><td>|x − 3| = 3</td><td>0 e 6</td></tr><tr><td>5</td><td>|x − 3| = 7</td><td>−4 e 10</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">E) 12</span></div>
+      <div class="box trap"><b>Onde erram:</b> parar nas raízes de f (1 e 5) e somar 6. Essas são as soluções de f(x) = 0, não de f(f(x)) = 0.</div>
+      <div class="box bizu"><b>Bizu:</b> as soluções de |x − 3| = k são simétricas em torno de 3, e cada par soma 6. Dois pares ⇒ 12.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>C</td><td>Mais perto de 1 que de −3 ⇒ x &gt; −1; com |x| ≤ 4 sobram 0 a 4.</td></tr>
+  <tr><td>2</td><td>B</td><td>Soma de distâncias: soluções −1 e 9, simétricas em torno de 4.</td></tr>
+  <tr><td>3</td><td>D</td><td>Afim decrescente: |4k − 3| &lt; 7 ⇒ −1 &lt; k &lt; 2,5.</td></tr>
+  <tr><td>4</td><td>A</td><td>Poligonal com mínimo f(2) = −3 e pontas subindo.</td></tr>
+  <tr><td>5</td><td>A</td><td>Banheira: trapézio de bases 6 e 4 e altura 2.</td></tr>
+  <tr><td>6</td><td>D</td><td>Quatro intervalos; os de fora valem sempre.</td></tr>
+  <tr><td>7</td><td>E</td><td>f(|x|) espelha a direita; |f(x)| = 1 corta seis vezes.</td></tr>
+  <tr><td>8</td><td>B</td><td>De fora para dentro: |x| = 5/2, 3/2, 1/2 ⇒ 6 soluções.</td></tr>
+  <tr><td>9</td><td>E</td><td>f(y) = 0 ⇒ y = 1 ou 5; cada um gera um par que soma 6.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Função Modular – Aprofundamento<br>A questão 3 é da EsPCEx 2009; as demais são questões de treino.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='mod-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 9/9.</b> Agora tente explicar a questão 9 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+
+/* plot(svg, {xmin,xmax,ymin,ymax}, [ {f, cor, w, dash} ], extras) — desenha eixos e curvas */
+function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2],H=+s.getAttribute('viewBox').split(' ')[3],P=28;
+  const X=x=>P+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*P),Y=y=>H-P-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*P);
+  for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)el('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),stroke:'#eadfc6','stroke-width':1},s);
+  for(let y=Math.ceil(o.ymin);y<=o.ymax;y++)el('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),stroke:'#eadfc6','stroke-width':1},s);
+  el('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('text',{x:X(o.xmax)-4,y:Y(0)-6,'text-anchor':'end','font-size':12,fill:'#6b6b6b'},s,'x');
+  el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
+  (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
+  (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
+  const cid='clip'+s.id;const cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X(o.xmin),y:Y(o.ymax),width:X(o.xmax)-X(o.xmin),height:Y(o.ymin)-Y(o.ymax)},cp);
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=600,R=(o.ymax-o.ymin)*3;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-R||y>o.ymax+R){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none','clip-path':'url(#'+cid+')'},s);
+    if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
+  (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
+    if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});
+  return {X,Y};}
+
+(function(){const s=document.getElementById('g4');if(!s)return;
+  plot(s,{xmin:-3,xmax:7,ymin:-4,ymax:9,ticks:[[-1,'−1'],[2,'2'],[5,'5']],yticks:[[6,'6'],[-3,'−3']]},
+   [{f:x=>Math.abs(2*x-4)-Math.abs(x+1),cor:'#1d4f91',rot:[5.2,1.6,'f']}],
+   [[-1,6,'(−1, 6)'],[2,-3,'mínimo (2, −3)','#1f7a4d']]);
+})();
+(function(){const s=document.getElementById('g5');if(!s)return;
+  const o={xmin:-3,xmax:5,ymin:-1,ymax:9,ticks:[[-2,'−2'],[-1,'−1'],[3,'3'],[4,'4']],yticks:[[4,'4'],[6,'6']]};
+  const g=plot(s,o,[{f:x=>Math.abs(x+1)+Math.abs(x-3),cor:'#1d4f91'}],[]);
+  el('polygon',{points:[[-2,6],[4,6],[3,4],[-1,4]].map(p=>g.X(p[0])+','+g.Y(p[1])).join(' '),fill:'#a67c1f','fill-opacity':.3,stroke:'#a67c1f','stroke-width':1.5},s);
+  el('line',{x1:g.X(o.xmin),y1:g.Y(6),x2:g.X(o.xmax),y2:g.Y(6),stroke:'#b3261e','stroke-dasharray':'6 4','stroke-width':1.5},s);
+  el('text',{x:g.X(4.2),y:g.Y(6.4),'font-size':12,'font-weight':700,fill:'#b3261e'},s,'y = 6');
+  el('text',{x:g.X(0.2),y:g.Y(4.8),'font-size':12,'font-weight':700,fill:'#7a5a12'},s,'área 10');
+})();
+(function(){const s=document.getElementById('g7');if(!s)return;
+  const o={xmin:-3.5,xmax:3.5,ymin:-2.5,ymax:2.5,ticks:[[-3,'−3'],[-1,'−1'],[1,'1'],[3,'3']],yticks:[[1,'1'],[-1,'−1']]};
+  const f=x=>x<-1?-1+1.5*(x+3):x<1?-2*x:-2+1.5*(x-1);
+  const g=plot(s,o,[{f:x=>(x<-3||x>3)?NaN:f(x),cor:'#1d4f91'}],
+   [[-5/3,1,'','#1f7a4d'],[-0.5,1,'','#1f7a4d'],[3,1,'','#1f7a4d'],[-3,-1,'','#b3261e'],[0.5,-1,'','#b3261e'],[5/3,-1,'','#b3261e']]);
+  [[1,'#1f7a4d','y = 1'],[-1,'#b3261e','y = −1']].forEach(([v,c,t])=>{
+    el('line',{x1:g.X(o.xmin),y1:g.Y(v),x2:g.X(o.xmax),y2:g.Y(v),stroke:c,'stroke-dasharray':'6 4','stroke-width':1.3},s);
+    el('text',{x:g.X(-3.4),y:g.Y(v)-6,'font-size':12,'font-weight':700,fill:c},s,t);});
+})();
+(function(){const s=document.getElementById('g8');if(!s)return;
+  const o={xmin:-3.2,xmax:3.2,ymin:-0.3,ymax:1.6,ticks:[[-2.5,'−5/2'],[-1.5,'−3/2'],[-0.5,'−1/2'],[0.5,'1/2'],[1.5,'3/2'],[2.5,'5/2']],yticks:[[0.5,'1/2'],[1,'1']]};
+  const g=plot(s,o,[{f:x=>Math.abs(Math.abs(Math.abs(x)-1)-1),cor:'#1d4f91'}],
+   [-2.5,-1.5,-0.5,0.5,1.5,2.5].map(x=>[x,0.5,'','#1f7a4d']));
+  el('line',{x1:g.X(o.xmin),y1:g.Y(.5),x2:g.X(o.xmax),y2:g.Y(.5),stroke:'#1f7a4d','stroke-dasharray':'6 4','stroke-width':1.3},s);
+})();
+
+})();
+</script>
+</body>
+</html>

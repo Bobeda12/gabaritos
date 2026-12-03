@@ -5,6 +5,16 @@
    ========================================================= */
 window.MATERIAS = [
   {
+    "pasta": "modular-aprofundamento",
+    "aba": "Modular",
+    "titulo": "Função Modular",
+    "nivel": "Aprofundamento",
+    "desc": "Módulo como distância, equações e inequações com vários módulos, imagem, área e gráficos de f(|x|) e |f(x)|.",
+    "bancas": "EsPCEx · treino",
+    "questoes": 9,
+    "chave": "mod-aprof-respostas"
+  },
+  {
     "pasta": "inequacoes-aprofundamento",
     "aba": "Inequações",
     "titulo": "Inequações",
