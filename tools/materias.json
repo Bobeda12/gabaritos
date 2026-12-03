@@ -1,5 +1,15 @@
 [
   {
+    "pasta": "conjuntos-aprofundamento",
+    "aba": "Conjuntos",
+    "titulo": "Conjuntos",
+    "nivel": "Aprofundamento",
+    "desc": "Conjunto das partes, álgebra de conjuntos, inclusão-exclusão, limites da interseção e três conjuntos.",
+    "bancas": "ITA · Escola Naval · EFOMM · EPCAR · EsPCEx",
+    "questoes": 9,
+    "chave": "conj-aprof-respostas"
+  },
+  {
     "pasta": "inicio-funcoes-aprofundamento",
     "aba": "Funções",
     "titulo": "Início de Funções",

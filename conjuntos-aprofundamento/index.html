@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conjuntos – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Conjuntos (aprofundamento): conjunto das partes, intervalos de conjuntos, álgebra de conjuntos, inclusão-exclusão, máximos e mínimos de interseção e diagramas com três conjuntos.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Conjuntos – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="Gabarito comentado da lista de Conjuntos (aprofundamento): conjunto das partes, intervalos de conjuntos, álgebra de conjuntos, inclusão-exclusão, máximos e mínimos de interseção e diagramas com três conjuntos.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.figimg{height:auto;background:#fff;padding:8px;border:1px solid var(--line);border-radius:4px}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Conjuntos</h1>
+    <ul class="meta">
+      <li><b>9</b> questões</li>
+      <li>ITA · Escola Naval · EFOMM · EPCAR · EsPCEx</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit Conjuntos</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>|P(P(A))| = 16</b><small>2ⁿ aplicado duas vezes</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>B ⊂ X ⊂ A</b><small>Escola Naval 2017 · subconjuntos de A − B</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>(A ∪ B) ∩ (A ∪ <span style="text-decoration:overline">B</span>) ∩ (<span style="text-decoration:overline">A</span> ∪ B)</b><small>distributiva ao contrário</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>[A − (A ∩ B)] ∩ B = C</b><small>EPCAR · “necessariamente”</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Descobrir C</b><small>EsPCEx 1998 · por eliminação</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>Múltiplos de 4, de 10 e ímpares</b><small>interseção escondida no mmc</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>Menor e maior n(A ∩ B)</b><small>o universo limita</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>Maior n(C)</b><small>EFOMM · 7 regiões, 4 equações</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex9"><span class="n">9</span><span><b>n(A) + n(B) + n(C)</b><small>ITA 2000 · inclusão-exclusão</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit Conjuntos (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>Conjunto das partes</h4><span class="f">n(A) = k ⇒ n(P(A)) = 2<sup>k</sup></span><p>P(A) é o conjunto de todos os subconjuntos de A (inclui ∅ e o próprio A). Questões 1 e 2.</p><p class="exm"><b>Ex.:</b> A = {1, 2}: P(A) = {∅, {1}, {2}, {1, 2}}, 4 = 2² elementos.</p></div>
+  <div class="tool"><h4>Álgebra de conjuntos</h4><span class="f">∩ funciona como “vezes”, ∪ como “mais”</span><p>Distributivas: A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) e A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C). Questão 3.</p><p class="exm"><b>Ex.:</b> B ∩ <span style="text-decoration:overline">B</span> = ∅ e B ∪ <span style="text-decoration:overline">B</span> = U.</p></div>
+  <div class="tool"><h4>Diferença</h4><span class="f">A − B = A ∩ <span style="text-decoration:overline">B</span></span><p>Os elementos de A que não estão em B. Questão 4.</p><p class="exm"><b>Ex.:</b> {1, 2, 3} − {2, 5} = {1, 3}.</p></div>
+  <div class="tool"><h4>Inclusão-exclusão (2)</h4><span class="f">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</span><p>Quem está nos dois foi contado duas vezes. Questões 6 e 7.</p><p class="exm"><b>Ex.:</b> 30 gostam de chá, 20 de café, 8 dos dois: 30 + 20 − 8 = 42 gostam de pelo menos um.</p></div>
+  <div class="tool"><h4>Inclusão-exclusão (3)</h4><span class="f">n(A ∪ B ∪ C) = Σn − Σn(dois a dois) + n(A ∩ B ∩ C)</span><p>Some os três, tire as interseções duplas, devolva a tripla. Questão 9.</p><p class="exm"><b>Ex.:</b> n = 5, 6, 7; duplas 2, 3, 1; tripla 1: 18 − 6 + 1 = 13.</p></div>
+  <div class="tool"><h4>Diagrama por regiões</h4><span class="f">três conjuntos = 7 regiões</span><p>Dê um nome a cada região (só A, só B, A e B sem C…) e escreva cada dado como soma de regiões. Questões 5 e 8.</p><p class="exm"><b>Ex.:</b> n(A − C) = (só A) + (A e B, sem C).</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 9</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="b">
+  <header><span class="num">1</span><h3>|P(P(A))| = 16</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja A um conjunto tal que o conjunto das partes de P(A) possui 16 elementos, ou seja, |P(P(A))| = 16. Então A possui quantos elementos?</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">8</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">2</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">4</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">1</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">0</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos elementos tem A.</p>
+      <div class="box idea"><b>Ideia:</b> aplique a regra 2ⁿ duas vezes, em camadas: P(A) tem 2ⁿ elementos; P(P(A)) tem 2 elevado a esse número.</div>
+      <div class="box exm"><b>Exemplo menor:</b> A = {x}: P(A) = {∅, {x}} (2 elementos) e P(P(A)) tem 2² = 4 elementos.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>n(A) = n ⇒ n(P(A)) = 2ⁿ.</li>
+        <li>n(P(P(A))) = 2<sup>(2ⁿ)</sup> = 16 = 2⁴ ⇒ 2ⁿ = 4 ⇒ n = <b>2</b>.</li>
+        <li>No concreto: A = {x, y} tem 4 subconjuntos, e um conjunto de 4 elementos tem 16 subconjuntos ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">B) 2</span></div>
+      <div class="box trap"><b>Onde erram:</b> parar em 2ⁿ = 16 e marcar 4 (aplicou a fórmula uma vez só).</div>
+      <div class="box bizu"><b>Bizu:</b> P(P(A)) é uma “torre”: 2 elevado a 2ⁿ. Resolva de fora para dentro.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="a">
+  <header><span class="num">2</span><h3>B ⊂ X ⊂ A</h3><span class="src">Escola Naval 2017</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A é um conjunto com n elementos e B é um subconjunto de A com p elementos, com n &gt; p e n, p ∈ ℕ. Determine o número de conjuntos X tais que B ⊂ X ⊂ A.</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">2<sup>n − p</sup></span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">2<sup>n − p + 1</sup></span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">2<sup>n + p</sup></span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">2<sup>n + p − 1</sup></span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">2<sup>n − p − 1</sup></span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos conjuntos X ficam “entre” B e A.</p>
+      <div class="box idea"><b>Ideia:</b> todo X desses é B mais um pedaço de A − B. Escolher X é o mesmo que escolher um subconjunto de A − B, que tem n − p elementos.</div>
+      <div class="box exm"><b>Exemplo menor:</b> A = {1, 2, 3}, B = {1}: X pode ser {1}, {1, 2}, {1, 3}, {1, 2, 3}. São 4 = 2² = 2³⁻¹ ✔.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>X precisa conter B inteiro; os outros elementos de X vêm de A − B.</li>
+        <li>Cada subconjunto Y de A − B gera um X = B ∪ Y, e vice-versa.</li>
+        <li>n(A − B) = n − p ⇒ <b>2<sup>n − p</sup></b> conjuntos X.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">A) 2<sup>n − p</sup></span></div>
+      <div class="box trap"><b>Onde erram:</b> contar os subconjuntos de A inteiro (2ⁿ) ou somar p no expoente.</div>
+      <div class="box bizu"><b>Bizu:</b> conjuntos “presos” entre B e A: 2 elevado ao número de elementos livres (os de A − B). Aqui ⊂ é inclusão ampla (X pode ser B ou A).</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="c">
+  <header><span class="num">3</span><h3>Álgebra de conjuntos</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sejam A e B subconjuntos de um conjunto universo U, e seja <span style="text-decoration:overline">X</span> o complementar de X em relação a U. A operação (A ∪ B) ∩ (A ∪ <span style="text-decoration:overline">B</span>) ∩ (<span style="text-decoration:overline">A</span> ∪ B) é sempre equivalente a:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">A ∪ B</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">A − B</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">A ∩ B</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">B − A</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">∅</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Uma forma simplificada da expressão.</p>
+      <div class="box idea"><b>Ideia:</b> os dois primeiros fatores têm A em comum: dá para “colocar A em evidência”, como na álgebra comum.</div>
+      <div class="box exm"><b>Exemplo menor:</b> (x + y)(x + 1 − y)… na álgebra de conjuntos é mais simples: (A ∪ C) ∩ (A ∪ <span style="text-decoration:overline">C</span>) = A ∪ (C ∩ <span style="text-decoration:overline">C</span>) = A ∪ ∅ = A.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>(A ∪ B) ∩ (A ∪ <span style="text-decoration:overline">B</span>) = A ∪ (B ∩ <span style="text-decoration:overline">B</span>) = A ∪ ∅ = A.</li>
+        <li>Sobra A ∩ (<span style="text-decoration:overline">A</span> ∪ B) = (A ∩ <span style="text-decoration:overline">A</span>) ∪ (A ∩ B) = ∅ ∪ (A ∩ B).</li>
+        <li>Resultado: <b>A ∩ B</b>.</li>
+        <li>Teste com U = {1, 2, 3, 4}, A = {1, 2}, B = {2, 3}: (A ∪ B) = {1, 2, 3}; A ∪ B̄ = {1, 2, 4}; Ā ∪ B = {2, 3, 4}. Interseção = {2} = A ∩ B ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) A ∩ B</span></div>
+      <div class="box trap"><b>Onde erram:</b> partir para o diagrama de Venn e errar o sombreado. A álgebra resolve em duas linhas.</div>
+      <div class="box bizu"><b>Bizu:</b> a distributiva funciona nos dois sentidos: (A ∪ B) ∩ (A ∪ C) = A ∪ (B ∩ C).</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="d">
+  <header><span class="num">4</span><h3>[A − (A ∩ B)] ∩ B = C</h3><span class="src">EPCAR</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Dados os conjuntos finitos A, B e C tais que [A − (A ∩ B)] ∩ B = C, pode-se afirmar, necessariamente, que:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">C ⊂ (A × B)</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">n(A − B) &lt; n(B)</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">n(A ∩ C) &gt; n(A ∩ B) − n(B)</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">n(B ∩ C) = n(C)</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A afirmação verdadeira em todos os casos.</p>
+      <div class="box idea"><b>Ideia:</b> simplifique antes de testar alternativas: A − (A ∩ B) é A − B, e nada de A − B está em B. Então C é sempre vazio.</div>
+      <div class="box exm"><b>Exemplo menor:</b> A = {1, 2}, B = {2, 3}: A − (A ∩ B) = {1}; {1} ∩ B = ∅.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>A − (A ∩ B) = A − B (tira de A o que também está em B).</li>
+        <li>C = (A − B) ∩ B = ∅.</li>
+        <li>d) n(B ∩ C) = n(∅) = 0 = n(C). Sempre ✔.</li>
+        <li>b) Com A grande e B pequeno, falha ✘.</li>
+        <li>c) Vira 0 &gt; n(A ∩ B) − n(B). Se B ⊂ A, o lado direito é 0 e fica 0 &gt; 0 ✘.</li>
+        <li>a) ∅ está contido em qualquer conjunto se “⊂” for inclusão ampla; com a leitura de inclusão estrita, falha quando A × B = ∅. A banca considera só a d.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) n(B ∩ C) = n(C)</span></div>
+      <div class="box trap"><b>Onde erram:</b> ler “necessariamente” como “possivelmente”: várias alternativas valem em alguns casos, só a d vale em todos.</div>
+      <div class="box bizu"><b>Bizu:</b> em questão de “necessariamente”, simplifique a expressão primeiro e procure um contraexemplo para cada alternativa.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="c">
+  <header><span class="num">5</span><h3>Descobrir C</h3><span class="src">EsPCEx 1998</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considerando as seguintes condições:<br>A ∪ B ∪ C = {n ∈ ℕ | 1 ≤ n ≤ 10}, A ∪ B = {n ∈ ℕ | 1 ≤ n ≤ 8},<br>A ∩ B = {2, 3, 8}, A ∩ C = {2, 7}, B ∩ C = {2, 5, 6},<br>determine o conjunto C.</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">{9, 10}</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">{5, 6, 9, 10}</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">{2, 5, 6, 7, 9, 10}</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">{2, 5, 6, 7}</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">A ∪ B</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Todos os elementos de C.</p>
+      <div class="box idea"><b>Ideia:</b> C tem três tipos de elemento: os que só estão em C (9 e 10, que faltam em A ∪ B), os que estão em C e em A, e os que estão em C e em B.</div>
+      <div class="box exm"><b>Exemplo menor:</b> A ∪ C = {1, 2, 3}, A = {1}, A ∩ C = ∅: C = {2, 3}, porque 2 e 3 só podem vir de C.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>9 e 10 estão em A ∪ B ∪ C mas não em A ∪ B ⇒ estão em C.</li>
+        <li>A ∩ C = {2, 7} e B ∩ C = {2, 5, 6} também são partes de C.</li>
+        <li>Nenhum outro número de 1 a 8 pode estar em C: ele estaria em A ou em B e apareceria numa dessas interseções.</li>
+        <li>C = <b>{2, 5, 6, 7, 9, 10}</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) {2, 5, 6, 7, 9, 10}</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar A ({9, 10}), esquecendo que as interseções com A e com B também são pedaços de C.</div>
+      <div class="box bizu"><b>Bizu:</b> C = (só C) ∪ (C ∩ A) ∪ (C ∩ B). Monte por partes.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="d">
+  <header><span class="num">6</span><h3>Múltiplos de 4, de 10 e ímpares</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere um subconjunto A ⊂ ℤ, com y elementos, no qual todo elemento é múltiplo de 4, múltiplo de 10 ou ímpar. Sabendo que, desses y elementos:<br>• 13 são múltiplos de 4;<br>• 7 são múltiplos de 10;<br>• 5 são múltiplos de 20; e<br>• 9 são números ímpares,<br>é correto dizer que y é um número:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">par menor que 19.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">ímpar entre 10 e 20.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">primo maior que 21.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">múltiplo de 12.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quanto vale y e qual a sua característica.</p>
+      <div class="box idea"><b>Ideia:</b> mmc(4, 10) = 20: ser múltiplo de 20 é o mesmo que ser múltiplo de 4 e de 10. Os 5 múltiplos de 20 são a interseção. E os ímpares não se misturam com os outros (múltiplos de 4 e de 10 são pares).</div>
+      <div class="box exm"><b>Exemplo menor:</b> múltiplos de 2 e de 3 numa lista: múltiplo dos dois = múltiplo de 6. 10 pares, 6 múltiplos de 3, 2 múltiplos de 6 ⇒ 10 + 6 − 2 = 14.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Múltiplos de 4 ou de 10: 13 + 7 − 5 = 15.</li>
+        <li>Ímpares: 9, todos fora desse grupo.</li>
+        <li>y = 15 + 9 = 24 = 2·12 ⇒ <b>múltiplo de 12</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) múltiplo de 12</span></div>
+      <div class="box trap"><b>Onde erram:</b> somar tudo (13 + 7 + 5 + 9 = 34) ou não descontar a interseção (13 + 7 + 9 = 29).</div>
+      <div class="box bizu"><b>Bizu:</b> quando o enunciado não dá a interseção, procure-a escondida: mmc, “e ao mesmo tempo”, etc.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="b">
+  <header><span class="num">7</span><h3>Menor e maior n(A ∩ B)</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sejam A e B subconjuntos de um conjunto universo U, sendo n(U) = 120, n(A) = 75, n(B) = 68. O menor e o maior valor que n(A ∩ B) pode assumir são, respectivamente:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">0 e 68</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">23 e 68</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">23 e 75</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">7 e 68</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">23 e 120</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os limites possíveis para a interseção.</p>
+      <div class="box idea"><b>Ideia:</b> máximo: a interseção cabe dentro do menor conjunto. Mínimo: A ∪ B não pode passar de 120, então a sobra tem que estar na interseção.</div>
+      <div class="box exm"><b>Exemplo menor:</b> turma de 30: 20 jogam bola e 18 vôlei. 20 + 18 = 38 &gt; 30 ⇒ pelo menos 8 fazem os dois; no máximo 18.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Máximo: A ∩ B ⊂ B ⇒ n(A ∩ B) ≤ 68 (acontece se B ⊂ A).</li>
+        <li>Mínimo: n(A ∪ B) = 75 + 68 − n(A ∩ B) ≤ 120 ⇒ n(A ∩ B) ≥ 23 (acontece se A ∪ B = U).</li>
+        <li>Resposta: <b>23 e 68</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">B) 23 e 68</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar “0 e 68”, achando que A e B podem ser disjuntos. Não cabem: 75 + 68 = 143 &gt; 120.</div>
+      <div class="box bizu"><b>Bizu:</b> mínimo da interseção = n(A) + n(B) − n(U) (se der positivo); máximo = o menor dos dois.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="d">
+  <header><span class="num">8</span><h3>Maior n(C)</h3><span class="src">EFOMM</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Se X é um conjunto com número finito de elementos, n(X) representa o número de elementos do conjunto X. Considere os conjuntos A, B e C com as seguintes propriedades:<br>n(A ∪ B ∪ C) = 25, n(A − C) = 13, n(B − A) = 10, n(A ∩ C) = n(C − (A ∪ B)).<br>O maior valor possível de n(C) é igual a:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">9</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">10</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">11</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">12</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">13</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O maior número de elementos que C pode ter.</p>
+      <div class="box idea"><b>Ideia:</b> A ∪ B ∪ C se divide em quatro blocos sem sobreposição: A − C, B − A, A ∩ C e “só C”. Os dois últimos são iguais.</div>
+      <div class="box exm"><b>Exemplo menor:</b> Um bloco de 4 e outro de 6 cobrindo 14 elementos com dois pedaços iguais x: 4 + 6 + 2x = 14 ⇒ x = 2.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Blocos: (A − C) + (B − A) + (A ∩ C) + (só C) = 25.</li>
+        <li>13 + 10 + 2x = 25 ⇒ x = 1. Então n(A ∩ C) = 1 e n(só C) = 1.</li>
+        <li>C = (A ∩ C) + (só C) + (B ∩ C sem A) = 1 + 1 + bc.</li>
+        <li>bc é parte de B − A, que tem 10 elementos ⇒ bc ≤ 10.</li>
+        <li>Máximo: n(C) = 2 + 10 = <b>12</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) 12</span></div>
+      <div class="box trap"><b>Onde erram:</b> tentar preencher as sete regiões do diagrama: são 7 incógnitas e 4 equações; não fecha. Só precisa do bloco que importa.</div>
+      <div class="box bizu"><b>Bizu:</b> separe o total em blocos disjuntos que correspondam aos dados. O que sobra livre é o que você maximiza.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 9 ============ -->
+<article class="ex" id="ex9" data-ans="d">
+  <header><span class="num">9</span><h3>n(A) + n(B) + n(C)</h3><span class="src">ITA 2000</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Denotemos por n(X) o número de elementos de um conjunto finito X. Sejam A, B e C conjuntos tais que n(A ∪ B) = 8, n(A ∪ C) = 9, n(B ∪ C) = 10, n(A ∪ B ∪ C) = 11 e n(A ∩ B ∩ C) = 2. Então, n(A) + n(B) + n(C) é igual a:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">11</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">14</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">15</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">18</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">25</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A soma S = n(A) + n(B) + n(C).</p>
+      <div class="box idea"><b>Ideia:</b> escreva cada interseção dupla com a fórmula de dois conjuntos (n(A ∩ B) = n(A) + n(B) − n(A ∪ B)) e jogue tudo na fórmula de três conjuntos.</div>
+      <div class="box exm"><b>Exemplo menor:</b> dois conjuntos: n(A) + n(B) = 9 e n(A ∪ B) = 7 ⇒ n(A ∩ B) = 2.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>n(A ∩ B) = n(A) + n(B) − 8; n(A ∩ C) = n(A) + n(C) − 9; n(B ∩ C) = n(B) + n(C) − 10.</li>
+        <li>Soma das duplas: 2S − 27.</li>
+        <li>n(A ∪ B ∪ C) = S − (2S − 27) + 2 ⇒ 11 = −S + 29 ⇒ <b>S = 18</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) 18</span></div>
+      <div class="box trap"><b>Onde erram:</b> esquecer de somar a interseção tripla de volta na fórmula de três conjuntos.</div>
+      <div class="box bizu"><b>Bizu:</b> ITA adora dar uniões em vez de interseções: converta com n(A ∩ B) = n(A) + n(B) − n(A ∪ B).</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>B</td><td>2^(2ⁿ) = 16 ⇒ 2ⁿ = 4 ⇒ n = 2.</td></tr>
+  <tr><td>2</td><td>A</td><td>X = B ∪ (subconjunto de A − B): 2<sup>n − p</sup>.</td></tr>
+  <tr><td>3</td><td>C</td><td>Os dois primeiros fatores dão A; A ∩ (Ā ∪ B) = A ∩ B.</td></tr>
+  <tr><td>4</td><td>D</td><td>A − (A ∩ B) = A − B, que não encosta em B: C = ∅.</td></tr>
+  <tr><td>5</td><td>C</td><td>9, 10 (só C) mais A ∩ C e B ∩ C.</td></tr>
+  <tr><td>6</td><td>D</td><td>13 + 7 − 5 = 15 pares; mais 9 ímpares = 24.</td></tr>
+  <tr><td>7</td><td>B</td><td>Mínimo 75 + 68 − 120 = 23; máximo 68.</td></tr>
+  <tr><td>8</td><td>D</td><td>13 + 10 + 2x = 25 ⇒ x = 1; n(C) ≤ 1 + 1 + 10.</td></tr>
+  <tr><td>9</td><td>D</td><td>11 = S − (2S − 27) + 2 ⇒ S = 18.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Conjuntos – Aprofundamento<br>Questões de concursos (ITA, Escola Naval, EFOMM, EPCAR, EsPCEx) e de treino.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='conj-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 9/9.</b> Agora tente explicar a questão 9 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+
+/* plot(svg, {xmin,xmax,ymin,ymax}, [ {f, cor, w, dash} ], extras) — desenha eixos e curvas */
+function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2],H=+s.getAttribute('viewBox').split(' ')[3],P=28;
+  const X=x=>P+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*P),Y=y=>H-P-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*P);
+  for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)el('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),stroke:'#eadfc6','stroke-width':1},s);
+  for(let y=Math.ceil(o.ymin);y<=o.ymax;y++)el('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),stroke:'#eadfc6','stroke-width':1},s);
+  el('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('text',{x:X(o.xmax)-4,y:Y(0)-6,'text-anchor':'end','font-size':12,fill:'#6b6b6b'},s,'x');
+  el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
+  (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
+  (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
+  const cid='clip'+s.id;const cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X(o.xmin),y:Y(o.ymax),width:X(o.xmax)-X(o.xmin),height:Y(o.ymin)-Y(o.ymax)},cp);
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=600,R=(o.ymax-o.ymin)*3;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-R||y>o.ymax+R){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none','clip-path':'url(#'+cid+')'},s);
+    if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
+  (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
+    if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});
+  return {X,Y};}
+
+})();
+</script>
+</body>
+</html>
