@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PG – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Progressão Geométrica (aprofundamento): 10 questões de AFA, EFOMM, Escola Naval e ITA, com passo a passo, dicas e pegadinhas.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="PG – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="10 questões de PG (AFA, EFOMM, Escola Naval, ITA) com resolução passo a passo, dica e pegadinhas.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Progressão Geométrica</h1>
+    <ul class="meta">
+      <li><b>10</b> questões</li>
+      <li>AFA · EFOMM · EN · ITA</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit PG</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a>
+    <a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a><a href="#ex10">10</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">A lista é uma <b>escada</b>: começa com o que a ESA cobra e vai subindo até ITA. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>Quem é PA e quem é PG?</b><small>AFA 2024 · reconhecer o tipo pela recorrência</small></span><span class="lvl"><i class="on"></i><i></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>Logaritmo do termo geral</b><small>AFA 2022 · log de PG vira PA</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>Quantos termos são inteiros?</b><small>Autoral · razão fracionária e fatoração</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>Produto das áreas</b><small>EFOMM 2015 · produto dos termos de uma PG</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Soma e soma dos quadrados</b><small>Adaptada – Escola Naval 2011 · identidade + produto = b³</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>Somas em blocos</b><small>Autoral · blocos de mesmo tamanho formam PG</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>PG que vira PA</b><small>ITA 2016 · quadrado perfeito escondido</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>Nem PA, nem PG… até somar 1</b><small>Autoral · sequência auxiliar a<sub>n</sub> + 1</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex9"><span class="n">9</span><span><b>“Pitágoras” em PG</b><small>ITA 2019 · biquadrada + razão negativa</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></a>
+  <a class="step" href="#ex10"><span class="n">10</span><span><b>Pares com produto 256</b><small>ITA 2023 · equidistantes + casa dos pombos</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit PG (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>Termo geral</h4><span class="f">a<sub>n</sub> = a<sub>1</sub> · q<sup>n−1</sup></span><p>Cada passo multiplica pela razão q. Do 1º ao n-ésimo termo são <b>n − 1</b> passos. Questões 1, 2, 3 e 8.</p><p class="exm"><b>Ex.:</b> na PG (3, 6, 12, …), a<sub>5</sub> = 3 · 2<sup>4</sup> = 48. Confira: 3, 6, 12, 24, <b>48</b>.</p></div>
+  <div class="tool"><h4>Três termos seguidos (a, b, c)</h4><span class="f">b<sup>2</sup> = a · c</span><p>O do meio ao quadrado é o produto dos vizinhos (média geométrica). Usada nas questões 5 e 7.</p><p class="exm"><b>Ex.:</b> (4, 6, 9) é PG de razão 3/2: 6<sup>2</sup> = 36 = 4 · 9.</p></div>
+  <div class="tool"><h4>Soma dos n primeiros</h4><span class="f">S<sub>n</sub> = a<sub>1</sub> · <span class="fr"><span>q<sup>n</sup> − 1</span><span>q − 1</span></span></span><p>Consequência: S<sub>2n</sub> = S<sub>n</sub>(1 + q<sup>n</sup>). Questão 6.</p><p class="exm"><b>Ex.:</b> 1 + 2 + 4 + 8 + 16 = 1 · <span class="fr"><span>2<sup>5</sup> − 1</span><span>2 − 1</span></span> = 31.</p></div>
+  <div class="tool"><h4>Soma infinita (|q| &lt; 1)</h4><span class="f">S<sub>∞</sub> = <span class="fr"><span>a<sub>1</sub></span><span>1 − q</span></span></span><p>Só existe se os termos encolhem: −1 &lt; q &lt; 1. (Já vista na lista base.)</p><p class="exm"><b>Ex.:</b> 1 + ½ + ¼ + ⅛ + … = <span class="fr"><span>1</span><span>1 − ½</span></span> = 2.</p></div>
+  <div class="tool"><h4>Produto dos n primeiros</h4><span class="f">P<sub>n</sub> = (a<sub>1</sub> · a<sub>n</sub>)<sup>n/2</sup></span><p>Ou: some os expoentes. Se todo termo é potência de 2, multiplicar vira somar expoentes (uma PA!). Questões 4 e 5.</p><p class="exm"><b>Ex.:</b> 2 · 4 · 8 = 64 e (2 · 8)<sup>3/2</sup> = 16<sup>3/2</sup> = 64. Somando expoentes: 2<sup>1+2+3</sup> = 2<sup>6</sup> = 64.</p></div>
+  <div class="tool"><h4>Equidistantes dos extremos</h4><span class="f">a<sub>1</sub>·a<sub>n</sub> = a<sub>2</sub>·a<sub>n−1</sub> = …</span><p>Na PA, os equidistantes têm a mesma <b>soma</b>; na PG, o mesmo <b>produto</b>. Questão 10.</p><p class="exm"><b>Ex.:</b> em (1, 3, 9, 27, 81): 1 · 81 = 3 · 27 = 9 · 9 = 81.</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 10</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="b">
+  <header><span class="num">1</span><h3>Quem é PA e quem é PG?</h3><span class="src">AFA 2024</span><span class="lvl"><i class="on"></i><i></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere f(1) = g(1) = 2 e sabendo que f(n + 1) = <span class="fr"><span>2 f(n) + 1</span><span>2</span></span> e g(n + 1) = 3g(n), com n = (1,2,3...) ou seja, n ∈ ℕ<sup>∗</sup>, então, a razão entre g(10) e f(201), nessa ordem é igual a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">2.3<sup>8</sup>/17</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">3<sup>8</sup>/17</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">3<sup>8</sup>/51</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">2.3<sup>8</sup>/51</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>As duas sequências são dadas por uma regra “do próximo termo a partir do anterior” (recorrência). A questão quer g(10) dividido por f(201).</p>
+      <div class="box idea"><b>Ideia:</b> antes de fazer conta, descubra o <b>tipo</b> de cada sequência. Se o próximo é o anterior <b>mais</b> uma constante, é PA. Se é o anterior <b>vezes</b> uma constante, é PG.</div>
+      <div class="box exm"><b>Exemplo menor:</b> Três regras: a<sub>n+1</sub> = a<sub>n</sub> + 5 é PA (1, 6, 11, 16…). a<sub>n+1</sub> = 5·a<sub>n</sub> é PG (1, 5, 25, 125…). E a<sub>n+1</sub> = <span class="fr"><span>5a<sub>n</sub> + 10</span><span>5</span></span> parece PG, mas separando a fração vira a<sub>n</sub> + 2: é PA disfarçada (1, 3, 5, 7…), igualzinho ao f desta questão.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>f:</b> separe a fração: f(n + 1) = <span class="fr"><span>2 f(n)</span><span>2</span></span> + <span class="fr"><span>1</span><span>2</span></span> = f(n) + <span class="fr"><span>1</span><span>2</span></span>. Cada passo <b>soma</b> 1/2 ⇒ <b>PA</b> de razão 1/2.</li>
+        <li><b>g:</b> g(n + 1) = 3·g(n). Cada passo <b>multiplica</b> por 3 ⇒ <b>PG</b> de razão 3.</li>
+        <li>f(201) = f(1) + 200·<span class="fr"><span>1</span><span>2</span></span> = 2 + 100 = 102. (Do 1º ao 201º são 200 passos.)</li>
+        <li>g(10) = g(1)·3<sup>9</sup> = 2·3<sup>9</sup>. (Do 1º ao 10º são 9 passos.)</li>
+        <li>Razão: <span class="fr"><span>2·3<sup>9</sup></span><span>102</span></span> = <span class="fr"><span>2·3·3<sup>8</sup></span><span>2·3·17</span></span> = <span class="fr"><span>3<sup>8</sup></span><span>17</span></span>.</li>
+      </ol>
+      <div class="scroll"><table class="t">
+        <tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>regra</th></tr>
+        <tr><td><b>f(n)</b></td><td>2</td><td>2,5</td><td>3</td><td>3,5</td><td>+ 1/2 (PA)</td></tr>
+        <tr><td><b>g(n)</b></td><td>2</td><td>6</td><td>18</td><td>54</td><td>× 3 (PG)</td></tr>
+      </table></div>
+      <div class="box ans">Resposta: <span class="big">B) 3<sup>8</sup>/17</span></div>
+      <div class="box trap"><b>Onde erram:</b> achar que f também é PG por causa do “2 f(n)” e multiplicar por 2 a cada passo. Ou contar 10 passos em vez de 9 (dá 3<sup>10</sup>). Ou não simplificar o 2 e o 3 com o 102 e marcar A ou D.</div>
+      <div class="box bizu"><b>Bizu:</b> com recorrência, escreva os 3 ou 4 primeiros termos numa tabela. O padrão aparece na hora.</div>
+    </div></details>
+  </div>
+</article>
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="d">
+  <header><span class="num">2</span><h3>Logaritmo do termo geral</h3><span class="src">AFA 2022</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja a sequência (a<sub>1</sub> , a<sub>2</sub> , a<sub>3</sub> , … , a<sub>n</sub>) uma progressão geométrica (P.G.) crescente, com 0 &lt; a<sub>1</sub> ≠ 1, de n termos e razão q. A expressão <span class="fr"><span>log a<sub>n</sub> − log a<sub>1</sub></span><span>log q</span></span> + 1 corresponde, necessariamente, a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">q</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">n − 1</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">a<sub>1</sub></span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">n</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Simplificar a expressão usando o que sabemos de PG e de logaritmo, até sobrar uma das letras das alternativas.</p>
+      <div class="box idea"><b>Ideia:</b> escreva a<sub>n</sub> pelo termo geral e aplique log. Logaritmo transforma <b>produto em soma</b> e <b>potência em multiplicação</b>.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Termo geral: a<sub>n</sub> = a<sub>1</sub> · q<sup>n−1</sup>.</li>
+        <li>Aplicando log dos dois lados: log a<sub>n</sub> = log a<sub>1</sub> + (n − 1)·log q.</li>
+        <li>Então log a<sub>n</sub> − log a<sub>1</sub> = (n − 1)·log q.</li>
+        <li>Dividindo por log q: <span class="fr"><span>(n − 1)·log q</span><span>log q</span></span> = n − 1.</li>
+        <li>Somando o “+ 1” do enunciado: (n − 1) + 1 = <b>n</b>.</li>
+      </ol>
+      <p><b>Por que as condições do enunciado?</b> a<sub>1</sub> &gt; 0 e PG crescente ⇒ q &gt; 1 ⇒ todos os termos são positivos (o log existe) e log q ≠ 0 (pode dividir). O “a<sub>1</sub> ≠ 1” não muda nada na conta.</p>
+      <div class="box ans">Resposta: <span class="big">D) n</span></div>
+      <div class="box bizu"><b>Bizu:</b> tirar log de uma PG gera uma <b>PA</b> de razão log q: log a<sub>1</sub>, log a<sub>1</sub> + log q, log a<sub>1</sub> + 2 log q, … A expressão é só a fórmula da “posição” de um termo numa PA: n = (último − primeiro)/razão + 1.</div>
+      <div class="box trap"><b>Onde erram:</b> marcar n − 1 e esquecer o “+ 1” que está fora da fração.</div>
+      <details class="mini"><summary>Teste com números</summary><p>PG (2, 6, 18, 54): n = 4, q = 3. (log 54 − log 2)/log 3 + 1 = log 27/log 3 + 1 = 3 + 1 = 4. ✔</p></details>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="c">
+  <header><span class="num">3</span><h3>Quantos termos são inteiros?</h3><span class="src">Autoral</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere a progressão geométrica (1024, 1536, 2304, …). Quantos termos dessa sequência são números inteiros?</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">9</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">10</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">11</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">12</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">infinitos</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A sequência continua para sempre. Até que ponto os termos continuam sendo números inteiros?</p>
+      <div class="box idea"><b>Ideia:</b> a razão é <b>3/2</b>. Cada passo multiplica por 3 e <b>divide por 2</b>. Fatore o primeiro termo: 1024 = 2<sup>10</sup>. Cada passo “gasta” um fator 2. Quando os 2 acabarem, o termo vira fração.</div>
+      <div class="box exm"><b>Exemplo menor:</b> PG (8, 12, 18, 27, …) com razão 3/2. Como 8 = 2<sup>3</sup>, dá para dividir por 2 três vezes: 8 → 12 → 18 → 27, e o próximo já é 81/2. São <b>3 passos + o 1º termo = 4 inteiros</b>. Aqui é igual: 1024 = 2<sup>10</sup> dá 10 passos + o 1º termo.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Razão: q = 1536/1024 = <span class="fr"><span>3</span><span>2</span></span>.</li>
+        <li>Termo geral: a<sub>n</sub> = 2<sup>10</sup> · <span class="fr"><span>3<sup>n−1</sup></span><span>2<sup>n−1</sup></span></span> = 2<sup>10 − (n−1)</sup> · 3<sup>n−1</sup> = 2<sup>11 − n</sup> · 3<sup>n−1</sup>.</li>
+        <li>É inteiro enquanto o expoente do 2 não fica negativo: 11 − n ≥ 0 ⇒ n ≤ 11.</li>
+        <li>Termos inteiros: a<sub>1</sub> até a<sub>11</sub> ⇒ <b>11 termos</b>. O último é a<sub>11</sub> = 3<sup>10</sup> = 59049; o seguinte já é 3<sup>11</sup>/2.</li>
+      </ol>
+      <div class="scroll"><table class="t">
+        <tr><th>n</th><th>1</th><th>2</th><th>3</th><th>…</th><th>10</th><th>11</th><th>12</th></tr>
+        <tr><td><b>a<sub>n</sub></b></td><td>2<sup>10</sup></td><td>2<sup>9</sup>·3</td><td>2<sup>8</sup>·3<sup>2</sup></td><td>…</td><td>2·3<sup>9</sup></td><td>3<sup>10</sup></td><td>3<sup>11</sup>/2 ✘</td></tr>
+      </table></div>
+      <div class="box ans">Resposta: <span class="big">C) 11</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 10 (contou só os passos, que são 10, e esqueceu de contar o primeiro termo). Ou marcar “infinitos” porque os termos crescem.</div>
+      <div class="box bizu"><b>Bizu:</b> razão fracionária p/q ⇒ fatore o 1º termo e veja quantas vezes dá para dividir pelo denominador.</div>
+    </div></details>
+  </div>
+</article>
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="e">
+  <header><span class="num">4</span><h3>Produto das áreas</h3><span class="src">EFOMM 2015</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Seja um quadrado de lado 2. Unindo os pontos médios de cada lado, temos um segundo quadrado. Unindo os pontos médios do segundo quadrado, temos um terceiro quadrado, e assim sucessivamente. O produto das áreas dos dez primeiros quadrados é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">2<sup>−9/2</sup></span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">2<sup>−25/2</sup></span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">2<sup>−45/2</sup></span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">2<sup>−45</sup></span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">2<sup>−25</sup></span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Multiplicar as áreas dos 10 primeiros quadrados encaixados.</p>
+      <div class="box idea"><b>Ideia:</b> o quadrado de dentro tem <b>metade da área</b> do de fora. As áreas formam uma PG de razão 1/2, e o produto de potências de 2 vira <b>soma de expoentes</b>.</div>
+      <div class="box exm"><b>Exemplo menor:</b> Só os 3 primeiros quadrados: áreas 4, 2, 1. Produto = 8. Pelos expoentes: 2<sup>2</sup> · 2<sup>1</sup> · 2<sup>0</sup> = 2<sup>2+1+0</sup> = 2<sup>3</sup> = 8 ✔. Pela fórmula: (4 · 1)<sup>3/2</sup> = 4<sup>3/2</sup> = 8 ✔. Com 10 quadrados é a mesma coisa, só que a PA dos expoentes vai até −7.</div>
+      <h5>Por que a área cai pela metade?</h5>
+      <div class="g5">
+        <figure style="margin:0;text-align:center"><svg viewBox="0 0 220 220" width="220" id="sq5"></svg><figcaption style="font-size:13px;color:var(--mute)">áreas: 4 → 2 → 1 → 1/2 → …</figcaption></figure>
+        <p style="margin:0">Ao ligar os pontos médios, os 4 triângulos dos cantos (claros) juntos têm a mesma área do quadrado de dentro (dobre cada triângulo para dentro e ele cobre exatamente um quarto do quadrado interno). Então o de dentro tem <b>metade</b> da área. Em conta: lado novo = lado·<span class="fr"><span>√2</span><span>2</span></span> ⇒ área nova = área·<span class="fr"><span>1</span><span>2</span></span>.</p>
+      </div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Áreas: 4, 2, 1, 1/2, … ⇒ A<sub>k</sub> = 4·(1/2)<sup>k−1</sup> = 2<sup>2</sup>·2<sup>−(k−1)</sup> = <b>2<sup>3−k</sup></b>.</li>
+        <li>Expoentes de k = 1 até 10: 2, 1, 0, −1, …, −7 (uma PA de razão −1).</li>
+        <li>Produto = 2<sup>(soma dos expoentes)</sup>. Soma da PA: <span class="fr"><span>(2 + (−7))·10</span><span>2</span></span> = −25.</li>
+        <li>Produto = <b>2<sup>−25</sup></b>.</li>
+      </ol>
+      <p><b>Pela fórmula do produto:</b> P<sub>10</sub> = (A<sub>1</sub>·A<sub>10</sub>)<sup>10/2</sup> = (2<sup>2</sup>·2<sup>−7</sup>)<sup>5</sup> = (2<sup>−5</sup>)<sup>5</sup> = 2<sup>−25</sup>. Mesmo resultado.</p>
+      <div class="box ans">Resposta: <span class="big">E) 2<sup>−25</sup></span></div>
+      <div class="box trap"><b>Onde erram:</b> 2<sup>−45</sup> é o produto de 1·(1/2)·(1/4)·…·(1/2)<sup>9</sup>: a pessoa esqueceu que o primeiro quadrado tem área 4, não 1 (faltou o fator 4<sup>10</sup> = 2<sup>20</sup>). Outro erro: usar o <b>lado</b> (razão √2/2) e não a área.</div>
+      <div class="box bizu"><b>Bizu:</b> produto de PG de potências de mesma base ⇒ some os expoentes, que estão em PA. É PG e PA na mesma questão.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="b">
+  <header><span class="num">5</span><h3>Soma e soma dos quadrados</h3><span class="src">Adaptada – Escola Naval 2011</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Três números inteiros estão em P.G. A soma destes números vale 13 e a soma dos seus quadrados vale 91. O produto desses três números é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">9</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">27</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">39</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">81</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">91</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Três números a, b, c em PG com a + b + c = 13 e a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup> = 91. Queremos a·b·c.</p>
+      <div class="box idea"><b>Ideia:</b> na PG de 3 termos, o produto é a·b·c = b·(ac) = b·b<sup>2</sup> = <b>b<sup>3</sup></b>. Então basta achar o termo do meio. E existe uma identidade que entrega o b direto, sem sistema feio.</div>
+      <h5>Passo a passo (o atalho)</h5>
+      <ol class="steps">
+        <li>Eleve a soma ao quadrado: (a + b + c)<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup> + 2(ab + bc + ac).</li>
+        <li>169 = 91 + 2(ab + bc + ac) ⇒ ab + bc + ac = 39.</li>
+        <li>Use b<sup>2</sup> = ac: ab + bc + ac = b(a + c) + b<sup>2</sup> = b(a + b + c) = 13b.</li>
+        <li>13b = 39 ⇒ <b>b = 3</b>.</li>
+        <li>Produto: b<sup>3</sup> = 27. (Conferindo: a + c = 10 e ac = 9 ⇒ os números são 1, 3, 9: soma 13, quadrados 1 + 9 + 81 = 91 ✔.)</li>
+      </ol>
+      <details class="mini"><summary>Caminho “na raça” (com a e q)</summary>
+        <p>a(1 + q + q<sup>2</sup>) = 13 e a<sup>2</sup>(1 + q<sup>2</sup> + q<sup>4</sup>) = 91. Como 1 + q<sup>2</sup> + q<sup>4</sup> = (1 + q + q<sup>2</sup>)(1 − q + q<sup>2</sup>), dividindo a 2ª pela 1ª ao quadrado sai (1 − q + q<sup>2</sup>)/(1 + q + q<sup>2</sup>) = 7/13 ⇒ 3q<sup>2</sup> − 10q + 3 = 0 ⇒ q = 3 ou 1/3. Dá certo, mas é bem mais longo.</p></details>
+      <div class="box ans">Resposta: <span class="big">B) 27</span></div>
+      <div class="box trap"><b>Onde erram:</b> montar o sistema com a e q e travar na equação de 4º grau. Ou marcar 39, que é ab + bc + ac, uma conta intermediária e não o produto.</div>
+      <div class="box bizu"><b>Bizu:</b> 3 termos em PG ⇒ produto = (termo do meio)<sup>3</sup>. Na prova original da Escola Naval o final pedia uma combinação com n = b; aqui foi trocado por produto porque análise combinatória ainda não entrou.</div>
+    </div></details>
+  </div>
+</article>
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="c">
+  <header><span class="num">6</span><h3>Somas em blocos</h3><span class="src">Autoral</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Em uma progressão geométrica, a soma dos 10 primeiros termos é 3 e a soma dos 20 primeiros termos é 12. A soma dos 30 primeiros termos é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">27</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">36</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">39</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">48</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">81</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Sabemos S<sub>10</sub> e S<sub>20</sub>. Queremos S<sub>30</sub>, sem conhecer a<sub>1</sub> nem q.</p>
+      <div class="box idea"><b>Ideia:</b> corte a PG em <b>blocos de 10 termos</b>. Cada termo do 2º bloco é o termo correspondente do 1º bloco vezes q<sup>10</sup>. Então as <b>somas dos blocos</b> também formam uma PG, de razão q<sup>10</sup>.</div>
+      <div class="box exm"><b>Exemplo menor:</b> PG 1, 2, 4, 8, 16, 32 em blocos de 2: S<sub>2</sub> = 3 e S<sub>4</sub> = 15. Blocos: 3 e 15 − 3 = 12 ⇒ razão q<sup>2</sup> = 4 ⇒ próximo bloco 12 · 4 = 48 ⇒ S<sub>6</sub> = 3 + 12 + 48 = 63. Confira somando direto: 1 + 2 + 4 + 8 + 16 + 32 = 63 ✔.</div>
+      <h5>Visual</h5>
+      <div class="scroll"><svg viewBox="0 0 640 120" width="640" id="blocks6" role="img" aria-label="Três blocos de 10 termos com somas 3, 9 e 27"></svg></div><p class="swipe">arraste para o lado →</p>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Bloco 1 (termos 1 a 10): soma B<sub>1</sub> = S<sub>10</sub> = 3.</li>
+        <li>Bloco 2 (termos 11 a 20): B<sub>2</sub> = S<sub>20</sub> − S<sub>10</sub> = 12 − 3 = 9.</li>
+        <li>Por que é PG: a<sub>11</sub> = a<sub>1</sub>·q<sup>10</sup>, a<sub>12</sub> = a<sub>2</sub>·q<sup>10</sup>, … ⇒ B<sub>2</sub> = q<sup>10</sup>·B<sub>1</sub>. Logo q<sup>10</sup> = 9/3 = 3.</li>
+        <li>Bloco 3 (termos 21 a 30): B<sub>3</sub> = q<sup>10</sup>·B<sub>2</sub> = 3·9 = 27.</li>
+        <li>S<sub>30</sub> = 3 + 9 + 27 = <b>39</b>.</li>
+      </ol>
+      <div class="box ans">Resposta: <span class="big">C) 39</span></div>
+      <div class="box trap"><b>Onde erram:</b> 27 vem de supor que a soma cresce como n<sup>2</sup> (3, 12, 27), o que nem para PA vale sempre. 48 vem de achar que a soma “quadruplica” toda vez (3 → 12 → 48). Nenhum dos dois respeita a estrutura da PG.</div>
+      <div class="box bizu"><b>Bizu:</b> S<sub>2n</sub> = S<sub>n</sub>(1 + q<sup>n</sup>). Em PG, somas de blocos de mesmo tamanho formam PG.</div>
+    </div></details>
+  </div>
+</article>
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="d">
+  <header><span class="num">7</span><h3>PG que vira PA</h3><span class="src">ITA 2016</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sejam a; b; c; d ∈ ℝ. Suponha que a; b; c; d formem, nesta ordem, uma progressão geométrica e que a; <span class="fr"><span>b</span><span>2</span></span>; <span class="fr"><span>c</span><span>4</span></span>; d − 140 formem, nesta ordem, uma progressão aritmética. Então, o valor de d − b é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">−140.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">−120.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">0.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">120.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">140.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Achar a PG (a, b, c, d) usando a informação extra da PA e calcular d − b.</p>
+      <div class="box idea"><b>Ideia:</b> escreva tudo com só duas letras, a e q: b = aq, c = aq<sup>2</sup>, d = aq<sup>3</sup>. Use os <b>três primeiros</b> termos da PA (que não têm o 140) para achar q. Depois o 4º termo dá o a.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>PA: a, <span class="fr"><span>aq</span><span>2</span></span>, <span class="fr"><span>aq<sup>2</sup></span><span>4</span></span>, aq<sup>3</sup> − 140.</li>
+        <li>Três termos em PA ⇒ o do meio é a média: 2·<span class="fr"><span>aq</span><span>2</span></span> = a + <span class="fr"><span>aq<sup>2</sup></span><span>4</span></span> ⇒ aq = a + <span class="fr"><span>aq<sup>2</sup></span><span>4</span></span>.</li>
+        <li>Multiplicando por 4 e passando tudo: a(q<sup>2</sup> − 4q + 4) = 0 ⇒ <b>a(q − 2)<sup>2</sup> = 0</b>.</li>
+        <li>a = 0 não serve: a PG seria 0, 0, 0, 0 e a “PA” seria 0, 0, 0, −140 (não é PA). Logo (q − 2)<sup>2</sup> = 0 ⇒ <b>q = 2</b>.</li>
+        <li>Com q = 2 a PA fica: a, a, a, 8a − 140. Os três primeiros são iguais ⇒ razão da PA é 0 ⇒ 8a − 140 = a ⇒ 7a = 140 ⇒ <b>a = 20</b>.</li>
+        <li>PG: 20, 40, 80, 160. d − b = 160 − 40 = <b>120</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t">
+        <tr><th></th><th>1º</th><th>2º</th><th>3º</th><th>4º</th></tr>
+        <tr><td><b>PG</b></td><td>20</td><td>40</td><td>80</td><td>160</td></tr>
+        <tr><td><b>PA</b></td><td>20</td><td>40/2 = 20</td><td>80/4 = 20</td><td>160 − 140 = 20</td></tr>
+      </table></div>
+      <div class="box ans">Resposta: <span class="big">D) 120</span></div>
+      <div class="box trap"><b>Onde erram:</b> montar logo uma equação com os 4 termos e se perder na conta. O segredo é usar primeiro só os três termos “limpos”. Também perdem tempo sem reconhecer o <b>quadrado perfeito</b> q<sup>2</sup> − 4q + 4 = (q − 2)<sup>2</sup>.</div>
+      <div class="box bizu"><b>Bizu:</b> “PA de razão zero” é PA sim (constante). Quando a PA aparece constante, todos os termos são iguais, e isso dá a equação final de graça.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="b">
+  <header><span class="num">8</span><h3>Nem PA, nem PG… até somar 1</h3><span class="src">Autoral</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere a sequência definida por a<sub>1</sub> = 1 e a<sub>n+1</sub> = 2·a<sub>n</sub> + 1, para todo n ≥ 1. A soma a<sub>1</sub> + a<sub>2</sub> + … + a<sub>10</sub> é igual a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">1023</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">2036</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">2046</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">2047</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">2056</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A regra é “dobra e soma 1”. Isso não é PA (não soma sempre o mesmo) nem PG (não multiplica sempre pelo mesmo). Mesmo assim queremos a soma dos 10 primeiros termos.</p>
+      <div class="box idea"><b>Ideia:</b> procure uma sequência <b>auxiliar</b> que seja PG. Somando 1 nos dois lados: a<sub>n+1</sub> + 1 = 2a<sub>n</sub> + 2 = <b>2(a<sub>n</sub> + 1)</b>. Então b<sub>n</sub> = a<sub>n</sub> + 1 é uma PG de razão 2.</div>
+      <div class="box exm"><b>Exemplo menor:</b> a<sub>1</sub> = 2 e a<sub>n+1</sub> = 3a<sub>n</sub> + 2 (2, 8, 26, 80…). Somando 1: a<sub>n+1</sub> + 1 = 3a<sub>n</sub> + 3 = 3(a<sub>n</sub> + 1). Então a<sub>n</sub> + 1 = 3, 9, 27, 81… é PG de razão 3 ⇒ a<sub>n</sub> = 3<sup>n</sup> − 1. Como achar o número a somar: c/(k − 1) = 2/(3 − 1) = 1.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Defina b<sub>n</sub> = a<sub>n</sub> + 1. Pela conta acima, b<sub>n+1</sub> = 2·b<sub>n</sub> ⇒ PG de razão 2.</li>
+        <li>b<sub>1</sub> = a<sub>1</sub> + 1 = 2 ⇒ b<sub>n</sub> = 2·2<sup>n−1</sup> = 2<sup>n</sup>.</li>
+        <li>Voltando: a<sub>n</sub> = b<sub>n</sub> − 1 = <b>2<sup>n</sup> − 1</b>.</li>
+        <li>Soma: (2<sup>1</sup> − 1) + (2<sup>2</sup> − 1) + … + (2<sup>10</sup> − 1) = (2 + 4 + … + 1024) − 10.</li>
+        <li>2 + 4 + … + 1024 = 2·<span class="fr"><span>2<sup>10</sup> − 1</span><span>2 − 1</span></span> = 2046. Logo a soma é 2046 − 10 = <b>2036</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t">
+        <tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>…</th><th>10</th></tr>
+        <tr><td><b>a<sub>n</sub></b></td><td>1</td><td>3</td><td>7</td><td>15</td><td>31</td><td>…</td><td>1023</td></tr>
+        <tr><td><b>a<sub>n</sub> + 1</b></td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>…</td><td>1024</td></tr>
+      </table></div>
+      <div class="box ans">Resposta: <span class="big">B) 2036</span></div>
+      <div class="box trap"><b>Onde erram:</b> 2046 é esquecer de tirar os dez “−1” (um de cada termo). 1023 é o 10º termo, não a soma. E tem quem tente PG direto com razão 2 a partir do 1 (1, 2, 4, …), o que está errado já no 2º termo (a<sub>2</sub> = 3).</div>
+      <div class="box bizu"><b>Bizu:</b> regra do tipo a<sub>n+1</sub> = k·a<sub>n</sub> + c: some uma constante nos dois lados para virar PG. Se escrever a tabela de a<sub>n</sub>, o padrão 1, 3, 7, 15 (= potência de 2 menos 1) já denuncia.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 9 ============ -->
+<article class="ex" id="ex9" data-ans="d">
+  <header><span class="num">9</span><h3>“Pitágoras” em PG</h3><span class="src">ITA 2019</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header>
+  <div class="card">
+    <div class="enun">Sejam a, b e c números reais, a ≠ 0, tais que a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>. Se a, b e c formam, nessa ordem, uma progressão geométrica de razão k , então o produto P e a soma S de todos os possíveis valores para k são iguais a</div>
+    <ul class="alts">
+      <li><button data-l="a"><span class="l">a</span><span class="tx">P = 1 e S = 0.</span></button></li>
+      <li><button data-l="b"><span class="l">b</span><span class="tx">P = − 1 e S = 1.</span></button></li>
+      <li><button data-l="c"><span class="l">c</span><span class="tx">P = − 1 e S = −1.</span></button></li>
+      <li><button data-l="d"><span class="l">d</span><span class="tx">P = − <span class="fr"><span>(1 + √5)</span><span>2</span></span> e S = 0.</span></button></li>
+      <li><button data-l="e"><span class="l">e</span><span class="tx">P = <span class="fr"><span>(1 + √5)<sup>2</sup></span><span>4</span></span> e S = 0.</span></button></li>
+    </ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Encontrar todas as razões k que fazem a PG (a, ak, ak<sup>2</sup>) satisfazer a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>, e depois multiplicar e somar esses valores.</p>
+      <div class="box idea"><b>Ideia:</b> substitua b = ak e c = ak<sup>2</sup>, corte a<sup>2</sup> (pode, pois a ≠ 0) e caia numa <b>equação biquadrada</b> em k. Cuidado: k pode ser <b>negativo</b>.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>a<sup>2</sup> + a<sup>2</sup>k<sup>2</sup> = a<sup>2</sup>k<sup>4</sup>. Dividindo por a<sup>2</sup> ≠ 0: <b>k<sup>4</sup> − k<sup>2</sup> − 1 = 0</b>.</li>
+        <li>Troca t = k<sup>2</sup> (t ≥ 0): t<sup>2</sup> − t − 1 = 0 ⇒ t = <span class="fr"><span>1 ± √5</span><span>2</span></span>.</li>
+        <li>t = (1 − √5)/2 ≈ −0,618 é negativo: não existe k real com k<sup>2</sup> negativo. Descarta.</li>
+        <li>t = (1 + √5)/2 ≈ 1,618 ⇒ k = +√t ou k = −√t. <b>Os dois servem</b>: a, b, c só precisam ser reais (exemplo: a = 1, b ≈ −1,272, c ≈ 1,618 satisfaz a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>).</li>
+        <li>Soma: √t + (−√t) = <b>0</b>. Produto: √t · (−√t) = −t = <b>−(1 + √5)/2</b>.</li>
+      </ol>
+      <div class="box ans">Resposta: <span class="big">D) P = −(1 + √5)/2 e S = 0</span></div>
+      <div class="box trap"><b>Onde erram:</b> (1) Ver “a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>”, pensar em lados de triângulo e descartar k negativo: o enunciado diz só “números reais”. (2) Usar Girard direto na biquadrada k<sup>4</sup> − k<sup>2</sup> − 1 = 0, contando também as duas raízes não reais (vindas de t negativo): o produto das 4 daria −1. Mas a questão quer só os k <b>reais</b>, já que a, b, c são reais.</div>
+      <div class="box bizu"><b>Bizu:</b> a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup> aqui é só uma equação, não geometria. Com b = ak e c = ak<sup>2</sup>, tudo vira equação em k. Biquadrada: sempre confira o sinal de t = k<sup>2</sup> e lembre que cada t positivo dá <b>dois</b> valores de k.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 10 ============ -->
+<article class="ex" id="ex10" data-ans="b">
+  <header><span class="num">10</span><h3>Pares com produto 256</h3><span class="src">ITA 2023</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header>
+  <div class="card">
+    <div class="enun">Considere o conjunto: A = {1; 2; 4; 8; 16; 32; 64; 128; 256}: Qual o menor n ∈ ℕ tal que todo subconjunto de A com n elementos contenha pelo menos um par cujo produto seja 256?</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">n = 5.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">n = 6.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">n = 7.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">n = 8.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">n = 9.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Qual o menor tamanho de subconjunto que <b>obriga</b> a aparecer dois elementos com produto 256, não importa quais elementos você escolha?</p>
+      <div class="box idea"><b>Ideia:</b> A é uma PG de razão 2 com 9 termos. Na PG, termos <b>equidistantes dos extremos</b> têm produto igual a a<sub>1</sub>·a<sub>9</sub> = 1·256 = 256. Então os pares “perigosos” são exatamente os equidistantes.</div>
+      <div class="box exm"><b>Exemplo menor:</b> A = {1, 2, 4, 8, 16} e produto 16. Pares equidistantes: {1, 16} e {2, 8}; o 4 sobra no meio. Maior subconjunto sem par: um de cada par + o 4, por exemplo {1, 2, 4} (3 elementos). Logo, com <b>4</b> elementos o par é garantido. Mesma lógica, com 4 pares no lugar de 2.</div>
+      <h5>Os pares equidistantes</h5>
+      <div class="scroll"><svg viewBox="0 0 640 168" width="640" id="pairs10" role="img" aria-label="Pares equidistantes da PG de 1 a 256 com produto 256"></svg></div><p class="swipe">arraste para o lado →</p>
+      <p>Pares: {1, 256}, {2, 128}, {4, 64}, {8, 32}. O 16 fica no meio, sozinho (16·16 = 256, mas um par precisa de <b>dois</b> elementos diferentes do subconjunto).</p>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Com 5 dá para fugir:</b> pegue um de cada par e mais o 16, por exemplo {1, 2, 4, 8, 16}. Nenhum produto dá 256 (o maior produto é 8·16 = 128). Então n = 5 <b>não</b> obriga.</li>
+        <li><b>Com 6 não dá para fugir (casa dos pombos):</b> pense em 5 “gavetas”: os 4 pares e a gaveta {16}. A gaveta {16} recebe no máximo 1 elemento, então pelo menos 5 elementos caem nas 4 gavetas de pares. Com 5 elementos em 4 gavetas, alguma gaveta fica com 2: os dois elementos de um mesmo par, com produto 256.</li>
+        <li>Menor n: <b>6</b>.</li>
+      </ol>
+      <div class="tool" style="margin:12px 0">
+        <h4>Jogo: tente montar o maior subconjunto SEM par de produto 256</h4>
+        <div id="game10" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>
+        <div id="gout10" style="font-weight:700"></div>
+      </div>
+      <div class="box ans">Resposta: <span class="big">B) n = 6</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar n = 5 contando só os 4 pares e esquecendo que o 16 pode entrar “de graça” sem formar par. Ou achar que o 16 forma par consigo mesmo.</div>
+      <div class="box bizu"><b>Bizu:</b> “menor n que <b>garante</b>” = (maior conjunto que consegue fugir) + 1. Primeiro monte o pior caso, depois some 1.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>B</td><td>Recorrência: “+ constante” é PA, “× constante” é PG. Do 1º ao n-ésimo são n − 1 passos.</td></tr>
+  <tr><td>2</td><td>D</td><td>log de uma PG é uma PA de razão log q.</td></tr>
+  <tr><td>3</td><td>C</td><td>Razão fracionária: fatore o 1º termo e conte quantas divisões cabem.</td></tr>
+  <tr><td>4</td><td>E</td><td>Produto de PG: P<sub>n</sub> = (a<sub>1</sub>a<sub>n</sub>)<sup>n/2</sup>, ou some os expoentes (PA).</td></tr>
+  <tr><td>5</td><td>B</td><td>3 termos em PG: produto = b<sup>3</sup>; (a + b + c)<sup>2</sup> com b<sup>2</sup> = ac entrega o b.</td></tr>
+  <tr><td>6</td><td>C</td><td>Somas de blocos de mesmo tamanho formam PG de razão q<sup>n</sup>.</td></tr>
+  <tr><td>7</td><td>D</td><td>Escrever tudo em a e q; usar primeiro as equações “limpas”; PA constante é PA.</td></tr>
+  <tr><td>8</td><td>B</td><td>Recorrência a<sub>n+1</sub> = k·a<sub>n</sub> + c: some uma constante e vire PG (a<sub>n</sub> + 1 = 2<sup>n</sup>).</td></tr>
+  <tr><td>9</td><td>D</td><td>Biquadrada: descartar k<sup>2</sup> &lt; 0 e lembrar da raiz negativa de k.</td></tr>
+  <tr><td>10</td><td>B</td><td>Na PG, equidistantes têm o mesmo produto. “Menor n que garante” = pior caso + 1.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Progressão Geométrica – Aprofundamento<br>Questões reais (EsPCEx, AFA, EFOMM, ITA), ano conforme o QConcursos.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='pg-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 10/10.</b> Agora tente explicar a questão 10 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+/* Q6 blocos */
+(function(){const s=document.getElementById('blocks6');const W=56;const cols=['#e8c874','#c9a24a','#a67c1f'];const sums=['3','9','27'];
+  for(let b=0;b<3;b++){const x0=30+b*210;
+    for(let i=0;i<10;i++)el('rect',{x:x0+i*15,y:28,width:13,height:34,rx:3,fill:cols[b],stroke:'#0d0d0d','stroke-width':1},s);
+    el('text',{x:x0+75,y:18,'text-anchor':'middle','font-size':12,fill:'#6b6b6b'},s,'termos '+(b*10+1)+' a '+(b*10+10));
+    el('text',{x:x0+75,y:86,'text-anchor':'middle','font-size':15,'font-weight':700},s,'soma = '+sums[b]);
+    if(b<2){el('text',{x:x0+180,y:50,'text-anchor':'middle','font-size':13,fill:'#1d4f91','font-weight':700},s,'×q¹⁰');}}
+  el('text',{x:320,y:112,'text-anchor':'middle','font-size':13,fill:'#1d4f91','font-weight':700},s,'q¹⁰ = 9 ÷ 3 = 3  ⇒  S₃₀ = 3 + 9 + 27 = 39');
+})();
+
+/* Q5 quadrados */
+(function(){const s=document.getElementById('sq5');let P=[[10,10],[210,10],[210,210],[10,210]];
+  const cols=['#0d0d0d','#a67c1f','#c9a24a','#e8c874','#f3dfa6','#fbf5e6'];
+  el('polygon',{points:P.map(p=>p.join(',')).join(' '),fill:'#fbf5e6',stroke:'#0d0d0d','stroke-width':2},s);
+  for(let i=0;i<6;i++){const M=P.map((p,j)=>{const q=P[(j+1)%4];return[(p[0]+q[0])/2,(p[1]+q[1])/2]});
+    el('polygon',{points:M.map(p=>p.join(',')).join(' '),fill:i%2?'#fbf5e6':'#e8c874',stroke:'#0d0d0d','stroke-width':1.5},s);P=M;}
+  [['4',22,32],['2',62,70],['1',95,100]].forEach(([t,x,y])=>{});
+
+})();
+
+/* Q10 pares */
+(function(){const s=document.getElementById('pairs10');const v=[1,2,4,8,16,32,64,128,256];const X=i=>40+i*70;
+  const colors=['#0d0d0d','#a67c1f','#1d4f91','#1f7a4d'];
+  for(let i=0;i<4;i++){const x1=X(i),x2=X(8-i),h=20+i*0;const top=112-(4-i)*24;
+    el('path',{d:'M'+x1+' 102 C '+x1+' '+(top-4)+', '+x2+' '+(top-4)+', '+x2+' 102',fill:'none',stroke:colors[i],'stroke-width':2.5},s);
+    el('text',{x:(x1+x2)/2,y:0.25*102+0.75*(top-4)-6,'text-anchor':'middle','font-size':12,fill:colors[i],'font-weight':700,'paint-order':'stroke',stroke:'#fff','stroke-width':4},s,v[i]+' · '+v[8-i]+' = 256');}
+  v.forEach((n,i)=>{el('circle',{cx:X(i),cy:122,r:20,fill:i==4?'#fbf5e6':'#e8c874',stroke:'#0d0d0d','stroke-width':1.5},s);
+    el('text',{x:X(i),y:127,'text-anchor':'middle','font-size':14,'font-weight':700},s,String(n));
+    el('text',{x:X(i),y:160,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,'2'+['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸'][i]);});
+})();
+(function(){const v=[1,2,4,8,16,32,64,128,256],box=document.getElementById('game10'),out=document.getElementById('gout10');const sel=new Set();
+  function upd(){let bad=null;const a=[...sel];for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if(a[i]*a[j]==256)bad=[a[i],a[j]];
+    box.querySelectorAll('button').forEach(b=>{const n=+b.dataset.n,c=bad&&bad.includes(n);b.style.background=sel.has(n)?(c?'var(--badbg)':'var(--gold2)'):'transparent';b.style.color=sel.has(n)&&!c?'#000':'';b.style.borderColor=c?'var(--bad)':'var(--gold)';});
+    out.innerHTML=sel.size+' escolhidos. '+(bad?'<span style="color:var(--bad)">Formou par: '+bad[0]+' · '+bad[1]+' = 256 ✘</span>':(sel.size>=5?'<span style="color:var(--ok)">5 sem par: esse é o máximo. Tente pôr o 6º!</span>':'Sem par até agora ✔'));}
+  v.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.dataset.n=n;b.className='btn ghost';b.style.minWidth='54px';
+    b.onclick=()=>{sel.has(n)?sel.delete(n):sel.add(n);upd();};box.appendChild(b);});upd();})();
+})();
+</script>
+</body>
+</html>
