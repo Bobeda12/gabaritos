@@ -5,6 +5,16 @@
    ========================================================= */
 window.MATERIAS = [
   {
+    "pasta": "dominio-aprofundamento",
+    "aba": "Domínio",
+    "titulo": "Domínio, Contradomínio e Imagem",
+    "nivel": "Aprofundamento",
+    "desc": "Domínio com raízes e frações, domínio de composta, imagem de homográfica, leitura de gráficos e transformações.",
+    "bancas": "Escola Naval · treino",
+    "questoes": 9,
+    "chave": "dom-aprof-respostas"
+  },
+  {
     "pasta": "injetora-aprofundamento",
     "aba": "Injetora",
     "titulo": "Injetora, Sobrejetora e Bijetora",
