@@ -1,29 +1,39 @@
 /* =========================================================
    MENU DE ABAS DO SITE
-   Para adicionar uma matéria nova, crie a pasta dela
-   (ex.: pa/index.html) e acrescente uma linha em MATERIAS.
+   A lista abaixo é gerada a partir de tools/materias.json
+   (rode: python tools/menu.py). Campo "libera" = data de liberação.
    ========================================================= */
 window.MATERIAS = [
   {
-    pasta: 'pa-aprofundamento',
-    aba: 'PA · Aprofundamento',
-    titulo: 'Progressão Aritmética',
-    nivel: 'Aprofundamento',
-    desc: 'Termo do meio, soma de PA, polígonos, contagem de múltiplos, soma máxima e PA de 2ª ordem.',
-    bancas: 'EFOMM · EsPCEx · AFA · ITA · IME',
-    questoes: 10,
-    chave: 'pa-aprof-respostas'
+    "pasta": "logaritmo-aprofundamento",
+    "aba": "Logaritmo",
+    "titulo": "Logaritmo",
+    "nivel": "Aprofundamento",
+    "desc": "Domínio, equações, inequações, número de algarismos e leitura de gráfico.",
+    "bancas": "EsPCEx · treino",
+    "questoes": 9,
+    "chave": "log-aprof-respostas"
   },
   {
-    pasta: 'pg-aprofundamento',         // nome da pasta
-    aba: 'PG · Aprofundamento',           // texto da aba
-    titulo: 'Progressão Geométrica',
-    nivel: 'Aprofundamento',
-    desc: 'Recorrências, log de PG, produto, somas em blocos e equidistantes.',
-    bancas: 'AFA · EFOMM · EN · ITA',
-    questoes: 10,
-    chave: 'pg-aprof-respostas',          // onde a página salva as respostas
-    libera: '2026-12-05T11:00:00-03:00'   // bloqueada até aqui (horário de Brasília). Apague a linha para liberar sempre.
+    "pasta": "pa-aprofundamento",
+    "aba": "PA",
+    "titulo": "Progressão Aritmética",
+    "nivel": "Aprofundamento",
+    "desc": "Termo do meio, soma de PA, polígonos, contagem de múltiplos, soma máxima e PA de 2ª ordem.",
+    "bancas": "EFOMM · EsPCEx · AFA · ITA · IME",
+    "questoes": 10,
+    "chave": "pa-aprof-respostas"
+  },
+  {
+    "pasta": "pg-aprofundamento",
+    "aba": "PG",
+    "titulo": "Progressão Geométrica",
+    "nivel": "Aprofundamento",
+    "desc": "Recorrências, log de PG, produto, somas em blocos e equidistantes.",
+    "bancas": "AFA · EFOMM · EN · ITA",
+    "questoes": 10,
+    "chave": "pg-aprof-respostas",
+    "libera": "2026-12-05T11:00:00-03:00"
   }
 ];
 

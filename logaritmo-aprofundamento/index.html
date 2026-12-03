@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logaritmo – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Logaritmo (aprofundamento): domínio, equações, inequações, número de algarismos e gráfico, com passo a passo e exemplos.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Logaritmo – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="Gabarito comentado da lista de Logaritmo (aprofundamento): domínio, equações, inequações, número de algarismos e gráfico, com passo a passo e exemplos.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Logaritmo</h1>
+    <ul class="meta">
+      <li><b>9</b> questões</li>
+      <li>EsPCEx · treino</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit Log</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>Domínio com base variável</b><small>base &gt; 0, base ≠ 1, logaritmando &gt; 0</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>3<sup>log x</sup> + x<sup>log 3</sup> = 18</b><small>as duas parcelas são iguais</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>Produto das raízes</b><small>EsPCEx 2018 · mudança de base + 2º grau</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>Inequação com x<sup>log<sub>x</sub>…</sup></b><small>EsPCEx 2010 · a<sup>log<sub>a</sub> b</sup> = b, sem esquecer as condições</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Log dentro de log</b><small>EsPCEx · base &lt; 1 inverte a desigualdade</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>Soluções inteiras</b><small>base 1/2 + condição de existência</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>Quantos algarismos?</b><small>separar potências de 10</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>Colônias de bactérias</b><small>igualar e aplicar log</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex9"><span class="n">9</span><span><b>Leitura do gráfico</b><small>assíntota dá o b, um ponto dá o a</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit Log (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>Definição</h4><span class="f">log<sub>a</sub> b = c ⇔ a<sup>c</sup> = b</span><p>Condições: base a &gt; 0 e a ≠ 1; logaritmando b &gt; 0. Questões 1, 4 e 6.</p><p class="exm"><b>Ex.:</b> log<sub>2</sub> 8 = 3 porque 2<sup>3</sup> = 8.</p></div>
+  <div class="tool"><h4>Propriedades</h4><span class="f">log<sub>a</sub>(xy) = log<sub>a</sub>x + log<sub>a</sub>y</span><p>Quociente vira subtração e potência desce multiplicando: log<sub>a</sub>x<sup>k</sup> = k·log<sub>a</sub>x. Questões 7 e 8.</p><p class="exm"><b>Ex.:</b> log 200 = log 2 + log 100 = 0,301 + 2 = 2,301.</p></div>
+  <div class="tool"><h4>Mudança de base</h4><span class="f">log<sub>a</sub> b = <span class="fr"><span>log<sub>c</sub> b</span><span>log<sub>c</sub> a</span></span></span><p>Caso útil: log<sub>b</sub> a = 1/log<sub>a</sub> b. Questão 3.</p><p class="exm"><b>Ex.:</b> log<sub>8</sub> 2 = <span class="fr"><span>log 2</span><span>log 8</span></span> = <span class="fr"><span>log 2</span><span>3 log 2</span></span> = 1/3.</p></div>
+  <div class="tool"><h4>Potência com log no expoente</h4><span class="f">a<sup>log<sub>a</sub> b</sup> = b</span><p>E a “troca”: x<sup>log y</sup> = y<sup>log x</sup>. Questões 2 e 4.</p><p class="exm"><b>Ex.:</b> 5<sup>log<sub>5</sub> 7</sup> = 7; e 2<sup>log 3</sup> = 3<sup>log 2</sup> (os dois ≈ 1,39).</p></div>
+  <div class="tool"><h4>Inequação logarítmica</h4><span class="f">base &gt; 1 mantém; 0 &lt; base &lt; 1 inverte</span><p>Depois de tirar o log, compare os logaritmandos, e sempre junte a condição de existência. Questões 5 e 6.</p><p class="exm"><b>Ex.:</b> log<sub>1/2</sub> x &gt; log<sub>1/2</sub> 4 ⇒ x &lt; 4 (inverteu), com x &gt; 0 ⇒ 0 &lt; x &lt; 4.</p></div>
+  <div class="tool"><h4>Número de algarismos</h4><span class="f">N com k algarismos ⇔ k − 1 ≤ log N &lt; k</span><p>Ou seja: algarismos = (parte inteira de log N) + 1. Questão 7.</p><p class="exm"><b>Ex.:</b> log 2<sup>10</sup> = 3,01 ⇒ 3 + 1 = 4 algarismos (2<sup>10</sup> = 1024).</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 9</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="e">
+  <header><span class="num">1</span><h3>Domínio com base variável</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O domínio mais amplo, em ℝ, da função f(x) = log<sub>(x−1)</sub>(−x<sup>2</sup> + 5x − 4) é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">]1, 4[</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">]1, +∞[ − {2}</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">]2, 4[</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">]−∞, 1[ ∪ ]4, +∞[</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">]1, 2[ ∪ ]2, 4[</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os valores de x para os quais o logaritmo existe.</p>
+      <div class="box idea"><b>Ideia:</b> logaritmo tem <b>três</b> condições: base positiva, base diferente de 1 e logaritmando positivo. Aqui a base é x − 1, então ela também restringe o x.</div>
+      <div class="box exm"><b>Exemplo menor:</b> f(x) = log<sub>x</sub> 5: base x &gt; 0 e x ≠ 1, logaritmando 5 &gt; 0 sempre. Domínio: ]0, 1[ ∪ ]1, +∞[. O “≠ 1” abre um buraco no domínio.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Base positiva: x − 1 &gt; 0 ⇒ x &gt; 1.</li>
+        <li>Base diferente de 1: x − 1 ≠ 1 ⇒ x ≠ 2.</li>
+        <li>Logaritmando positivo: −x<sup>2</sup> + 5x − 4 &gt; 0 ⇒ x<sup>2</sup> − 5x + 4 &lt; 0 ⇒ (x − 1)(x − 4) &lt; 0 ⇒ 1 &lt; x &lt; 4.</li>
+        <li>Juntando tudo: 1 &lt; x &lt; 4 e x ≠ 2 ⇒ ]1, 2[ ∪ ]2, 4[.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">E) ]1, 2[ ∪ ]2, 4[</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar A (]1, 4[): esqueceu que a base não pode ser 1, então o x = 2 tem que sair. Marcar B é esquecer a condição do logaritmando.</div>
+      <div class="box bizu"><b>Bizu:</b> monte uma “lista de checagem” com as três condições e resolva cada uma separada. A resposta é a interseção.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="c">
+  <header><span class="num">2</span><h3>3<sup>log x</sup> + x<sup>log 3</sup> = 18</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere log x o logaritmo de x na base 10. O número real positivo x que satisfaz a equação 3<sup>log x</sup> + x<sup>log 3</sup> = 18 é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">9</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">10</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">100</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">1000</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">2</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O x positivo que resolve a equação.</p>
+      <div class="box idea"><b>Ideia:</b> x<sup>log 3</sup> e 3<sup>log x</sup> são <b>o mesmo número</b>. Aplique log nos dois: log(x<sup>log 3</sup>) = log 3 · log x = log(3<sup>log x</sup>). Então a equação vira 2·3<sup>log x</sup> = 18.</div>
+      <div class="box exm"><b>Exemplo menor:</b> 2<sup>log 5</sup> e 5<sup>log 2</sup>: log de cada um é log 2 · log 5, então são iguais (os dois valem ≈ 1,62).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Troca: x<sup>log 3</sup> = 3<sup>log x</sup> (log dos dois lados dá log 3 · log x).</li>
+        <li>Equação: 3<sup>log x</sup> + 3<sup>log x</sup> = 18 ⇒ 2·3<sup>log x</sup> = 18 ⇒ 3<sup>log x</sup> = 9 = 3<sup>2</sup>.</li>
+        <li>Expoentes iguais: log x = 2 ⇒ x = 10<sup>2</sup> = <b>100</b>.</li>
+        <li>Conferindo: 3<sup>log 100</sup> + 100<sup>log 3</sup> = 3<sup>2</sup> + (10<sup>2</sup>)<sup>log 3</sup> = 9 + (10<sup>log 3</sup>)<sup>2</sup> = 9 + 3<sup>2</sup> = 18 ✔.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) 100</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar A (9): achou 3<sup>log x</sup> = 9 e parou, sem lembrar que a incógnita é x. Outro erro é tentar “tirar log” da soma: log(a + b) não é log a + log b.</div>
+      <div class="box bizu"><b>Bizu:</b> sempre que aparecer a<sup>log b</sup> junto com b<sup>log a</sup>, troque um pelo outro: são iguais.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="d">
+  <header><span class="num">3</span><h3>Produto das raízes</h3><span class="src">EsPCEx 2018</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A equação log<sub>3</sub> x = 1 + 12 log<sub>x²</sub> 3 tem duas raízes reais. O produto dessas raízes é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">0</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx"><span class="fr"><span>1</span><span>3</span></span></span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx"><span class="fr"><span>3</span><span>2</span></span></span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">3</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">9</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O produto das duas soluções da equação.</p>
+      <div class="box idea"><b>Ideia:</b> deixe tudo na base 3. Por mudança de base, log<sub>x²</sub> 3 = <span class="fr"><span>1</span><span>log<sub>3</sub> x²</span></span> = <span class="fr"><span>1</span><span>2 log<sub>3</sub> x</span></span>. Chamando t = log<sub>3</sub> x, a equação vira do 2º grau em t.</div>
+      <div class="box exm"><b>Exemplo menor:</b> log<sub>x</sub> 2 = 1/log<sub>2</sub> x. Com x = 8: log<sub>8</sub> 2 = 1/3 e log<sub>2</sub> 8 = 3 ✔ (um é o inverso do outro).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>log<sub>x²</sub> 3 = <span class="fr"><span>1</span><span>log<sub>3</sub> x²</span></span> = <span class="fr"><span>1</span><span>2t</span></span>, com t = log<sub>3</sub> x.</li>
+        <li>Equação: t = 1 + 12·<span class="fr"><span>1</span><span>2t</span></span> = 1 + <span class="fr"><span>6</span><span>t</span></span> ⇒ t<sup>2</sup> − t − 6 = 0.</li>
+        <li>t = 3 ou t = −2.</li>
+        <li>Voltando: log<sub>3</sub> x = 3 ⇒ x = 27; log<sub>3</sub> x = −2 ⇒ x = 1/9.</li>
+        <li>Produto: 27 · 1/9 = <b>3</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) 3</span></div>
+      <div class="box trap"><b>Onde erram:</b> responder −6 (produto dos t) ou 1 (soma dos t) e procurar nas alternativas: esses são os valores de t = log<sub>3</sub> x, não de x. Como t₁ + t₂ = 1, o produto dos x é 3<sup>t₁</sup>·3<sup>t₂</sup> = 3<sup>t₁ + t₂</sup> = 3¹.</div>
+      <div class="box bizu"><b>Bizu:</b> atalho: produto das raízes x = 3<sup>(soma dos t)</sup>. Pela soma de Girard, t₁ + t₂ = 1, então o produto é 3.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="a">
+  <header><span class="num">4</span><h3>Inequação com x<sup>log<sub>x</sub>(x+1)²</sup></h3><span class="src">EsPCEx 2010</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O conjunto-solução da inequação x<sup>log<sub>x</sub>(x+1)²</sup> ≤ 4, no conjunto dos números reais, é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">{x ∈ ℝ | 0 &lt; x &lt; 1}</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">{x ∈ ℝ | 0 ≤ x ≤ 1}</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">{x ∈ ℝ | 0 &lt; x ≤ 1}</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">{x ∈ ℝ | −3 ≤ x ≤ 1}</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">{x ∈ ℝ | −3 ≤ x &lt; 1}</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os x reais que satisfazem a desigualdade.</p>
+      <div class="box idea"><b>Ideia:</b> pela definição, a<sup>log<sub>a</sub> b</sup> = b, então o lado esquerdo é só (x + 1)². <b>Mas</b> isso só vale onde o logaritmo existe: base x &gt; 0, x ≠ 1 e (x + 1)² &gt; 0.</div>
+      <div class="box exm"><b>Exemplo menor:</b> 2<sup>log<sub>2</sub> 9</sup> = 9. Mas 1<sup>log<sub>1</sub> 9</sup> não existe (base 1 não pode), e (−2)<sup>…</sup> com base negativa também não.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Condições: x &gt; 0 e x ≠ 1 (base); (x + 1)² &gt; 0 ⇒ x ≠ −1 (já garantido por x &gt; 0).</li>
+        <li>Simplificando: x<sup>log<sub>x</sub>(x+1)²</sup> = (x + 1)².</li>
+        <li>(x + 1)² ≤ 4 ⇒ −2 ≤ x + 1 ≤ 2 ⇒ −3 ≤ x ≤ 1.</li>
+        <li>Interseção com x &gt; 0 e x ≠ 1: <b>0 &lt; x &lt; 1</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">A) {x ∈ ℝ | 0 &lt; x &lt; 1}</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar D (−3 ≤ x ≤ 1): resolveu (x + 1)² ≤ 4 e esqueceu as condições da base. Marcar C é esquecer que a base não pode ser 1.</div>
+      <div class="box bizu"><b>Bizu:</b> simplificou usando propriedade de log? Volte e aplique as condições de existência da expressão <b>original</b>.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="a">
+  <header><span class="num">5</span><h3>Log dentro de log</h3><span class="src">EsPCEx</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O conjunto solução da inequação log<sub>1/2</sub>(log<sub>3</sub> x) &gt; 0 é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">{x ∈ ℝ / 1 &lt; x &lt; 3}</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">{x ∈ ℝ / x &lt; 1 ou x &gt; 3}</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">{x ∈ ℝ / x &lt; 2 ou x &gt; 3}</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">{x ∈ ℝ / x &lt; 1}</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">{x ∈ ℝ / x &gt; 3}</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os x que deixam a expressão positiva.</p>
+      <div class="box idea"><b>Ideia:</b> resolva de fora para dentro. 0 = log<sub>1/2</sub> 1, e como a base 1/2 é menor que 1, a desigualdade <b>inverte</b>. Lembre também que log<sub>3</sub> x precisa ser positivo (é logaritmando do log de fora).</div>
+      <div class="box exm"><b>Exemplo menor:</b> log<sub>1/2</sub> y &gt; 0: teste y = 1/4 ⇒ log<sub>1/2</sub> (1/4) = 2 &gt; 0 ✔; y = 4 ⇒ −2 ✘. Então vale para 0 &lt; y &lt; 1.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>log<sub>1/2</sub>(log<sub>3</sub> x) &gt; log<sub>1/2</sub> 1 ⇒ (base &lt; 1, inverte) log<sub>3</sub> x &lt; 1.</li>
+        <li>Condição do log de fora: log<sub>3</sub> x &gt; 0.</li>
+        <li>Então 0 &lt; log<sub>3</sub> x &lt; 1 ⇒ 3<sup>0</sup> &lt; x &lt; 3<sup>1</sup> (base 3 &gt; 1, mantém) ⇒ <b>1 &lt; x &lt; 3</b>.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">A) 1 &lt; x &lt; 3</span></div>
+      <div class="box trap"><b>Onde erram:</b> não inverter a desigualdade na base 1/2 e chegar em log<sub>3</sub> x &gt; 1 ⇒ x &gt; 3 (alternativa E). Ou esquecer que log<sub>3</sub> x &gt; 0 e marcar D.</div>
+      <div class="box bizu"><b>Bizu:</b> base entre 0 e 1 é uma função decrescente: quanto maior o logaritmando, menor o log. Por isso inverte.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="b">
+  <header><span class="num">6</span><h3>Soluções inteiras</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A soma das soluções inteiras da inequação log<sub>1/2</sub>(x<sup>2</sup> − 3x) ≥ −2 é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">0</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">3</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">6</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">9</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">A inequação possui infinitas soluções inteiras.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Somar todas as soluções inteiras.</p>
+      <div class="box idea"><b>Ideia:</b> escreva −2 como log na base 1/2: −2 = log<sub>1/2</sub> 4. Como a base é menor que 1, inverte: x² − 3x ≤ 4. E não esqueça a existência: x² − 3x &gt; 0.</div>
+      <div class="box exm"><b>Exemplo menor:</b> log<sub>1/2</sub> y ≥ −2 com y = 2 ⇒ −1 ≥ −2 ✔; y = 8 ⇒ −3 ✘. Vale para 0 &lt; y ≤ 4.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>−2 = log<sub>1/2</sub> 4 (porque (1/2)<sup>−2</sup> = 4).</li>
+        <li>log<sub>1/2</sub>(x² − 3x) ≥ log<sub>1/2</sub> 4 ⇒ (inverte) x² − 3x ≤ 4 ⇒ x² − 3x − 4 ≤ 0 ⇒ −1 ≤ x ≤ 4.</li>
+        <li>Existência: x² − 3x &gt; 0 ⇒ x(x − 3) &gt; 0 ⇒ x &lt; 0 ou x &gt; 3.</li>
+        <li>Interseção: [−1, 0[ ∪ ]3, 4]. Inteiros: <b>−1 e 4</b>.</li>
+        <li>Soma: −1 + 4 = <b>3</b>.</li>
+      </ol>
+      <h5>Visual: y = x² − 3x precisa ficar entre 0 (exclusive) e 4 (inclusive)</h5><figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 420 260" width="420" id="g6" role="img" aria-label="Parábola x ao quadrado menos 3x entre as retas y igual a 0 e y igual a 4"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) 3</span></div>
+      <div class="box trap"><b>Onde erram:</b> esquecer a condição de existência e somar −1 + 0 + 1 + 2 + 3 + 4 = 9 (alternativa D). Os inteiros 0, 1, 2 e 3 deixam x² − 3x ≤ 0, e aí o log não existe.</div>
+      <div class="box bizu"><b>Bizu:</b> inequação com log: (1) passe tudo para a mesma base, (2) inverta se a base for menor que 1, (3) intersecte com a existência.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="c">
+  <header><span class="num">7</span><h3>Quantos algarismos?</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considerando log 2 = 0,301, a quantidade de algarismos do número N = 2<sup>100</sup> · 5<sup>40</sup> é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">31</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">58</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">59</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">60</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">100</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Quantos dígitos tem N.</p>
+      <div class="box idea"><b>Ideia:</b> junte cada 5 com um 2 para formar 10: 2<sup>40</sup>·5<sup>40</sup> = 10<sup>40</sup>. Sobra 2<sup>60</sup>. Multiplicar por 10<sup>40</sup> só acrescenta 40 zeros.</div>
+      <div class="box exm"><b>Exemplo menor:</b> 2<sup>5</sup>·5<sup>3</sup> = 2<sup>2</sup>·10<sup>3</sup> = 4000: 1 algarismo (do 4) + 3 zeros = 4 algarismos.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>N = 2<sup>60</sup>·(2·5)<sup>40</sup> = 2<sup>60</sup>·10<sup>40</sup>.</li>
+        <li>log 2<sup>60</sup> = 60·0,301 = 18,06 ⇒ 2<sup>60</sup> tem 18 + 1 = 19 algarismos.</li>
+        <li>10<sup>40</sup> acrescenta 40 zeros ⇒ 19 + 40 = <b>59</b> algarismos.</li>
+        <li>Direto: log N = 18,06 + 40 = 58,06 ⇒ 58 + 1 = 59.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">C) 59</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 58: usou a parte inteira do log sem somar 1. Um número com log entre 58 e 59 está entre 10<sup>58</sup> (que tem 59 algarismos) e 10<sup>59</sup>.</div>
+      <div class="box bizu"><b>Bizu:</b> algarismos = ⌊log N⌋ + 1. Teste com 100: log 100 = 2, e 100 tem 3 algarismos.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="d">
+  <header><span class="num">8</span><h3>Colônias de bactérias</h3><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Duas colônias de bactérias, A e B, são observadas a partir do instante t = 0. O número de bactérias de cada colônia, t horas após o início da observação, é dado por P<sub>A</sub>(t) = 1000 · 3<sup>t</sup> e P<sub>B</sub>(t) = 8000 · 2<sup>t</sup>. Utilizando log 2 = 0,30 e log 3 = 0,48, as duas colônias terão o mesmo número de bactérias após:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx"><span class="fr"><span>9</span><span>16</span></span> de hora</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">1,875 hora</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">3 horas</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">5 horas</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">8 horas</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O instante t em que P<sub>A</sub>(t) = P<sub>B</sub>(t).</p>
+      <div class="box idea"><b>Ideia:</b> iguale, junte as potências de mesmo expoente num lado (3<sup>t</sup>/2<sup>t</sup> = (3/2)<sup>t</sup>) e aplique log para “descer” o t.</div>
+      <div class="box exm"><b>Exemplo menor:</b> (3/2)<sup>t</sup> = 9/4 ⇒ t = 2, sem precisar de log, porque 9/4 = (3/2)<sup>2</sup>. Quando não dá para ver a potência, o log resolve.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>1000·3<sup>t</sup> = 8000·2<sup>t</sup> ⇒ (3/2)<sup>t</sup> = 8.</li>
+        <li>t·log(3/2) = log 8 ⇒ t·(log 3 − log 2) = 3 log 2.</li>
+        <li>t = <span class="fr"><span>3 · 0,30</span><span>0,48 − 0,30</span></span> = <span class="fr"><span>0,90</span><span>0,18</span></span> = <b>5</b>.</li>
+        <li>Observação: com os logs exatos dá t ≈ 5,13 h. A prova usa valores aproximados, e com eles a conta fecha em 5.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">D) 5 horas</span></div>
+      <div class="box trap"><b>Onde erram:</b> calcular log(3/2) como log 3 / log 2 = 1,6 (errado: log de quociente é <b>subtração</b>). Isso leva a t = 0,9/1,6 = 9/16 (alternativa A).</div>
+      <div class="box bizu"><b>Bizu:</b> log(a/b) = log a − log b. Já log a / log b é mudança de base, outra coisa.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 9 ============ -->
+<article class="ex" id="ex9" data-ans="e">
+  <header><span class="num">9</span><h3>Leitura do gráfico</h3><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A figura abaixo representa o gráfico da função f(x) = log<sub>a</sub>(x + b), com a &gt; 0, a ≠ 1 e b real. A reta tracejada x = −2 é assíntota ao gráfico de f.<div class="fig"><figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 420 280" width="420" id="fig9" role="img" aria-label="Gráfico de log na base 4 de x mais 2 com assíntota em x igual a menos 2"></svg></figure></div>Analise as afirmativas:<br>I. a · b = 8.<br>II. A inversa de f é f<sup>−1</sup>(x) = 4<sup>x</sup> − 2.<br>III. f(x) &lt; 0 se, e somente se, −2 &lt; x &lt; −1.<br>IV. O gráfico de f<sup>−1</sup> intercepta o eixo das ordenadas no ponto (0, −1).<br>Estão corretas:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">apenas I e II.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">apenas II e III.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">apenas I, II e IV.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">apenas I, III e IV.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">I, II, III e IV.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Descobrir a e b pelo gráfico e testar as quatro afirmativas.</p>
+      <div class="box idea"><b>Ideia:</b> a assíntota vertical de log<sub>a</sub>(x + b) acontece onde x + b = 0, então <b>b = 2</b>. Depois use o ponto (2, 1) para achar a.</div>
+      <div class="box exm"><b>Exemplo menor:</b> log<sub>3</sub>(x + 5) tem assíntota em x = −5 e passa por (−4, 0), porque log<sub>3</sub> 1 = 0.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Assíntota em x = −2 ⇒ x + b = 0 em x = −2 ⇒ b = 2.</li>
+        <li>Ponto (2, 1): log<sub>a</sub>(2 + 2) = 1 ⇒ a = 4. (O ponto (−1, 0) confere: log<sub>4</sub> 1 = 0.)</li>
+        <li>I. a·b = 4·2 = 8 ✔.</li>
+        <li>II. y = log<sub>4</sub>(x + 2) ⇒ x + 2 = 4<sup>y</sup> ⇒ f<sup>−1</sup>(x) = 4<sup>x</sup> − 2 ✔.</li>
+        <li>III. f(x) &lt; 0 ⇔ 0 &lt; x + 2 &lt; 1 ⇔ −2 &lt; x &lt; −1 ✔ (é o trecho do gráfico abaixo do eixo x).</li>
+        <li>IV. f<sup>−1</sup>(0) = 4<sup>0</sup> − 2 = −1 ⇒ passa por (0, −1) ✔. (Faz sentido: f passa por (−1, 0), e a inversa troca x com y.)</li>
+        <li>Todas corretas.</li>
+      </ol>
+      
+      <div class="box ans">Resposta: <span class="big">E) I, II, III e IV</span></div>
+      <div class="box trap"><b>Onde erram:</b> achar que a III está errada por esquecer que antes de −2 a função nem existe; ou errar a IV trocando o ponto (−1, 0) de f por (0, −1) sem perceber que é exatamente a troca da inversa.</div>
+      <div class="box bizu"><b>Bizu:</b> gráfico da inversa = reflexo na reta y = x. Todo ponto (p, q) de f vira (q, p) em f<sup>−1</sup>.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>E</td><td>Domínio de log: base &gt; 0, base ≠ 1, logaritmando &gt; 0. O ≠ 1 tira o x = 2.</td></tr>
+  <tr><td>2</td><td>C</td><td>x<sup>log 3</sup> = 3<sup>log x</sup>: as duas parcelas são iguais.</td></tr>
+  <tr><td>3</td><td>D</td><td>Mudança de base vira 2º grau em t = log<sub>3</sub> x; produto dos x = 3<sup>t₁+t₂</sup>.</td></tr>
+  <tr><td>4</td><td>A</td><td>a<sup>log<sub>a</sub> b</sup> = b só onde o log existe: intersecte com x &gt; 0, x ≠ 1.</td></tr>
+  <tr><td>5</td><td>A</td><td>Base &lt; 1 inverte; log de dentro precisa ser positivo.</td></tr>
+  <tr><td>6</td><td>B</td><td>Mesma base, inverte (base 1/2) e intersecte com a existência.</td></tr>
+  <tr><td>7</td><td>C</td><td>Junte 2·5 = 10; algarismos = ⌊log N⌋ + 1.</td></tr>
+  <tr><td>8</td><td>D</td><td>Iguale, agrupe (3/2)<sup>t</sup> e aplique log; log(a/b) = log a − log b.</td></tr>
+  <tr><td>9</td><td>E</td><td>Assíntota dá b, um ponto dá a; inversa troca x com y.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Logaritmo – Aprofundamento<br>Questões de concursos (EsPCEx); as sem banca são questões de treino.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='log-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 9/9.</b> Agora tente explicar a questão 9 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+
+/* plot(svg, {xmin,xmax,ymin,ymax}, [ {f, cor, w, dash} ], extras) — desenha eixos e curvas */
+function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2],H=+s.getAttribute('viewBox').split(' ')[3],P=28;
+  const X=x=>P+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*P),Y=y=>H-P-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*P);
+  for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)el('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),stroke:'#eadfc6','stroke-width':1},s);
+  for(let y=Math.ceil(o.ymin);y<=o.ymax;y++)el('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),stroke:'#eadfc6','stroke-width':1},s);
+  el('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('text',{x:X(o.xmax)-4,y:Y(0)-6,'text-anchor':'end','font-size':12,fill:'#6b6b6b'},s,'x');
+  el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
+  (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
+  (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=400;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-50||y>o.ymax+50){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(Math.max(o.ymin-1,Math.min(o.ymax+1,y))).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none'},s);
+    if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
+  (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
+    if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});
+  return {X,Y};}
+
+(function(){const s=document.getElementById('fig9');if(!s)return;const lg4=x=>Math.log(x+2)/Math.log(4);
+  const o={xmin:-3,xmax:5,ymin:-2.5,ymax:2,ticks:[[-2,'−2'],[-1,'−1'],[2,'2']],yticks:[[1,'1']]};
+  const g=plot(s,o,[{f:lg4,de:-1.995,cor:'#7a3db8'}],[[-1,0,''],[2,1,'(2, 1)']]);
+  el('line',{x1:g.X(-2),y1:g.Y(o.ymin),x2:g.X(-2),y2:g.Y(o.ymax),stroke:'#6b6b6b','stroke-dasharray':'5 4','stroke-width':1.5},s);
+  el('line',{x1:g.X(2),y1:g.Y(0),x2:g.X(2),y2:g.Y(1),stroke:'#6b6b6b','stroke-dasharray':'2 3'},s);
+  el('line',{x1:g.X(0),y1:g.Y(1),x2:g.X(2),y2:g.Y(1),stroke:'#6b6b6b','stroke-dasharray':'2 3'},s);
+})();
+(function(){const s=document.getElementById('g6');if(!s)return;
+  const o={xmin:-2,xmax:5,ymin:-3,ymax:6,ticks:[[-1,'−1'],[3,'3'],[4,'4']],yticks:[[4,'4']]};
+  const g=plot(s,o,[{f:x=>x*x-3*x,cor:'#a67c1f',rot:[4.3,5.4,'x² − 3x']},{f:x=>4,cor:'#1d4f91',dash:'6 4',w:1.5}],
+    [[-1,4,'x = −1','#1f7a4d'],[4,4,'x = 4','#1f7a4d']]);
+  [[-1,0],[3,4]].forEach(([a,b])=>el('rect',{x:g.X(a),y:g.Y(0)-5,width:g.X(b)-g.X(a),height:10,fill:'rgba(31,122,77,.35)'},s));
+  el('text',{x:g.X(1.5),y:g.Y(-2.2),'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#b3261e'},s,'aqui x² − 3x ≤ 0: log não existe');
+})();
+
+})();
+</script>
+</body>
+</html>
