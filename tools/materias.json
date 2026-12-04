@@ -7,7 +7,8 @@
     "desc": "Conjunto das partes, álgebra de conjuntos, inclusão-exclusão, limites da interseção e três conjuntos.",
     "bancas": "ITA · Escola Naval · EFOMM · EPCAR · EsPCEx",
     "questoes": 9,
-    "chave": "conj-aprof-respostas"
+    "chave": "conj-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "inicio-funcoes-aprofundamento",
@@ -17,7 +18,8 @@
     "desc": "Leitura de gráficos, domínio, função afim em problemas, equações funcionais e recorrências periódicas.",
     "bancas": "AFA · EsPCEx · EFOMM · EPCAR",
     "questoes": 10,
-    "chave": "ini-aprof-respostas"
+    "chave": "ini-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "composta-aprofundamento",
@@ -27,7 +29,8 @@
     "desc": "Achar f a partir de f(ax + b), ordem da composição, tabelas, gráficos, f(f(x)) = k e ciclos.",
     "bancas": "AFA · EFOMM · treino",
     "questoes": 8,
-    "chave": "comp-aprof-respostas"
+    "chave": "comp-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "dominio-aprofundamento",
@@ -37,7 +40,8 @@
     "desc": "Domínio com raízes e frações, domínio de composta, imagem de homográfica, leitura de gráficos e transformações.",
     "bancas": "Escola Naval · treino",
     "questoes": 9,
-    "chave": "dom-aprof-respostas"
+    "chave": "dom-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "injetora-aprofundamento",
@@ -47,7 +51,8 @@
     "desc": "Classificar funções por tabela e gráfico, restrições bijetoras, contagem e funções por partes.",
     "bancas": "EsPCEx · treino",
     "questoes": 9,
-    "chave": "inj-aprof-respostas"
+    "chave": "inj-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "inversa-aprofundamento",
@@ -57,7 +62,8 @@
     "desc": "f⁻¹(b) sem a fórmula, inversa de composta, gráfico espelhado em y = x, domínio e imagem trocados.",
     "bancas": "treino",
     "questoes": 9,
-    "chave": "inv-aprof-respostas"
+    "chave": "inv-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "modular-aprofundamento",
@@ -67,7 +73,8 @@
     "desc": "Módulo como distância, equações e inequações com vários módulos, imagem, área e gráficos de f(|x|) e |f(x)|.",
     "bancas": "EsPCEx · treino",
     "questoes": 9,
-    "chave": "mod-aprof-respostas"
+    "chave": "mod-aprof-respostas",
+    "grupo": "Funções e inequações"
   },
   {
     "pasta": "inequacoes-aprofundamento",
@@ -77,7 +84,8 @@
     "desc": "1º grau com parâmetro, inequações-quociente, quadro de sinais e leitura de gráficos.",
     "bancas": "CN · IME · EFOMM · EsPCEx · AFA",
     "questoes": 8,
-    "chave": "ineq-aprof-respostas"
+    "chave": "ineq-aprof-respostas",
+    "grupo": "Funções e inequações"
   },
   {
     "pasta": "quadratica-aprofundamento",
@@ -87,7 +95,8 @@
     "desc": "Sinais dos coeficientes, vértice, imagem em intervalo, posição das raízes, reta × parábola e função por partes.",
     "bancas": "EEAR · AFA · CN · EN · EsPCEx",
     "questoes": 10,
-    "chave": "quad-aprof-respostas"
+    "chave": "quad-aprof-respostas",
+    "grupo": "Funções e inequações"
   },
   {
     "pasta": "exponencial-aprofundamento",
@@ -97,7 +106,8 @@
     "desc": "Equações e inequações exponenciais, troca de variável, gráficos e número de soluções.",
     "bancas": "EFOMM · EEAR · AFA · treino",
     "questoes": 8,
-    "chave": "exp-aprof-respostas"
+    "chave": "exp-aprof-respostas",
+    "grupo": "Exponencial e logaritmo"
   },
   {
     "pasta": "logaritmo-aprofundamento",
@@ -107,7 +117,8 @@
     "desc": "Domínio, equações, inequações, número de algarismos e leitura de gráfico.",
     "bancas": "EsPCEx · treino",
     "questoes": 9,
-    "chave": "log-aprof-respostas"
+    "chave": "log-aprof-respostas",
+    "grupo": "Exponencial e logaritmo"
   },
   {
     "pasta": "pa-aprofundamento",
@@ -117,7 +128,8 @@
     "desc": "Termo do meio, soma de PA, polígonos, contagem de múltiplos, soma máxima e PA de 2ª ordem.",
     "bancas": "EFOMM · EsPCEx · AFA · ITA · IME",
     "questoes": 10,
-    "chave": "pa-aprof-respostas"
+    "chave": "pa-aprof-respostas",
+    "grupo": "Progressões"
   },
   {
     "pasta": "revisao-aprofundada",
@@ -127,7 +139,8 @@
     "desc": "Afim, conjuntos, exponencial, logaritmo, PA, quadrática, modular e inversa em questões da EsPCEx e da AFA.",
     "bancas": "EsPCEx · AFA",
     "questoes": 10,
-    "chave": "rev-aprof-respostas"
+    "chave": "rev-aprof-respostas",
+    "grupo": "Revisão"
   },
   {
     "pasta": "pg-aprofundamento",
@@ -138,6 +151,7 @@
     "bancas": "AFA · EFOMM · EN · ITA",
     "questoes": 10,
     "chave": "pg-aprof-respostas",
-    "libera": "2026-12-05T11:00:00-03:00"
+    "libera": "2026-12-05T11:00:00-03:00",
+    "grupo": "Progressões"
   }
 ]

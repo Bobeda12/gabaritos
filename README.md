@@ -24,4 +24,4 @@ pg-aprofundamento/       Progressão Geométrica – Aprofundamento
 ## Adicionar uma matéria
 1. Crie a pasta (ex.: `pa/`) com o `index.html` da lista.
 2. No `<body>` da página, logo no começo: `<script src="../assets/menu.js"></script>`.
-3. Acrescente a matéria em `MATERIAS` no `assets/menu.js` (a aba e o card aparecem sozinhos).
+3. Acrescente a matéria em `tools/materias.json` e rode `python tools/menu.py` (ou use `tools/add.py`). A aba, o card e o item no painel **☰ Matérias** aparecem sozinhos. O campo `grupo` define em qual seção do painel ela entra; `libera` (opcional) bloqueia a página até a data.

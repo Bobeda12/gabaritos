@@ -12,7 +12,8 @@ window.MATERIAS = [
     "desc": "Conjunto das partes, álgebra de conjuntos, inclusão-exclusão, limites da interseção e três conjuntos.",
     "bancas": "ITA · Escola Naval · EFOMM · EPCAR · EsPCEx",
     "questoes": 9,
-    "chave": "conj-aprof-respostas"
+    "chave": "conj-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "inicio-funcoes-aprofundamento",
@@ -22,7 +23,8 @@ window.MATERIAS = [
     "desc": "Leitura de gráficos, domínio, função afim em problemas, equações funcionais e recorrências periódicas.",
     "bancas": "AFA · EsPCEx · EFOMM · EPCAR",
     "questoes": 10,
-    "chave": "ini-aprof-respostas"
+    "chave": "ini-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "composta-aprofundamento",
@@ -32,7 +34,8 @@ window.MATERIAS = [
     "desc": "Achar f a partir de f(ax + b), ordem da composição, tabelas, gráficos, f(f(x)) = k e ciclos.",
     "bancas": "AFA · EFOMM · treino",
     "questoes": 8,
-    "chave": "comp-aprof-respostas"
+    "chave": "comp-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "dominio-aprofundamento",
@@ -42,7 +45,8 @@ window.MATERIAS = [
     "desc": "Domínio com raízes e frações, domínio de composta, imagem de homográfica, leitura de gráficos e transformações.",
     "bancas": "Escola Naval · treino",
     "questoes": 9,
-    "chave": "dom-aprof-respostas"
+    "chave": "dom-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "injetora-aprofundamento",
@@ -52,7 +56,8 @@ window.MATERIAS = [
     "desc": "Classificar funções por tabela e gráfico, restrições bijetoras, contagem e funções por partes.",
     "bancas": "EsPCEx · treino",
     "questoes": 9,
-    "chave": "inj-aprof-respostas"
+    "chave": "inj-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "inversa-aprofundamento",
@@ -62,7 +67,8 @@ window.MATERIAS = [
     "desc": "f⁻¹(b) sem a fórmula, inversa de composta, gráfico espelhado em y = x, domínio e imagem trocados.",
     "bancas": "treino",
     "questoes": 9,
-    "chave": "inv-aprof-respostas"
+    "chave": "inv-aprof-respostas",
+    "grupo": "Conjuntos e funções"
   },
   {
     "pasta": "modular-aprofundamento",
@@ -72,7 +78,8 @@ window.MATERIAS = [
     "desc": "Módulo como distância, equações e inequações com vários módulos, imagem, área e gráficos de f(|x|) e |f(x)|.",
     "bancas": "EsPCEx · treino",
     "questoes": 9,
-    "chave": "mod-aprof-respostas"
+    "chave": "mod-aprof-respostas",
+    "grupo": "Funções e inequações"
   },
   {
     "pasta": "inequacoes-aprofundamento",
@@ -82,7 +89,8 @@ window.MATERIAS = [
     "desc": "1º grau com parâmetro, inequações-quociente, quadro de sinais e leitura de gráficos.",
     "bancas": "CN · IME · EFOMM · EsPCEx · AFA",
     "questoes": 8,
-    "chave": "ineq-aprof-respostas"
+    "chave": "ineq-aprof-respostas",
+    "grupo": "Funções e inequações"
   },
   {
     "pasta": "quadratica-aprofundamento",
@@ -92,7 +100,8 @@ window.MATERIAS = [
     "desc": "Sinais dos coeficientes, vértice, imagem em intervalo, posição das raízes, reta × parábola e função por partes.",
     "bancas": "EEAR · AFA · CN · EN · EsPCEx",
     "questoes": 10,
-    "chave": "quad-aprof-respostas"
+    "chave": "quad-aprof-respostas",
+    "grupo": "Funções e inequações"
   },
   {
     "pasta": "exponencial-aprofundamento",
@@ -102,7 +111,8 @@ window.MATERIAS = [
     "desc": "Equações e inequações exponenciais, troca de variável, gráficos e número de soluções.",
     "bancas": "EFOMM · EEAR · AFA · treino",
     "questoes": 8,
-    "chave": "exp-aprof-respostas"
+    "chave": "exp-aprof-respostas",
+    "grupo": "Exponencial e logaritmo"
   },
   {
     "pasta": "logaritmo-aprofundamento",
@@ -112,7 +122,8 @@ window.MATERIAS = [
     "desc": "Domínio, equações, inequações, número de algarismos e leitura de gráfico.",
     "bancas": "EsPCEx · treino",
     "questoes": 9,
-    "chave": "log-aprof-respostas"
+    "chave": "log-aprof-respostas",
+    "grupo": "Exponencial e logaritmo"
   },
   {
     "pasta": "pa-aprofundamento",
@@ -122,7 +133,8 @@ window.MATERIAS = [
     "desc": "Termo do meio, soma de PA, polígonos, contagem de múltiplos, soma máxima e PA de 2ª ordem.",
     "bancas": "EFOMM · EsPCEx · AFA · ITA · IME",
     "questoes": 10,
-    "chave": "pa-aprof-respostas"
+    "chave": "pa-aprof-respostas",
+    "grupo": "Progressões"
   },
   {
     "pasta": "revisao-aprofundada",
@@ -132,7 +144,8 @@ window.MATERIAS = [
     "desc": "Afim, conjuntos, exponencial, logaritmo, PA, quadrática, modular e inversa em questões da EsPCEx e da AFA.",
     "bancas": "EsPCEx · AFA",
     "questoes": 10,
-    "chave": "rev-aprof-respostas"
+    "chave": "rev-aprof-respostas",
+    "grupo": "Revisão"
   },
   {
     "pasta": "pg-aprofundamento",
@@ -143,7 +156,8 @@ window.MATERIAS = [
     "bancas": "AFA · EFOMM · EN · ITA",
     "questoes": 10,
     "chave": "pg-aprof-respostas",
-    "libera": "2026-12-05T11:00:00-03:00"
+    "libera": "2026-12-05T11:00:00-03:00",
+    "grupo": "Progressões"
   }
 ];
 
@@ -167,21 +181,51 @@ window.dataLibera = function (m) {
   var here = location.href.replace(/[#?].*$/, '').replace(/index\.html$/, '');
 
   var css = ''
-  + '.tabs{background:#0d0d0d;border-bottom:1px solid #2a2a2a;font-family:"Barlow Condensed","Arial Narrow",sans-serif}'
-  + '.tabs .in{max-width:1100px;margin:0 auto;display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;'
-  + 'padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}'
+  + '.tabs{position:relative;z-index:50;background:#0d0d0d;border-bottom:1px solid #2a2a2a;font-family:"Barlow Condensed","Arial Narrow",sans-serif}'
+  + '.tabs .bar{max-width:1100px;margin:0 auto;display:flex;align-items:stretch;gap:6px;'
+  + 'padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}'
+  + '.tabs .sc{position:relative;flex:1 1 auto;min-width:0;display:flex}'
+  + '.tabs .in{flex:1;display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain}'
   + '.tabs .in::-webkit-scrollbar{display:none}'
-  + '.tabs a{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:0 14px;min-height:46px;color:#bfb69f;text-decoration:none;'
+  + '.tabs .in a{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:0 13px;min-height:46px;color:#bfb69f;text-decoration:none;'
   + 'font-weight:600;font-size:15px;letter-spacing:1px;text-transform:uppercase;border-bottom:3px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}'
-  + '.tabs a:hover{color:#fff}'
-  + '.tabs a.on{color:#e8c874;border-bottom-color:#c9a24a;background:rgba(232,200,116,.07)}'
-  + '.tabs a .dot{width:7px;height:7px;background:#3fb47c;display:none}'
-  + '.tabs a.done .dot{display:inline-block}'
-  + '.tabs .sp{flex:1 0 8px}'
-  + '.tabs button{flex:0 0 auto;align-self:center;width:38px;height:38px;border:1px solid #444;border-radius:4px;background:transparent;color:#e8c874;font-size:17px;cursor:pointer}'
-  + '.tabs button:hover{border-color:#c9a24a}'
+  + '.tabs .in a:hover{color:#fff}'
+  + '.tabs .in a.on{color:#e8c874;border-bottom-color:#c9a24a;background:rgba(232,200,116,.07)}'
+  + '.tabs .dot{width:7px;height:7px;background:#3fb47c;display:none;flex:0 0 auto}'
+  + '.tabs .done .dot{display:inline-block}'
+  + '.tabs .lk{font-size:12px}'
+  /* fades e setas: aparecem só quando há mais abas escondidas daquele lado */
+  + '.tabs .fd{position:absolute;top:0;bottom:0;width:56px;display:flex;align-items:center;pointer-events:none;opacity:0;transition:opacity .15s;z-index:2}'
+  + '.tabs .fd.l{left:0;background:linear-gradient(90deg,#0d0d0d 45%,rgba(13,13,13,0));justify-content:flex-start}'
+  + '.tabs .fd.r{right:0;background:linear-gradient(270deg,#0d0d0d 45%,rgba(13,13,13,0));justify-content:flex-end}'
+  + '.tabs .fd.vis{opacity:1}'
+  + '.tabs .fd button{pointer-events:auto;width:30px;height:30px;border:1px solid #444;background:#151515;color:#e8c874;font-size:18px;line-height:1;cursor:pointer;display:none}'
+  + '.tabs .fd.vis button{display:block}'
+  + '@media (hover:none){.tabs .fd button{display:none!important}.tabs .fd{width:34px}}'
+  + '.tabs .bt{flex:0 0 auto;align-self:center;height:36px;border:1px solid #444;border-radius:0;background:transparent;color:#e8c874;cursor:pointer;'
+  + 'font-family:inherit;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:7px;padding:0 11px}'
+  + '.tabs .bt:hover,.tabs .bt[aria-expanded=true]{border-color:#c9a24a;background:rgba(232,200,116,.08)}'
+  + '.tabs .bt.th{width:36px;justify-content:center;padding:0;font-size:17px}'
+  + '.tabs .bt .ic{font-size:18px;line-height:1}'
+  + '@media (max-width:520px){.tabs .bt .tx{display:none}.tabs .bt.mn{width:36px;justify-content:center;padding:0}}'
   + '.tabs :focus-visible{outline:3px solid #c9a24a;outline-offset:-3px}'
-  + '.tabs a .lk{font-size:12px}'
+  /* painel com todas as matérias */
+  + '.tabs .pn{position:absolute;left:0;right:0;top:100%;background:#121212;border-bottom:2px solid #c9a24a;box-shadow:0 18px 40px rgba(0,0,0,.55);'
+  + 'max-height:calc(100vh - 60px);overflow-y:auto;overscroll-behavior:contain}'
+  + '.tabs .pn[hidden]{display:none}'
+  + '.tabs .pn .wr{max-width:1100px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-left)) 20px;font-family:Barlow,system-ui,sans-serif}'
+  + '.tabs .pn .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}'
+  + '.tabs .pn .top a{color:#e8c874;font-weight:700;text-decoration:none;font-size:14px}'
+  + '.tabs .pn .top a:hover{text-decoration:underline}'
+  + '.tabs .pn .x{border:1px solid #444;background:transparent;color:#bfb69f;width:34px;height:34px;font-size:18px;cursor:pointer}'
+  + '.tabs .pn .gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 22px}'
+  + '.tabs .pn h3{grid-column:1/-1;margin:14px 0 2px;font-family:"Barlow Condensed",sans-serif;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#8d8570;font-weight:700;border-bottom:1px solid #2a2a2a;padding-bottom:4px}'
+  + '.tabs .pn .it{display:flex;align-items:center;gap:10px;padding:9px 10px;color:#ece6d6;text-decoration:none;border:1px solid transparent;border-left:3px solid transparent}'
+  + '.tabs .pn .it:hover{background:#1c1c1c;border-color:#2e2e2e}'
+  + '.tabs .pn .it.on{border-left-color:#c9a24a;background:rgba(232,200,116,.07)}'
+  + '.tabs .pn .it b{flex:1;font-weight:600;font-size:15px}'
+  + '.tabs .pn .it small{font-size:12px;color:#8d8570;white-space:nowrap}'
+  + '.tabs .pn .it.done small{color:#3fb47c}'
   + 'html.locked body>*:not(.tabs):not(#lock){display:none!important}'
   + '#lock{min-height:calc(100vh - 47px);display:flex;align-items:center;justify-content:center;padding:32px 18px;text-align:center;color:#fff;'
   + 'background:radial-gradient(700px 300px at 50% 0%,rgba(232,200,116,.16),transparent 70%),linear-gradient(180deg,#151410,#0d0d0d);font-family:Barlow,system-ui,sans-serif}'
@@ -204,16 +248,54 @@ window.dataLibera = function (m) {
 
   var nav = document.createElement('nav');
   nav.className = 'tabs'; nav.setAttribute('aria-label', 'Matérias');
-  var html = '<div class="in"><a href="' + root + '"' + (here === root ? ' class="on" aria-current="page"' : '') + '>Início</a>';
+  var tabs = '<a href="' + root + '"' + (here === root ? ' class="on" aria-current="page"' : '') + '>Início</a>';
+  var grupos = [], porGrupo = {};
   MATERIAS.forEach(function (m) {
-    var url = root + m.pasta + '/';
-    var cls = (here === url ? 'on ' : '') + (feitas(m) >= m.questoes ? 'done' : '');
-    html += '<a href="' + url + '" class="' + cls + '"' + (here === url ? ' aria-current="page"' : '') + '>'
-      + '<span class="dot" title="lista concluída"></span>' + (bloqueada(m) ? '<span class="lk" data-lk="' + m.pasta + '">🔒</span>' : '') + m.aba + '</a>';
+    var url = root + m.pasta + '/', on = here === url, f = feitas(m), ok = f >= m.questoes, lk = bloqueada(m);
+    var cls = (on ? 'on ' : '') + (ok ? 'done' : '');
+    var cad = lk ? '<span class="lk" data-lk="' + m.pasta + '">🔒</span>' : '';
+    tabs += '<a href="' + url + '" class="' + cls + '"' + (on ? ' aria-current="page"' : '') + '>'
+      + '<span class="dot" title="lista concluída"></span>' + cad + m.aba + '</a>';
+    var g = m.grupo || 'Outras';
+    if (!porGrupo[g]) { porGrupo[g] = ''; grupos.push(g); }
+    var st = lk ? 'libera ' + dataLibera(m).split(',').slice(0, 2).join(',') : ok ? '✓ concluída' : f ? f + '/' + m.questoes : m.questoes + ' questões';
+    porGrupo[g] += '<a class="it ' + cls + '" href="' + url + '">' + cad + '<b>' + m.titulo + '</b><small>' + st + '</small></a>';
   });
-  html += '<span class="sp"></span><button type="button" id="themeTab" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro">◐</button></div>';
-  nav.innerHTML = html;
+  var lista = grupos.map(function (g) { return '<h3>' + g + '</h3>' + porGrupo[g]; }).join('');
+  nav.innerHTML = '<div class="bar">'
+    + '<button type="button" class="bt mn" aria-expanded="false" aria-controls="painelMaterias" title="Todas as matérias"><span class="ic">☰</span><span class="tx">Matérias</span></button>'
+    + '<div class="sc"><div class="fd l"><button type="button" aria-label="Rolar abas para a esquerda">‹</button></div>'
+    + '<div class="in">' + tabs + '</div>'
+    + '<div class="fd r"><button type="button" aria-label="Rolar abas para a direita">›</button></div></div>'
+    + '<button type="button" class="bt th" id="themeTab" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro">◐</button></div>'
+    + '<div class="pn" id="painelMaterias" hidden><div class="wr"><div class="top"><a href="' + root + '">← Início · todas as listas</a>'
+    + '<button type="button" class="x" aria-label="Fechar">✕</button></div><div class="gs">' + lista + '</div></div></div>';
   document.body.insertBefore(nav, document.body.firstChild);
+
+  /* rolagem das abas: setas, fades e roda do mouse */
+  var faixa = nav.querySelector('.in'), fl = nav.querySelector('.fd.l'), fr = nav.querySelector('.fd.r');
+  function bordas() {
+    fl.classList.toggle('vis', faixa.scrollLeft > 4);
+    fr.classList.toggle('vis', faixa.scrollLeft + faixa.clientWidth < faixa.scrollWidth - 4);
+  }
+  faixa.addEventListener('scroll', bordas, { passive: true });
+  addEventListener('resize', bordas);
+  fl.querySelector('button').addEventListener('click', function () { faixa.scrollLeft -= faixa.clientWidth * 0.7; });
+  fr.querySelector('button').addEventListener('click', function () { faixa.scrollLeft += faixa.clientWidth * 0.7; });
+  faixa.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && faixa.scrollWidth > faixa.clientWidth) { faixa.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, { passive: false });
+
+  /* painel “Matérias” */
+  var bt = nav.querySelector('.bt.mn'), pn = nav.querySelector('.pn');
+  function painel(abrir) {
+    pn.hidden = !abrir; bt.setAttribute('aria-expanded', abrir);
+    if (abrir) { var a = pn.querySelector('.it.on') || pn.querySelector('.it'); if (a) a.focus({ preventScroll: true }); }
+  }
+  bt.addEventListener('click', function () { painel(pn.hidden); });
+  pn.querySelector('.x').addEventListener('click', function () { painel(false); bt.focus(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pn.hidden) { painel(false); bt.focus(); } });
+  document.addEventListener('click', function (e) { if (!pn.hidden && !nav.contains(e.target)) painel(false); });
 
   /* matéria bloqueada: esconde o conteúdo e mostra a contagem até a liberação */
   var atual = MATERIAS.filter(function (m) { return here === root + m.pasta + '/'; })[0];
@@ -234,15 +316,16 @@ window.dataLibera = function (m) {
       document.getElementById('cdM').textContent = c.m; document.getElementById('cdS').textContent = c.s;
       if (Date.now() >= alvo) {
         clearInterval(iv); lk.remove(); document.documentElement.classList.remove('locked');
-        var i = nav.querySelector('[data-lk="' + atual.pasta + '"]'); if (i) i.remove();
+        nav.querySelectorAll('[data-lk="' + atual.pasta + '"]').forEach(function (i) { i.remove(); });
       }
     };
     var iv = setInterval(tick, 1000); tick();
   }
 
   /* deixa a aba atual visível no celular */
-  var on = nav.querySelector('a.on');
-  if (on && on.offsetLeft > nav.firstChild.clientWidth - 60) nav.firstChild.scrollLeft = on.offsetLeft - 20;
+  var on = faixa.querySelector('a.on');
+  if (on) { faixa.style.scrollBehavior = 'auto'; faixa.scrollLeft = on.offsetLeft - (faixa.clientWidth - on.offsetWidth) / 2; faixa.style.scrollBehavior = ''; }
+  bordas();
 
   /* tema claro/escuro (vale para o site todo) */
   nav.querySelector('#themeTab').addEventListener('click', function () {
