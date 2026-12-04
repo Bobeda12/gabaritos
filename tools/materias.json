@@ -120,6 +120,16 @@
     "chave": "pa-aprof-respostas"
   },
   {
+    "pasta": "revisao-aprofundada",
+    "aba": "Revisão",
+    "titulo": "Revisão Aprofundada",
+    "nivel": "Revisão",
+    "desc": "Afim, conjuntos, exponencial, logaritmo, PA, quadrática, modular e inversa em questões da EsPCEx e da AFA.",
+    "bancas": "EsPCEx · AFA",
+    "questoes": 10,
+    "chave": "rev-aprof-respostas"
+  },
+  {
     "pasta": "pg-aprofundamento",
     "aba": "PG",
     "titulo": "Progressão Geométrica",
