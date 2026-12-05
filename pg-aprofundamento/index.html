@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PG – Aprofundamento · Gabarito comentado</title>
-<meta name="description" content="Gabarito comentado da lista de Progressão Geométrica (aprofundamento): 10 questões de AFA, EFOMM, Escola Naval e ITA, com passo a passo, dicas e pegadinhas.">
+<meta name="description" content="Gabarito comentado da lista de Progressão Geométrica (aprofundamento): 10 questões + 1 extra de AFA, EFOMM, Escola Naval e ITA, com passo a passo, dicas e pegadinhas.">
 <meta name="theme-color" content="#0d0d0d">
 <meta property="og:title" content="PG – Aprofundamento · Gabarito comentado">
-<meta property="og:description" content="10 questões de PG (AFA, EFOMM, Escola Naval, ITA) com resolução passo a passo, dica e pegadinhas.">
+<meta property="og:description" content="10 questões + 1 extra de PG (AFA, EFOMM, Escola Naval, ITA) com resolução passo a passo, dica e pegadinhas.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
@@ -227,7 +227,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
     <span class="eyebrow">Gabarito comentado</span>
     <h1>Progressão Geométrica</h1>
     <ul class="meta">
-      <li><b>10</b> questões</li>
+      <li><b>10 + 1</b> questões</li>
       <li>AFA · EFOMM · EN · ITA</li>
       <li>resolução passo a passo</li>
     </ul>
@@ -240,7 +240,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
     <a class="wide" href="#comece">Como usar</a>
     <a class="wide" href="#kit">Kit PG</a>
     <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a>
-    <a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a><a href="#ex10">10</a>
+    <a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a><a href="#ex10">10</a><a href="#ex11" title="Questão extra">+11</a>
     <a class="wide" href="#resumo">Resumo</a>
   </div>
   <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
@@ -265,12 +265,13 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
   <a class="step" href="#ex8"><span class="n">8</span><span><b>Nem PA, nem PG… até somar 1</b><small>Autoral · sequência auxiliar a<sub>n</sub> + 1</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
   <a class="step" href="#ex9"><span class="n">9</span><span><b>“Pitágoras” em PG</b><small>ITA 2019 · biquadrada + razão negativa</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></a>
   <a class="step" href="#ex10"><span class="n">10</span><span><b>Pares com produto 256</b><small>ITA 2023 · equidistantes + casa dos pombos</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></a>
+  <a class="step" href="#ex11"><span class="n">+11</span><span><b>Extra: inversos dos quadrados</b><small>EFOMM (simulado) 2026 · a/q, a, aq e (q + 1/q)²</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
 </div>
 
 <h2 class="sec" id="kit">Kit PG (o que a lista usa)</h2>
 <div class="tools">
   <div class="tool"><h4>Termo geral</h4><span class="f">a<sub>n</sub> = a<sub>1</sub> · q<sup>n−1</sup></span><p>Cada passo multiplica pela razão q. Do 1º ao n-ésimo termo são <b>n − 1</b> passos. Questões 1, 2, 3 e 8.</p><p class="exm"><b>Ex.:</b> na PG (3, 6, 12, …), a<sub>5</sub> = 3 · 2<sup>4</sup> = 48. Confira: 3, 6, 12, 24, <b>48</b>.</p></div>
-  <div class="tool"><h4>Três termos seguidos (a, b, c)</h4><span class="f">b<sup>2</sup> = a · c</span><p>O do meio ao quadrado é o produto dos vizinhos (média geométrica). Usada nas questões 5 e 7.</p><p class="exm"><b>Ex.:</b> (4, 6, 9) é PG de razão 3/2: 6<sup>2</sup> = 36 = 4 · 9.</p></div>
+  <div class="tool"><h4>Três termos seguidos (a, b, c)</h4><span class="f">b<sup>2</sup> = a · c</span><p>O do meio ao quadrado é o produto dos vizinhos (média geométrica). Usada nas questões 5, 7 e 11.</p><p class="exm"><b>Ex.:</b> (4, 6, 9) é PG de razão 3/2: 6<sup>2</sup> = 36 = 4 · 9.</p></div>
   <div class="tool"><h4>Soma dos n primeiros</h4><span class="f">S<sub>n</sub> = a<sub>1</sub> · <span class="fr"><span>q<sup>n</sup> − 1</span><span>q − 1</span></span></span><p>Consequência: S<sub>2n</sub> = S<sub>n</sub>(1 + q<sup>n</sup>). Questão 6.</p><p class="exm"><b>Ex.:</b> 1 + 2 + 4 + 8 + 16 = 1 · <span class="fr"><span>2<sup>5</sup> − 1</span><span>2 − 1</span></span> = 31.</p></div>
   <div class="tool"><h4>Soma infinita (|q| &lt; 1)</h4><span class="f">S<sub>∞</sub> = <span class="fr"><span>a<sub>1</sub></span><span>1 − q</span></span></span><p>Só existe se os termos encolhem: −1 &lt; q &lt; 1. (Já vista na lista base.)</p><p class="exm"><b>Ex.:</b> 1 + ½ + ¼ + ⅛ + … = <span class="fr"><span>1</span><span>1 − ½</span></span> = 2.</p></div>
   <div class="tool"><h4>Produto dos n primeiros</h4><span class="f">P<sub>n</sub> = (a<sub>1</sub> · a<sub>n</sub>)<sup>n/2</sup></span><p>Ou: some os expoentes. Se todo termo é potência de 2, multiplicar vira somar expoentes (uma PA!). Questões 4 e 5.</p><p class="exm"><b>Ex.:</b> 2 · 4 · 8 = 64 e (2 · 8)<sup>3/2</sup> = 16<sup>3/2</sup> = 64. Somando expoentes: 2<sup>1+2+3</sup> = 2<sup>6</sup> = 64.</p></div>
@@ -591,6 +592,34 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
   </div>
 </article>
 
+<!-- ============ 11 (extra) ============ -->
+<h2 class="sec" id="extra">Questão extra</h2>
+<article class="ex" id="ex11" data-ans="a">
+  <header><span class="num">11</span><h3>Soma dos inversos dos quadrados</h3><span class="src">Extra · EFOMM (simulado) 2026</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Três números reais positivos e distintos estão, nessa ordem, em progressão geométrica crescente. Seu produto é 216 e sua soma é 39. A soma dos inversos de seus quadrados é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">13/16</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">7/8</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">15/16</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">1</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O valor de 1/(1º)² + 1/(2º)² + 1/(3º)², sem precisar descobrir cada número.</p>
+      <div class="box idea"><b>Ideia:</b> escreva os três termos como <b>a/q, a, aq</b>. O produto entrega a na hora (a<sup>3</sup> = 216). A soma entrega <b>q + 1/q</b>. E a soma pedida só depende de <b>q² + 1/q²</b>, que sai do produto notável <b>(q + 1/q)² = q² + 2 + 1/q²</b>. Não precisa achar q.</div>
+      <div class="box exm"><b>Exemplo menor:</b> se q + 1/q = 3, então (q + 1/q)² = 9 = q² + 2 + 1/q², logo q² + 1/q² = 7. Confere com um caso fácil: q = 1 dá q + 1/q = 2 e q² + 1/q² = 4 − 2 = 2 = 1 + 1 ✔.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Produto:</b> (a/q)·a·(aq) = a³ = 216 ⇒ <b>a = 6</b>.</li>
+        <li><b>Soma:</b> 6/q + 6 + 6q = 39 ⇒ 6(q + 1/q) = 33 ⇒ <b>q + 1/q = 11/2</b>.</li>
+        <li><b>Produto notável:</b> (q + 1/q)² = q² + 2 + 1/q² ⇒ 121/4 = q² + 2 + 1/q² ⇒ <b>q² + 1/q² = 113/4</b>.</li>
+        <li><b>Soma pedida:</b> q²/36 + 1/36 + 1/(36q²) = (q² + 1/q² + 1)/36 = (113/4 + 1)/36 = (117/4)/36 = 117/144 = <b>13/16</b>.</li>
+      </ol>
+      <p>Conferindo com os números de verdade: q ≈ 5,32, e os termos são ≈ 1,13; 6; 31,87 (soma 39 e produto 216). Então 1/1,13² + 1/36 + 1/31,87² ≈ 0,7837 + 0,0278 + 0,0010 ≈ 0,8125 = 13/16 ✔.</p>
+      <div class="box ans">Resposta: <span class="big">A) 13/16</span></div>
+      <div class="box trap"><b>Onde erram:</b> tentar achar q resolvendo 2q² − 11q + 2 = 0 (dá q = (11 + √105)/4, conta feia que dá muito trabalho). Ou fazer (q + 1/q)² = q² + 1/q² e esquecer o 2 do meio.</div>
+      <div class="box bizu"><b>Bizu:</b> com três termos em PG, use <b>a/q, a, aq</b>: o produto vira a³ e as somas ficam simétricas em q e 1/q. Quando aparecer q + 1/q, eleve ao quadrado para ganhar q² + 1/q².</div>
+    </div></details>
+  </div>
+</article>
+
 <h2 class="sec" id="resumo">Resumo das ideias</h2>
 <div class="card scroll">
 <table class="t resumo">
@@ -605,6 +634,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
   <tr><td>8</td><td>B</td><td>Recorrência a<sub>n+1</sub> = k·a<sub>n</sub> + c: some uma constante e vire PG (a<sub>n</sub> + 1 = 2<sup>n</sup>).</td></tr>
   <tr><td>9</td><td>D</td><td>Biquadrada: descartar k<sup>2</sup> &lt; 0 e lembrar da raiz negativa de k.</td></tr>
   <tr><td>10</td><td>B</td><td>Na PG, equidistantes têm o mesmo produto. “Menor n que garante” = pior caso + 1.</td></tr>
+  <tr><td>11</td><td>A</td><td>Extra: três termos a/q, a, aq; a soma dá q + 1/q e (q + 1/q)² dá q² + 1/q².</td></tr>
 </table>
 </div>
 
@@ -631,7 +661,7 @@ function refreshScore(){
   if(n===TOTAL){
     const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
     ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
-    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 10/10.</b> Agora tente explicar a questão 10 para alguém sem olhar o gabarito.':
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! '+sc+'/'+TOTAL+'.</b> Agora tente explicar a questão 10 para alguém sem olhar o gabarito.':
       '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
   }else ban.className='box done-banner';
 }

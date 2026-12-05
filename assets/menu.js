@@ -152,11 +152,10 @@ window.MATERIAS = [
     "aba": "PG",
     "titulo": "Progressão Geométrica",
     "nivel": "Aprofundamento",
-    "desc": "Recorrências, log de PG, produto, somas em blocos e equidistantes.",
+    "desc": "Recorrências, log de PG, produto, somas em blocos, equidistantes e uma questão extra com (q + 1/q)².",
     "bancas": "AFA · EFOMM · EN · ITA",
-    "questoes": 10,
+    "questoes": 11,
     "chave": "pg-aprof-respostas",
-    "libera": "2026-12-05T11:00:00-03:00",
     "grupo": "Progressões"
   }
 ];
