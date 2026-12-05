@@ -265,7 +265,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
   <a class="step" href="#ex8"><span class="n">8</span><span><b>Nem PA, nem PG… até somar 1</b><small>Autoral · sequência auxiliar a<sub>n</sub> + 1</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
   <a class="step" href="#ex9"><span class="n">9</span><span><b>“Pitágoras” em PG</b><small>ITA 2019 · biquadrada + razão negativa</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></a>
   <a class="step" href="#ex10"><span class="n">10</span><span><b>Pares com produto 256</b><small>ITA 2023 · equidistantes + casa dos pombos</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></a>
-  <a class="step" href="#ex11"><span class="n">+11</span><span><b>Extra: inversos dos quadrados</b><small>EFOMM (simulado) 2026 · a/q, a, aq e (q + 1/q)²</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex11"><span class="n">+11</span><span><b>Extra: inversos dos quadrados</b><small>EFOMM (simulado) 2026 · b/q, b, bq e (q + 1/q)²</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
 </div>
 
 <h2 class="sec" id="kit">Kit PG (o que a lista usa)</h2>
@@ -603,11 +603,11 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
     <details class="gab"><summary>Gabarito</summary><div class="gb">
       <h5>O que pede</h5>
       <p>O valor de 1/(1º)² + 1/(2º)² + 1/(3º)², sem precisar descobrir cada número.</p>
-      <div class="box idea"><b>Ideia:</b> escreva os três termos como <b>a/q, a, aq</b>. O produto entrega a na hora (a<sup>3</sup> = 216). A soma entrega <b>q + 1/q</b>. E a soma pedida só depende de <b>q² + 1/q²</b>, que sai do produto notável <b>(q + 1/q)² = q² + 2 + 1/q²</b>. Não precisa achar q.</div>
+      <div class="box idea"><b>Ideia:</b> escreva os três termos como <b>b/q, b, bq</b> (b é o termo do meio). O produto entrega b na hora (b<sup>3</sup> = 216). A soma entrega <b>q + 1/q</b>. E a soma pedida só depende de <b>q² + 1/q²</b>, que sai do produto notável <b>(q + 1/q)² = q² + 2 + 1/q²</b>. Não precisa achar q.</div>
       <div class="box exm"><b>Exemplo menor:</b> se q + 1/q = 3, então (q + 1/q)² = 9 = q² + 2 + 1/q², logo q² + 1/q² = 7. Confere com um caso fácil: q = 1 dá q + 1/q = 2 e q² + 1/q² = 4 − 2 = 2 = 1 + 1 ✔.</div>
       <h5>Passo a passo</h5>
       <ol class="steps">
-        <li><b>Produto:</b> (a/q)·a·(aq) = a³ = 216 ⇒ <b>a = 6</b>.</li>
+        <li><b>Produto:</b> (b/q)·b·(bq) = b³ = 216 ⇒ <b>b = 6</b>.</li>
         <li><b>Soma:</b> 6/q + 6 + 6q = 39 ⇒ 6(q + 1/q) = 33 ⇒ <b>q + 1/q = 11/2</b>.</li>
         <li><b>Produto notável:</b> (q + 1/q)² = q² + 2 + 1/q² ⇒ 121/4 = q² + 2 + 1/q² ⇒ <b>q² + 1/q² = 113/4</b>.</li>
         <li><b>Soma pedida:</b> q²/36 + 1/36 + 1/(36q²) = (q² + 1/q² + 1)/36 = (113/4 + 1)/36 = (117/4)/36 = 117/144 = <b>13/16</b>.</li>
@@ -615,7 +615,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
       <p>Conferindo com os números de verdade: q ≈ 5,32, e os termos são ≈ 1,13; 6; 31,87 (soma 39 e produto 216). Então 1/1,13² + 1/36 + 1/31,87² ≈ 0,7837 + 0,0278 + 0,0010 ≈ 0,8125 = 13/16 ✔.</p>
       <div class="box ans">Resposta: <span class="big">A) 13/16</span></div>
       <div class="box trap"><b>Onde erram:</b> tentar achar q resolvendo 2q² − 11q + 2 = 0 (dá q = (11 + √105)/4, conta feia que dá muito trabalho). Ou fazer (q + 1/q)² = q² + 1/q² e esquecer o 2 do meio.</div>
-      <div class="box bizu"><b>Bizu:</b> com três termos em PG, use <b>a/q, a, aq</b>: o produto vira a³ e as somas ficam simétricas em q e 1/q. Quando aparecer q + 1/q, eleve ao quadrado para ganhar q² + 1/q².</div>
+      <div class="box bizu"><b>Bizu:</b> com três termos em PG, use <b>b/q, b, bq</b>: o produto vira b³ e as somas ficam simétricas em q e 1/q. Quando aparecer q + 1/q, eleve ao quadrado para ganhar q² + 1/q².</div>
     </div></details>
   </div>
 </article>
@@ -634,7 +634,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
   <tr><td>8</td><td>B</td><td>Recorrência a<sub>n+1</sub> = k·a<sub>n</sub> + c: some uma constante e vire PG (a<sub>n</sub> + 1 = 2<sup>n</sup>).</td></tr>
   <tr><td>9</td><td>D</td><td>Biquadrada: descartar k<sup>2</sup> &lt; 0 e lembrar da raiz negativa de k.</td></tr>
   <tr><td>10</td><td>B</td><td>Na PG, equidistantes têm o mesmo produto. “Menor n que garante” = pior caso + 1.</td></tr>
-  <tr><td>11</td><td>A</td><td>Extra: três termos a/q, a, aq; a soma dá q + 1/q e (q + 1/q)² dá q² + 1/q².</td></tr>
+  <tr><td>11</td><td>A</td><td>Extra: três termos b/q, b, bq; a soma dá q + 1/q e (q + 1/q)² dá q² + 1/q².</td></tr>
 </table>
 </div>
 
