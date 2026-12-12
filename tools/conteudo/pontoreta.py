@@ -54,6 +54,9 @@ KIT = [
  tool('Interseção', 'resolva o sistema das duas equações',
       'O ponto de encontro satisfaz as duas ao mesmo tempo. Sistema sem solução: paralelas; infinitas soluções: coincidentes. Questões 2, 3 e 4.',
       'x + y = 5 e x − y = 1 ⇒ somando, 2x = 6 ⇒ (3, 2).'),
+ tool('Reflexão de um ponto numa reta', "A' = 2M − A",
+      'M é o pé da perpendicular de A até a reta. Roteiro: perpendicular por A → cruza com a reta (M) → dobra o caminho. A reta vira a mediatriz de AA\'. Questão 8.',
+      'A(1, 3) refletido em y = x: a perpendicular é y = −x + 4, que cruza y = x em M(2, 2); A\' = (4 − 1, 4 − 3) = (3, 1). Em y = x, refletir é trocar x e y.'),
 ]
 
 ARTS = []
@@ -180,8 +183,11 @@ ARTS.append(art(8, 'a', 'Menor PA + PB', 'EsPCEx 2014 · adaptada', 4,
  'A e B estão do <b>mesmo lado</b> de r. Truque do espelho: reflita A em r, gerando A\'. Para qualquer P da reta, PA = PA\'. Aí PA + PB = PA\' + PB, e o caminho mais curto entre A\' e B é a <b>linha reta</b>.',
  'é o caminho da luz num espelho: ela vai de A até o espelho e volta para B pelo trajeto mais curto, com ângulo de ida igual ao de volta.',
  ['<b>Mesmo lado?</b> Em 2x + 3y − 4: A dá 2 + 15 − 4 = 13 e B dá 6 + 15 − 4 = 17. Os dois positivos ⇒ mesmo lado.',
-  f'<b>Refletir A:</b> o vetor perpendicular a r é (2, 3). A\' = A − 2·(13/13)·(2, 3) = (1, 5) − (4, 6) = (−3, −1). (O 13 de cima é o valor de A na equação; o 13 de baixo é {sq(2)} + {sq(3)}.)',
-  'Conferindo: o ponto médio de AA\' é (−1, 2), que está em r (−2 + 6 − 4 = 0) ✔, e AA\' tem a direção (2, 3), perpendicular a r ✔.',
+  '<b>Refletir A (o que é):</b> A\' é o “A do outro lado do espelho”. A reta r fica exatamente no meio do caminho entre A e A\', e o segmento AA\' cruza r em 90°. Então: (1) saio de A andando perpendicular a r, (2) acho onde bato em r (o ponto M) e (3) ando a mesma distância de novo, do outro lado.',
+  '<b>(1) Perpendicular a r por A:</b> r tem m = −2/3, então a perpendicular tem m = 3/2. Por A(1, 5): y − 5 = (3/2)(x − 1) ⇒ 2y − 10 = 3x − 3 ⇒ <b>3x − 2y + 7 = 0</b>.',
+  '<b>(2) Onde ela bate em r:</b> resolva 2x + 3y = 4 e 3x − 2y = −7. Multiplicando a 1ª por 2 e a 2ª por 3: 4x + 6y = 8 e 9x − 6y = −21. Somando: 13x = −13 ⇒ x = −1 e y = 2. <b>M = (−1, 2)</b>.',
+  '<b>(3) Andar o mesmo tanto do outro lado:</b> de A até M, x foi de 1 para −1 (andou −2) e y foi de 5 para 2 (andou −3). Andando mais −2 e −3 a partir de M: A\' = (−1 − 2, 2 − 3) = <b>(−3, −1)</b>. Atalho: M é o ponto médio de AA\', então A\' = 2M − A = (−2 − 1, 4 − 5).',
+  'Por que funciona: qualquer ponto P de r está à mesma distância de A e de A\' (r é a mediatriz de AA\'). Logo PA = PA\' e trocar A por A\' não muda a soma.',
   f'<b>Menor soma:</b> A\'B = √({sq("(3 + 3)")} + {sq("(5 + 1)")}) = √(36 + 36) = √72 = <b>6√2</b>.',
   'O ponto P ótimo é onde A\'B cruza r: a reta A\'B é y = x + 2; com 2x + 3y = 4 ⇒ 5x + 6 = 4 ⇒ P = (−0,4; 1,6).'],
  box('g8', 400, 8, 8, 'Reflexão do ponto A na reta r gerando A linha; o caminho mais curto passa em linha reta de A linha até B'),
@@ -321,7 +327,7 @@ const reta=(a,b,c)=>x=>(-c-a*x)/b;
   seg(g,s,A,Ar,RX,'4 4',1.5); reto(g,s,[-1,2],un([3,-2]),un([2,3]),RX);
   seg(g,s,Ar,P,CI,'6 4',1.8); seg(g,s,A,P,VM,'',2.4); seg(g,s,P,B,VM,'',2.4);
   pt(g,s,A[0],A[1],'A(1, 5)','#0d0d0d',-58,-6);pt(g,s,B[0],B[1],'B(3, 5)','#0d0d0d',6,-6);pt(g,s,Ar[0],Ar[1],"A'(−3, −1)",RX,6,16);
-  pt(g,s,P[0],P[1],'P',VM,-16,-4);
+  pt(g,s,P[0],P[1],'P',VM,8,14);pt(g,s,-1,2,'M(−1, 2)',RX,-78,-6);
   txt(g,s,1.5,-0.6,'r: 2x + 3y − 4 = 0',OU);txt(g,s,-3.8,3.1,"PA = PA'",RX);
 })();
 
