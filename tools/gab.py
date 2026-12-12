@@ -2,12 +2,12 @@
 
 Uso:  python tools/gab.py tools/conteudo/<materia>.py
 Cada arquivo de conteúdo define as variáveis lidas em build().
-O molde visual é a página pg-aprofundamento/index.html.
+O molde visual é tools/molde.html (cópia fixa da página de PG antes da questão extra).
 """
 import sys, re, os, json, importlib.util
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEMPLATE = os.path.join(ROOT, 'pg-aprofundamento', 'index.html')
+TEMPLATE = os.path.join(ROOT, 'tools', 'molde.html')
 
 # ---------------- helpers de escrita ----------------
 def fr(a, b): return f'<span class="fr"><span>{a}</span><span>{b}</span></span>'

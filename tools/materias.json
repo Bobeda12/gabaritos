@@ -152,5 +152,16 @@
     "questoes": 11,
     "chave": "pg-aprof-respostas",
     "grupo": "Progressões"
+  },
+  {
+    "pasta": "ponto-reta-aprofundamento",
+    "aba": "Ponto e Reta",
+    "titulo": "Ponto e Reta",
+    "nivel": "Aprofundamento",
+    "desc": "Primeiro contato com geometria analítica: inclinação, paralelas e perpendiculares, distâncias, mediatriz, bissetrizes e reflexão, tudo com figura.",
+    "bancas": "EsPCEx · AFA · ITA · EsFCEx",
+    "questoes": 10,
+    "chave": "pr-aprof-respostas",
+    "grupo": "Geometria analítica"
   }
 ]
