@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circunferência – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Circunferência (aprofundamento): achar centro e raio, completar quadrados, corda, ponto médio, interseção de circunferências e regiões do plano, com figura e passo a passo.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Circunferência – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="Gabarito comentado da lista de Circunferência (aprofundamento): achar centro e raio, completar quadrados, corda, ponto médio, interseção de circunferências e regiões do plano, com figura e passo a passo.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.figimg{height:auto;background:#fff;padding:8px;border:1px solid var(--line);border-radius:4px}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Circunferência</h1>
+    <ul class="meta">
+      <li><b>8</b> questões</li>
+      <li>ESA · EsPCEx · AFA · ITA</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit Circunferência</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>Quando a equação é circunferência</b><small>EsPCEx 2021 · coeficientes e raio</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>Distância o triplo da outra</b><small>ESA 2015 · transformar frase em equação</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>Julgar afirmações</b><small>AFA 2024 · centro, raio e desenho</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>Circunferência concêntrica</b><small>EsPCEx 2014 · mesmo centro, outro raio</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Reta que corta: área do triângulo</b><small>Autoral · distância do centro à corda</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>Corda pelo ponto médio</b><small>ITA 1996 · raio perpendicular à corda</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>Reta pelos pontos de interseção</b><small>AFA 1990 · subtrair as equações</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>Disco e semiplano</b><small>AFA 2005 · retas tangentes</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit Circunferência (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>O que é uma circunferência</h4><span class="f">todos os pontos à mesma distância do centro</span><p>O centro é C e essa distância é o raio r. É o desenho do compasso: a ponta seca fica em C e a abertura é r.</p><p class="exm"><b>Ex.:</b> centro (0, 0) e raio 5: o ponto (3, 4) está nela, pois √(3² + 4²) = 5.</p></div>
+  <div class="tool"><h4>Equação reduzida</h4><span class="f">(x − a)² + (y − b)² = r²</span><p>Centro (a, b) e raio r. É só a distância entre dois pontos (Pitágoras) escrita sem a raiz. Cuidado: os sinais do centro aparecem <b>trocados</b> dentro dos parênteses, e o número da direita é r², não r.</p><p class="exm"><b>Ex.:</b> (x − 2)² + (y + 3)² = 16: centro (2, −3) e raio 4.</p></div>
+  <div class="tool"><h4>Completar quadrados</h4><span class="f">x² − 2ax = (x − a)² − a²</span><p>Serve para achar centro e raio quando a equação vem aberta. Pegue a <b>metade</b> do número que acompanha x: ela vai dentro do parêntese, e o quadrado dela é somado dos dois lados. Faça o mesmo com y. Questões 1 a 5.</p><p class="exm"><b>Ex.:</b> x² + y² − 4x + 2y − 4 = 0 ⇒ (x² − 4x + 4) + (y² + 2y + 1) = 4 + 4 + 1 ⇒ (x − 2)² + (y + 1)² = 9: centro (2, −1), raio 3.</p></div>
+  <div class="tool"><h4>Quando é circunferência?</h4><span class="f">x² e y² com o mesmo coeficiente, e sem termo xy</span><p>Além disso, depois de completar quadrados, o lado direito (r²) tem que dar positivo. Questão 1.</p><p class="exm"><b>Ex.:</b> 3x² + 3y² − 12 = 0 é (dividindo por 3, x² + y² = 4). Já x² + 2y² = 4 não é: os coeficientes são diferentes.</p></div>
+  <div class="tool"><h4>Ponto e circunferência</h4><span class="f">compare a distância até o centro com r</span><p>Distância menor que r: dentro. Igual: em cima da circunferência. Maior: fora. Questão 3.</p><p class="exm"><b>Ex.:</b> centro (0, 0), raio 5: o ponto (1, 2) tem distância √5 ≈ 2,2 &lt; 5, então está dentro.</p></div>
+  <div class="tool"><h4>Reta e circunferência</h4><span class="f">compare d (do centro até a reta) com r</span><p>d &lt; r: corta em 2 pontos (secante). d = r: encosta em 1 ponto (tangente). d &gt; r: não toca. A distância do centro à reta é |a·x₀ + b·y₀ + c| / √(a² + b²), a mesma da lista de Ponto e Reta. Questões 5 e 8.</p><p class="exm"><b>Ex.:</b> x² + y² = 4 e a reta y = 2: o centro está a 2 da reta e r = 2, então é tangente.</p></div>
+  <div class="tool"><h4>Centro e corda</h4><span class="f">r² = d² + (metade da corda)²</span><p>Corda é o segmento que liga dois pontos da circunferência. A perpendicular que sai do centro bate no <b>meio</b> da corda e forma um triângulo retângulo cuja hipotenusa é o raio. Questões 5 e 6.</p><p class="exm"><b>Ex.:</b> raio 13 e corda a 5 do centro: metade da corda = √(169 − 25) = 12, corda inteira = 24.</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 8</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="b">
+  <header><span class="num">1</span><h3>Quando a equação é circunferência</h3><span class="src">EsPCEx 2021</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sabendo-se que a equação 2x² + ay² − bxy − 4x + 8y + c = 0 representa uma circunferência de raio 3, a soma a + b + c é igual a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">−10.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">−6.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">−2.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">2.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">6.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Os valores de a, b e c para a equação ser uma circunferência de raio 3, e depois a soma deles.</p>
+      <div class="box idea"><b>Ideia:</b> a “cara” da equação já entrega a e b: numa circunferência, x² e y² têm o <b>mesmo coeficiente</b> e <b>não existe termo xy</b>. O c sai do raio, completando quadrados.</div>
+      <div class="box exm"><b>Exemplo menor:</b> 5x² + ay² − bxy = 20 é circunferência só se a = 5 e b = 0. Fica 5x² + 5y² = 20 ⇒ x² + y² = 4, de raio 2.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Achar a:</b> o coeficiente de x² é 2, então o de y² também é 2 ⇒ <b>a = 2</b>.</li>
+        <li><b>Achar b:</b> não pode sobrar xy ⇒ <b>b = 0</b>.</li>
+        <li><b>Arrumar a equação:</b> 2x² + 2y² − 4x + 8y + c = 0. Dividindo tudo por 2: x² + y² − 2x + 4y + c/2 = 0.</li>
+        <li><b>Separar x de y</b> e passar o número para o outro lado: (x² − 2x) + (y² + 4y) = −c/2.</li>
+        <li><b>Completar quadrados:</b> metade de −2 é −1, cujo quadrado é 1. Metade de 4 é 2, cujo quadrado é 4. Some 1 e 4 <b>dos dois lados</b>: (x² − 2x + 1) + (y² + 4y + 4) = −c/2 + 1 + 4.</li>
+        <li>Cada parêntese virou um quadrado: (x − 1)² + (y + 2)² = 5 − c/2. O centro é (1, −2) e o lado direito é r².</li>
+        <li><b>Usar o raio 3:</b> r² = 9 ⇒ 5 − c/2 = 9 ⇒ c/2 = −4 ⇒ <b>c = −8</b>.</li>
+        <li>a + b + c = 2 + 0 − 8 = <b>−6</b>.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 380 380" width="380" id="g1" role="img" aria-label="Circunferência de centro 1, menos 2 e raio 3"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) −6.</span></div>
+      <div class="box trap"><b>Onde erram:</b> completar quadrados sem dividir por 2 antes, ou igualar o lado direito a 3 em vez de 9 (lá mora o r², não o r).</div>
+      <div class="box bizu"><b>Bizu:</b> antes de completar quadrados, deixe x² e y² com coeficiente 1.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="a">
+  <header><span class="num">2</span><h3>Distância o triplo da outra</h3><span class="src">ESA 2015</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Em um sistema de coordenadas cartesianas no plano, considere os pontos O(0,0) e A(8,0). A equação do conjunto dos pontos P(x,y) desse plano sabendo que a distância de O a P é o triplo da distância de P a A, é uma</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">circunferência de centro (9,0) e raio 3.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">elipse de focos (6,0) e (12,0), e eixo menor 6.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">hipérbole de focos (3,0) e (15,0), e eixo real 6.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">parábola de vértice (9,3), que intercepta o eixo das abscissas nos pontos (6,0) e (12,0).</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">reta que passa pelos pontos (6,0) e (9,3).</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>Que figura é formada por todos os pontos P que ficam 3 vezes mais longe de O do que de A.</p>
+      <div class="box idea"><b>Ideia:</b> não precisa adivinhar a figura. Chame P de (x, y), <b>escreva a frase como equação</b> (OP = 3·PA) e arrume. A equação final mostra que figura é.</div>
+      <div class="box exm"><b>Exemplo menor:</b> pontos do eixo x com distância até 0 igual ao dobro da distância até 3: x = 2 serve (2 = 2·1) e x = 6 também (6 = 2·3).</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Escrever as distâncias:</b> OP = √(x² + y²) e PA = √((x − 8)² + y²).</li>
+        <li><b>Traduzir a frase:</b> OP = 3·PA ⇒ √(x² + y²) = 3·√((x − 8)² + y²).</li>
+        <li><b>Elevar ao quadrado</b> para sumir com as raízes (o 3 vira 9): x² + y² = 9·[(x − 8)² + y²].</li>
+        <li><b>Abrir:</b> (x − 8)² = x² − 16x + 64. Então x² + y² = 9x² − 144x + 576 + 9y².</li>
+        <li><b>Juntar tudo de um lado:</b> 8x² + 8y² − 144x + 576 = 0. Dividindo por 8: x² + y² − 18x + 72 = 0. Já dá para ver que é circunferência: x² e y² com o mesmo coeficiente e sem xy.</li>
+        <li><b>Completar quadrado em x:</b> metade de −18 é −9, quadrado 81. (x² − 18x + 81) + y² = −72 + 81 ⇒ <b>(x − 9)² + y² = 9</b>.</li>
+        <li>Centro (9, 0) e raio 3.</li>
+        <li>Conferindo com dois pontos dela: (6, 0) está a 6 de O e a 2 de A, e 6 = 3·2 ✔. O ponto (12, 0) está a 12 de O e a 4 de A, e 12 = 3·4 ✔.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 430 270" width="430" id="g2" role="img" aria-label="Circunferência de centro 9, 0 e raio 3, com P ligado a O e a A"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">A) circunferência de centro (9,0) e raio 3.</span></div>
+      <div class="box trap"><b>Onde erram:</b> elevar ao quadrado e esquecer de elevar o 3 (tem que virar 9).</div>
+      <div class="box bizu"><b>Bizu:</b> para checar rápido, teste os pontos do eixo x: só (6, 0) e (12, 0) servem. Eles são as pontas do diâmetro, então o centro é o meio, (9, 0), e o raio é 3.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="c">
+  <header><span class="num">3</span><h3>Julgar afirmações</h3><span class="src">AFA 2024</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Dada a circunferência λ de equação x² + y² − 6x − 10y + 30 = 0, é correto afirmar que</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">P(4, 3) é interior a λ.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">λ está inscrita num quadrado, cuja área é igual a 12 unidades de área.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">a soma das coordenadas do ponto de ordenada mínima de λ é igual a 6.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">λ está circunscrita a um triângulo equilátero de lado 3√3 unidades de comprimento.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A única afirmação verdadeira.</p>
+      <div class="box idea"><b>Ideia:</b> ache <b>centro e raio</b> primeiro e faça o desenho. Com os dois na mão, cada alternativa vira uma continha.</div>
+      <div class="box exm"><b>Exemplo menor:</b> centro (0, 0) e raio 1: o ponto mais baixo é (0, −1), o quadrado em volta tem lado 2 e área 4.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Centro e raio:</b> (x² − 6x + 9) + (y² − 10y + 25) = −30 + 9 + 25 ⇒ (x − 3)² + (y − 5)² = 4. Centro <b>C(3, 5)</b> e raio <b>2</b>.</li>
+        <li><b>A)</b> Distância de P(4, 3) até C: √((4 − 3)² + (3 − 5)²) = √(1 + 4) = √5 ≈ 2,24. É maior que 2, então P está <b>fora</b>. Falsa.</li>
+        <li><b>B)</b> “Inscrita no quadrado” quer dizer que ela está dentro, encostando nos 4 lados. O lado do quadrado é o diâmetro, 4, e a área é 4² = 16, não 12. Falsa.</li>
+        <li><b>C)</b> “Ordenada mínima” é o menor y, ou seja, o ponto <b>mais baixo</b>. Saindo do centro e descendo um raio: (3, 5 − 2) = (3, 3). Soma: 3 + 3 = 6. <b>Verdadeira.</b></li>
+        <li><b>D)</b> “Circunscrita ao triângulo” quer dizer que ela passa pelos 3 vértices. No triângulo equilátero de lado L, a altura é L√3/2 e o centro fica a 2/3 dela de cada vértice, então r = L√3/3. Com r = 2: L = 6/√3 = 2√3, não 3√3. Falsa.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 360 403" width="360" id="g3" role="img" aria-label="Circunferência de centro 3, 5 e raio 2 com o ponto mais baixo 3, 3 e o quadrado em volta"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">C) a soma é 6.</span></div>
+      <div class="box trap"><b>Onde erram:</b> confundir inscrita (dentro) com circunscrita (em volta), ou achar que P está dentro porque parece perto. Sempre compare a distância com o raio.</div>
+      <div class="box bizu"><b>Bizu:</b> pontos extremos saem do centro andando um raio: para baixo e para cima muda o y (y − r, y + r); para a esquerda e para a direita muda o x (x − r, x + r).</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="b">
+  <header><span class="num">4</span><h3>Circunferência concêntrica</h3><span class="src">EsPCEx 2014</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sejam dados a circunferência λ: x² + y² + 4x + 10y + 25 = 0 e o ponto P, que é simétrico de (−1, 1) em relação ao eixo das abscissas. Determine a equação da circunferência concêntrica à λ e que passa pelo ponto P.</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">λ: x² + y² + 4x + 10y + 16 = 0</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">λ: x² + y² + 4x + 10y + 12 = 0</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">λ: x² − y² + 4x − 5y + 16 = 0</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">λ: x² + y² − 4x − 5y + 12 = 0</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">λ: x² − y² − 4x − 10y − 17 = 0</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A equação da circunferência de mesmo centro que λ e que passa por P.</p>
+      <div class="box idea"><b>Ideia:</b> <b>concêntrica</b> = mesmo centro. O centro vem de λ, e o raio novo é a distância do centro até P. O eixo x funciona como espelho: o simétrico troca só o sinal do y.</div>
+      <div class="box exm"><b>Exemplo menor:</b> simétrico de (2, 5) em relação ao eixo x: (2, −5). Mesma distância do eixo, só que do outro lado.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Ponto P:</b> refletir (−1, 1) no eixo das abscissas (eixo x) troca o sinal de y ⇒ <b>P(−1, −1)</b>.</li>
+        <li><b>Centro de λ:</b> (x² + 4x + 4) + (y² + 10y + 25) = −25 + 4 + 25 ⇒ (x + 2)² + (y + 5)² = 4. Centro <b>C(−2, −5)</b> (o raio de λ é 2, mas não vamos usar).</li>
+        <li><b>Raio novo ao quadrado:</b> é a distância de C até P, ao quadrado: (−1 + 2)² + (−1 + 5)² = 1 + 16 = 17.</li>
+        <li><b>Equação nova:</b> (x + 2)² + (y + 5)² = 17.</li>
+        <li><b>Abrir para comparar com as alternativas:</b> x² + 4x + 4 + y² + 10y + 25 − 17 = 0 ⇒ <b>x² + y² + 4x + 10y + 12 = 0</b>.</li>
+        <li>Conferindo com P(−1, −1): 1 + 1 − 4 − 10 + 12 = 0 ✔.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 380 445" width="380" id="g4" role="img" aria-label="Duas circunferências de centro menos 2, menos 5: a original de raio 2 e a nova passando por P"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) x² + y² + 4x + 10y + 12 = 0</span></div>
+      <div class="box trap"><b>Onde erram:</b> refletir no eixo errado (trocar o sinal do x) ou usar o próprio (−1, 1) em vez do simétrico.</div>
+      <div class="box bizu"><b>Bizu:</b> concêntricas têm a equação igual, mudando só o número solto: x² + y² + 4x + 10y + k = 0. Colocando P: 1 + 1 − 4 − 10 + k = 0 ⇒ k = 12. Pronto.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="b">
+  <header><span class="num">5</span><h3>Reta que corta: área do triângulo</h3><span class="src">Autoral</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A reta r: 3x + 4y − 26 = 0 intersecta a circunferência λ: x² + y² − 2x − 4y − 20 = 0 nos pontos A e B. Sendo C o centro de λ, a área do triângulo ABC é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">6</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">12</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">15</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">20</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">24</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A área do triângulo com vértices no centro e nos dois pontos onde a reta corta a circunferência.</p>
+      <div class="box idea"><b>Ideia:</b> não precisa achar A e B. A base é a corda AB e a altura é a distância do centro até a reta. A altura divide o triângulo em <b>dois triângulos retângulos iguais</b>, com o raio como hipotenusa.</div>
+      <div class="box exm"><b>Exemplo menor:</b> raio 10 e reta a 6 do centro: metade da corda = √(100 − 36) = 8, corda 16, área = 16·6/2 = 48.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Centro e raio:</b> (x² − 2x + 1) + (y² − 4y + 4) = 20 + 1 + 4 ⇒ (x − 1)² + (y − 2)² = 25. Centro <b>C(1, 2)</b> e raio <b>5</b>.</li>
+        <li><b>Altura:</b> distância de C até r = |3·1 + 4·2 − 26| / √(3² + 4²) = |−15|/5 = <b>3</b>.</li>
+        <li><b>Metade da corda:</b> no triângulo retângulo, a hipotenusa é o raio 5 e um cateto é 3 ⇒ o outro é √(25 − 9) = √16 = 4.</li>
+        <li><b>Corda inteira:</b> AB = 2·4 = 8.</li>
+        <li><b>Área:</b> base × altura / 2 = 8·3/2 = <b>12</b>.</li>
+        <li>Se quiser ver os pontos: A(6, 2) e B(−2/5, 34/5). Os dois satisfazem a reta e a circunferência.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 390 390" width="390" id="g5" role="img" aria-label="Triângulo ABC com raio 5, altura 3 e metade da corda 4"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) 12</span></div>
+      <div class="box trap"><b>Onde erram:</b> usar 4 como base (é só metade da corda), o que dá 6, a alternativa A.</div>
+      <div class="box bizu"><b>Bizu:</b> corda na circunferência: procure o triângulo retângulo com raio, distância e meia corda. Aqui é o famoso 3, 4, 5.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="c">
+  <header><span class="num">6</span><h3>Corda pelo ponto médio</h3><span class="src">ITA 1996</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sabendo que o ponto (2, 1) é ponto médio de uma corda AB da circunferência (x − 1)² + y² = 4, então a equação da reta que contém A e B é dada por:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">y = 2x − 3</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">y = x − 1</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">y = −x + 3</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">y = (3/2)x − 2</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">y = −(1/2)x + 2</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A equação da reta que passa por A e B.</p>
+      <div class="box idea"><b>Ideia:</b> já temos um ponto da reta, o M(2, 1). Falta a inclinação. O segmento que liga o <b>centro ao meio da corda é perpendicular à corda</b>: ache a inclinação dele, inverta e troque o sinal.</div>
+      <div class="box exm"><b>Exemplo menor:</b> centro (0, 0) e meio da corda (0, 3): o segmento do centro até o meio é vertical, então a corda é horizontal, y = 3.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Centro:</b> (x − 1)² + y² = 4 ⇒ C(1, 0) e raio 2.</li>
+        <li><b>Por que é perpendicular?</b> CA = CB (os dois são raios), então o triângulo CAB é isósceles. Num isósceles, a linha do vértice até o meio da base faz 90° com a base.</li>
+        <li><b>Inclinação de CM:</b> de C(1, 0) até M(2, 1): (1 − 0)/(2 − 1) = 1.</li>
+        <li><b>Inclinação da corda:</b> inverte e troca o sinal ⇒ m = −1.</li>
+        <li><b>Reta por M(2, 1):</b> y − 1 = −1·(x − 2) ⇒ <b>y = −x + 3</b>.</li>
+        <li>Conferindo: (1, 2) e (3, 0) estão na reta e na circunferência, e o ponto médio deles é (2, 1) ✔.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 380 380" width="380" id="g6" role="img" aria-label="Corda AB com ponto médio M e o segmento do centro até M perpendicular a ela"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">C) y = −x + 3</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar B, y = x − 1: essa é a reta que passa pelo centro e por M, não a da corda.</div>
+      <div class="box bizu"><b>Bizu:</b> não adianta testar o ponto (2, 1): as cinco retas passam por ele. Quem decide é a inclinação.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="d">
+  <header><span class="num">7</span><h3>Reta pelos pontos de interseção</h3><span class="src">AFA 1990</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A equação da reta que passa pelos pontos de interseção das circunferências: x² + y² − 2x − 2y = 0 e x² + y² − 3x + y − 4 = 0 é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">x + 3y + 4 = 0</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">x + 3y − 4 = 0</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">x − 3y − 4 = 0</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">x − 3y + 4 = 0</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A reta que passa pelos dois pontos onde as circunferências se cruzam.</p>
+      <div class="box idea"><b>Ideia:</b> um ponto de interseção satisfaz <b>as duas</b> equações, então satisfaz também a <b>diferença</b> entre elas. Subtraindo, x² e y² somem e sobra uma equação de reta, que passa pelos dois pontos.</div>
+      <div class="box exm"><b>Exemplo menor:</b> x² + y² = 4 e x² + y² − 4x = 0. Subtraindo: 4x = 4 ⇒ x = 1, a reta vertical que passa pelos dois cruzamentos.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Montar a subtração:</b> (x² + y² − 2x − 2y) − (x² + y² − 3x + y − 4) = 0 − 0.</li>
+        <li><b>Trocar os sinais do segundo parêntese:</b> x² + y² − 2x − 2y − x² − y² + 3x − y + 4 = 0.</li>
+        <li><b>Juntar:</b> x² some, y² some; −2x + 3x = x; −2y − y = −3y. Sobra <b>x − 3y + 4 = 0</b>.</li>
+        <li><b>Por que essa é a reta certa?</b> Os dois pontos de cruzamento zeram as duas equações, então zeram a diferença. E por dois pontos passa uma única reta.</li>
+        <li>Conferindo com (2, 2): 1ª: 4 + 4 − 4 − 4 = 0 ✔; 2ª: 4 + 4 − 6 + 2 − 4 = 0 ✔; reta: 2 − 6 + 4 = 0 ✔. O outro ponto é (−2/5, 6/5).</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 390 390" width="390" id="g7" role="img" aria-label="Duas circunferências e a reta que passa pelos dois pontos de interseção"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">D) x − 3y + 4 = 0</span></div>
+      <div class="box trap"><b>Onde erram:</b> errar o sinal ao subtrair: o menos na frente do parêntese troca o sinal de <b>todos</b> os termos de dentro.</div>
+      <div class="box bizu"><b>Bizu:</b> viu “reta pelos pontos de interseção de duas circunferências”? Subtraia as equações, sem achar os pontos.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="b">
+  <header><span class="num">8</span><h3>Disco e semiplano</h3><span class="src">AFA 2005</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Dados os conjuntos A e B, tais que<br>A = {(x, y) ∈ ℝ² | x² + y² ≤ 9}<br>B = {(x, y) ∈ ℝ² | x − y ≤ m, m ∈ ℝ}<br>É correto afirmar que</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">A e B são disjuntos se m = −3√2</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">A ∩ B ≠ Ø se m ≥ 3√2</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">A é subconjunto de B se |m| &lt; 3√2</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">A e B nunca terão apenas um ponto comum.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A afirmação verdadeira sobre as duas regiões do plano.</p>
+      <div class="box idea"><b>Ideia:</b> A é um <b>disco</b> (a circunferência de raio 3 com o miolo). B é um <b>semiplano</b>: tudo que fica de um lado da reta x − y = m, com a própria reta. Mudando m, a reta desliza. Os momentos importantes são quando ela <b>encosta</b> no disco.</div>
+      <div class="box exm"><b>Exemplo menor:</b> disco de raio 1 e região x ≤ m: com m = −1 encosta num ponto só; com m = 0 pega metade do disco; com m = 1 pega o disco inteiro.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>De que lado fica B?</b> x − y ≤ m é o mesmo que y ≥ x − m: a reta e tudo que está <b>acima</b> dela. Quanto maior m, mais a reta desce e maior fica B.</li>
+        <li><b>Quando a reta encosta no disco?</b> Quando a distância do centro (0, 0) até x − y − m = 0 é igual ao raio 3: |0 − 0 − m| / √(1² + 1²) = 3 ⇒ |m| = 3√2 ⇒ m = 3√2 ou m = −3√2.</li>
+        <li><b>m = −3√2:</b> a reta encosta por cima do disco, e B fica acima dela. Em comum há exatamente <b>um ponto</b>, o de tangência.</li>
+        <li><b>m = 3√2:</b> a reta encosta por baixo e B pega o disco <b>inteiro</b>.</li>
+        <li><b>A)</b> Disjuntos = nenhum ponto em comum. Em m = −3√2 há um. Falsa.</li>
+        <li><b>B)</b> Se m ≥ 3√2, o disco inteiro está em B, então a interseção é o próprio A, que não é vazio. <b>Verdadeira.</b></li>
+        <li><b>C)</b> Com |m| &lt; 3√2 a reta corta o disco e deixa um pedaço de fora. Exemplo: m = 0 e o ponto (3, 0), que está em A, mas 3 − 0 ≤ 0 é falso. Falsa.</li>
+        <li><b>D)</b> Em m = −3√2 há exatamente um ponto comum. Falsa.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 390 390" width="390" id="g8" role="img" aria-label="Disco de raio 3 entre as duas retas tangentes x menos y igual a mais ou menos 3 raiz de 2"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) A ∩ B ≠ Ø se m ≥ 3√2</span></div>
+      <div class="box trap"><b>Onde erram:</b> achar que a B está errada porque a interseção também existe para outros valores de m. Ela diz “se”, não “somente se”: basta valer para m ≥ 3√2.</div>
+      <div class="box bizu"><b>Bizu:</b> para saber o lado de uma desigualdade, teste a origem: 0 − 0 ≤ m só vale quando m ≥ 0.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>B</td><td>Mesmo coeficiente em x² e y², sem xy; o lado direito é r², não r.</td></tr>
+  <tr><td>2</td><td>A</td><td>Traduza a frase em equação (OP = 3·PA) e complete quadrados.</td></tr>
+  <tr><td>3</td><td>C</td><td>Centro e raio primeiro; o ponto mais baixo é o centro descendo um raio.</td></tr>
+  <tr><td>4</td><td>B</td><td>Concêntricas: só muda o número solto da equação.</td></tr>
+  <tr><td>5</td><td>B</td><td>Raio, distância e meia corda formam triângulo retângulo (3, 4, 5).</td></tr>
+  <tr><td>6</td><td>C</td><td>O segmento do centro ao meio da corda é perpendicular a ela.</td></tr>
+  <tr><td>7</td><td>D</td><td>Subtraia as equações: sobra a reta dos pontos de interseção.</td></tr>
+  <tr><td>8</td><td>B</td><td>Disco e semiplano: ache quando a reta fica tangente (d = r).</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Circunferência – Aprofundamento<br>Questões de concursos (ESA, EsPCEx, AFA, ITA) e autoral. Todas as figuras foram desenhadas em escala.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='circ-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 8/8.</b> Agora tente explicar a questão 8 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+
+/* plot(svg, {xmin,xmax,ymin,ymax}, [ {f, cor, w, dash} ], extras) — desenha eixos e curvas */
+function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2],H=+s.getAttribute('viewBox').split(' ')[3],P=28;
+  const X=x=>P+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*P),Y=y=>H-P-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*P);
+  for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)el('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),stroke:'#eadfc6','stroke-width':1},s);
+  for(let y=Math.ceil(o.ymin);y<=o.ymax;y++)el('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),stroke:'#eadfc6','stroke-width':1},s);
+  el('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('text',{x:X(o.xmax)-4,y:Y(0)-6,'text-anchor':'end','font-size':12,fill:'#6b6b6b'},s,'x');
+  el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
+  (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
+  (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
+  const cid='clip'+s.id;const cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X(o.xmin),y:Y(o.ymax),width:X(o.xmax)-X(o.xmin),height:Y(o.ymin)-Y(o.ymax)},cp);
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=600,R=(o.ymax-o.ymin)*3;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-R||y>o.ymax+R){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none','clip-path':'url(#'+cid+')'},s);
+    if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
+  (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
+    if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});
+  return {X,Y};}
+
+const AZ='#1d4f91',OU='#a67c1f',VE='#1f7a4d',VM='#b3261e',RX='#7a3db8',CI='#767676',PR='#0d0d0d';
+function seg(g,s,a,b,c,d,w){el('line',{x1:g.X(a[0]),y1:g.Y(a[1]),x2:g.X(b[0]),y2:g.Y(b[1]),stroke:c,'stroke-width':w||2,'stroke-dasharray':d||'none','stroke-linecap':'round'},s);}
+function rot(s,x,y,t,c,anc){el('text',{x:x,y:y,'font-size':12.5,'font-weight':700,fill:c||'#222','text-anchor':anc||'start','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,t);}
+function txt(g,s,x,y,t,c,anc){rot(s,g.X(x),g.Y(y),t,c,anc);}
+function area(g,s,pts,c,op){el('polygon',{points:pts.map(p=>g.X(p[0])+','+g.Y(p[1])).join(' '),fill:c,'fill-opacity':op||.2,stroke:'none'},s);}
+function pt(g,s,x,y,t,c,dx,dy){el('circle',{cx:g.X(x),cy:g.Y(y),r:4.5,fill:c||PR,stroke:'#fff','stroke-width':1.5},s);if(t)rot(s,g.X(x)+(dx==null?7:dx),g.Y(y)+(dy==null?-7:dy),t,c||PR);}
+function circ(g,s,x,y,r,c,op,d){el('circle',{cx:g.X(x),cy:g.Y(y),r:r*(g.X(1)-g.X(0)),fill:c,'fill-opacity':op==null?.1:op,stroke:c,'stroke-width':2.2,'stroke-dasharray':d||'none'},s);}
+function un(v){const n=Math.hypot(v[0],v[1]);return [v[0]/n,v[1]/n];}
+function reto(g,s,v,a,b,c,k){k=k||.35;const u=un(a),w=un(b),p=[v[0]+u[0]*k,v[1]+u[1]*k],q=[v[0]+w[0]*k,v[1]+w[1]*k],m=[p[0]+w[0]*k,p[1]+w[1]*k];
+  el('polyline',{points:[p,m,q].map(z=>g.X(z[0])+','+g.Y(z[1])).join(' '),fill:'none',stroke:c||'#555','stroke-width':1.5},s);}
+function fig(id,o,curvas,f){const s=document.getElementById(id);if(s)f(plot(s,o,curvas,[]),s);}
+
+fig('g1',{xmin:-3,xmax:5,ymin:-6,ymax:2,ticks:[[1,'1'],[4,'4']],yticks:[[-2,'−2']]},[],(g,s)=>{
+  circ(g,s,1,-2,3,AZ);seg(g,s,[1,-2],[4,-2],VM,'',2.6);txt(g,s,2.1,-1.75,'raio 3',VM);pt(g,s,1,-2,'C(1, −2)',PR,-26,20);
+  txt(g,s,-2.9,1.45,'(x − 1)² + (y + 2)² = 9',AZ);});
+fig('g2',{xmin:-1,xmax:13,ymin:-4,ymax:4,ticks:[[6,'6'],[12,'12']],yticks:[[3,'3']]},[],(g,s)=>{
+  circ(g,s,9,0,3,AZ);seg(g,s,[0,0],[9,3],OU,'',2.4);seg(g,s,[8,0],[9,3],VE,'',2.4);
+  txt(g,s,3,1.9,'OP (o triplo)',OU,'middle');txt(g,s,8.75,1.3,'PA',VE);
+  pt(g,s,0,0,'O',PR,-14,16);pt(g,s,8,0,'A(8, 0)',VE,-34,-9);pt(g,s,9,0,'centro (9, 0)',AZ,-4,18);pt(g,s,9,3,'P',VM,6,-8);pt(g,s,6,0,'',RX);pt(g,s,12,0,'',RX);});
+fig('g3',{xmin:0,xmax:7,ymin:0,ymax:8,ticks:[[3,'3'],[5,'5']],yticks:[[3,'3'],[5,'5'],[7,'7']]},[],(g,s)=>{
+  [[[1,3],[5,3]],[[5,3],[5,7]],[[5,7],[1,7]],[[1,7],[1,3]]].forEach(l=>seg(g,s,l[0],l[1],CI,'5 4',1.6));
+  circ(g,s,3,5,2,AZ);seg(g,s,[3,5],[3,3],VM,'',2.6);txt(g,s,3.15,3.9,'desce 2',VM);
+  pt(g,s,3,5,'C(3, 5)');pt(g,s,3,3,'(3, 3) mais baixo',VM,-70,19);pt(g,s,4,3,'P(4, 3) fora',VE,8,19);txt(g,s,3,7.25,'quadrado de lado 4',CI,'middle');});
+fig('g4',{xmin:-7,xmax:3,ymin:-10,ymax:2,ticks:[[-2,'−2']],yticks:[[-5,'−5']]},[],(g,s)=>{
+  circ(g,s,-2,-5,Math.sqrt(17),AZ);circ(g,s,-2,-5,2,CI,.08,'5 4');seg(g,s,[-1,1],[-1,-1],RX,'4 4',1.8);seg(g,s,[-2,-5],[-1,-1],VM,'',2.6);
+  txt(g,s,-1.05,-2.6,'√17',VM);pt(g,s,-2,-5,'C(−2, −5)',PR,-30,20);pt(g,s,-1,1,'(−1, 1)',RX,-52,-4);pt(g,s,-1,-1,'P(−1, −1)',VM,9,-6);
+  txt(g,s,-2,-7.45,'λ (raio 2)',CI,'middle');txt(g,s,-2,-9.7,'(x + 2)² + (y + 5)² = 17',AZ,'middle');});
+fig('g5',{xmin:-5,xmax:7,ymin:-4,ymax:8,ticks:[[1,'1'],[6,'6']],yticks:[[2,'2']]},[{f:x=>(26-3*x)/4,cor:OU}],(g,s)=>{
+  const C=[1,2],A=[6,2],B=[-.4,6.8],M=[2.8,4.4];circ(g,s,1,2,5,AZ,.06);area(g,s,[A,B,C],VE,.2);seg(g,s,A,B,VM,'',3);seg(g,s,C,A,AZ,'',2.2);seg(g,s,C,B,AZ,'',2.2);seg(g,s,C,M,VE,'5 4',2.2);
+  reto(g,s,M,[4,-3],[-3,-4],VE,.5);txt(g,s,1.35,3.4,'3',VE);txt(g,s,4.6,3.5,'4',VM);txt(g,s,1.4,6,'4',VM);txt(g,s,3.5,1.35,'5',AZ);
+  pt(g,s,1,2,'C(1, 2)',PR,-32,19);pt(g,s,6,2,'A',VM,8,-4);pt(g,s,-.4,6.8,'B',VM,-18,-4);pt(g,s,2.8,4.4,'',VE);txt(g,s,2.5,7.4,'3x + 4y − 26 = 0',OU);});
+fig('g6',{xmin:-2,xmax:4,ymin:-3,ymax:3,ticks:[],yticks:[[1,'1'],[2,'2']]},[{f:x=>3-x,cor:VM}],(g,s)=>{
+  circ(g,s,1,0,2,AZ);seg(g,s,[1,0],[1,2],CI,'4 4',1.6);seg(g,s,[1,0],[2,1],AZ,'',2.6);reto(g,s,[2,1],[-1,-1],[1,-1],AZ,.22);
+  pt(g,s,1,0,'C(1, 0)',PR,-22,19);pt(g,s,2,1,'M(2, 1)',AZ,9,-5);pt(g,s,1,2,'A(1, 2)',VM,8,-8);pt(g,s,3,0,'B(3, 0)',VM,7,-8);
+  txt(g,s,-1.9,2.6,'y = −x + 3',VM);txt(g,s,1.08,.85,'raio',CI);});
+fig('g7',{xmin:-2,xmax:5,ymin:-3,ymax:4,ticks:[[1,'1'],[2,'2']],yticks:[[1,'1'],[2,'2']]},[{f:x=>(x+4)/3,cor:VM}],(g,s)=>{
+  circ(g,s,1,1,Math.SQRT2,AZ,.12);circ(g,s,1.5,-.5,Math.sqrt(6.5),OU,.08);
+  pt(g,s,2,2,'(2, 2)',VM,-8,-12);pt(g,s,-.4,1.2,'(−2/5, 6/5)',VM,-66,-14);txt(g,s,2.7,3.05,'x − 3y + 4 = 0',VM);txt(g,s,1,.5,'1ª',AZ,'middle');txt(g,s,2.6,-2,'2ª',OU);});
+fig('g8',{xmin:-6,xmax:6,ymin:-6,ymax:6,ticks:[[3,'3']],yticks:[[3,'3']]},[{f:x=>x+3*Math.SQRT2,cor:VM},{f:x=>x-3*Math.SQRT2,cor:OU}],(g,s)=>{
+  const k=3*Math.SQRT2,t=3/Math.SQRT2;area(g,s,[[-6,-6+k],[6-k,6],[-6,6]],VM,.12);circ(g,s,0,0,3,AZ,.18);
+  pt(g,s,-t,t,'',VM);pt(g,s,t,-t,'',OU);txt(g,s,-5.8,5.3,'m = −3√2: B é',VM);txt(g,s,-5.8,4.6,'só esta parte',VM);
+  txt(g,s,5.8,-3.3,'m = 3√2: B é tudo',OU,'end');txt(g,s,5.8,-4,'acima desta reta',OU,'end');txt(g,s,-1.2,-1.3,'disco A',AZ,'middle');});
+
+})();
+</script>
+</body>
+</html>

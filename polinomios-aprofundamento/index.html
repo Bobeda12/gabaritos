@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polinômios – Aprofundamento · Gabarito comentado</title>
+<meta name="description" content="Gabarito comentado da lista de Polinômios (aprofundamento): soma dos coeficientes, relações de Girard, raiz dupla, raízes em PA, raízes simétricas e teorema do resto, com exemplos e passo a passo.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Polinômios – Aprofundamento · Gabarito comentado">
+<meta property="og:description" content="Gabarito comentado da lista de Polinômios (aprofundamento): soma dos coeficientes, relações de Girard, raiz dupla, raízes em PA, raízes simétricas e teorema do resto, com exemplos e passo a passo.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>try{var t=localStorage.getItem('gab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --black:#0d0d0d;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0d0d0d; --figbg:transparent;
+  color-scheme:light;
+}
+/* tema escuro: automático pelo sistema ou escolhido no botão */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --ink:#ece6d6; --ink2:#cfc7b3; --mute:#a39b86;
+  --paper:#121110; --card:#1b1a17; --line:#3a3324;
+  --goldbg:#2a2415; --gold3:#d9b257;
+  --ok:#3fb47c; --okbg:#10291b; --bad:#ff7b72; --badbg:#3a1714;
+  --blue:#8ab4f8; --bluebg:#15233a; --zebra:#211f1b; --btnfg:#ece6d6; --figbg:#fffdf8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.25), transparent 60%),
+   radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.18), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:
+   radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),
+   linear-gradient(180deg,#151410,#0d0d0d);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand img{height:88px;width:auto;filter:drop-shadow(0 0 6px rgba(232,200,116,.3))}
+.top .brand span{font-family:var(--fh);font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bfb69f}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#000;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top h1 span{display:block;font-family:var(--fb);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.42em;color:var(--gold2);margin-top:8px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e9e2cf;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid #333}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#2a2a2a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+.icon-btn{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:4px;border:2px solid #555;background:transparent;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--gold)}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;border-radius:4px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(80,60,10,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left}
+.enun .fig{text-align:center;margin:12px 0}
+.figimg{height:auto;background:#fff;padding:8px;border:1px solid var(--line);border-radius:4px}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb a{color:inherit;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:8px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--black);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+.g5{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.g5{grid-template-columns:1fr}.g5 figure svg{max-width:200px}}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+details.gab>summary small{font-family:var(--fb);font-weight:600;font-size:12px;color:#bbb;margin-left:auto;letter-spacing:0}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto}
+.scroll svg{max-width:100%;min-width:520px;display:block;margin:0 auto}
+svg[id]{background:var(--figbg);border-radius:4px}
+.scroll{-webkit-overflow-scrolling:touch;position:relative}
+.swipe{display:none;font-size:12px;color:var(--mute);text-align:right;margin:2px 0 0}
+@media (max-width:600px){.swipe{display:block}}
+svg text{font-family:'Barlow',sans-serif}
+.mini{display:block;margin:10px 0}
+.mini summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--goldbg);border:1px solid var(--gold);font-size:13px;font-weight:700}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .top .brand img{height:64px}
+  .top .brand span{font-size:14px;letter-spacing:1.4px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .score .big{font-size:30px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.swipe,.hint{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex{break-inside:avoid-page} body::before{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/menu.js"></script>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="../assets/logo.png" width="260" height="150" alt="Você Sargento"><span>Matemática · Aprofundamento</span></div>
+    <span class="eyebrow">Gabarito comentado</span>
+    <h1>Polinômios</h1>
+    <ul class="meta">
+      <li><b>9</b> questões</li>
+      <li>ESA · EsPCEx · AFA · EFOMM · EN · IME</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para questão">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#kit">Kit Polinômios</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a>
+    <a class="wide" href="#resumo">Resumo</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">Tente cada questão <b>antes</b> de abrir o gabarito. Clique na alternativa que você marcou: a página diz na hora se acertou e soma no placar. Só depois abra o <b>Gabarito</b> e leia a ideia, as contas e onde a galera costuma errar.</p>
+  <p style="margin-bottom:0">As barrinhas ao lado de cada questão mostram a dificuldade (1 a 5). Se quiser ir em ordem de dificuldade, comece pelas de 1 e 2 barrinhas. Se travar numa questão, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>Soma dos coeficientes</b><small>ESA 2024 · trocar x por 1</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>Valor numérico sem sofrer</b><small>EsPCEx 2017 · enxergar (x + 1)⁴</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>Soma dos quadrados das raízes</b><small>EFOMM 2020 · Girard</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>Raízes em PA</b><small>EsPCEx 2019 · Girard acha a do meio</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>Raiz dupla</b><small>EsFCEx 2020 · fatorar</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex6"><span class="n">6</span><span><b>Raízes simétricas</b><small>AFA 2020 (adaptada) · Girard</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex7"><span class="n">7</span><span><b>Resto sem dividir</b><small>EsPCEx 2015 · usar as raízes do divisor</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex8"><span class="n">8</span><span><b>P(x) − P(x − 1) = x²</b><small>IME 2026 · soma que cancela</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+  <a class="step" href="#ex9"><span class="n">9</span><span><b>Raízes multiplicadas por 5</b><small>Escola Naval 2021 (adaptada) · Girard</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+</div>
+
+<h2 class="sec" id="kit">Kit Polinômios (o que a lista usa)</h2>
+<div class="tools">
+  <div class="tool"><h4>Soma dos coeficientes</h4><span class="f">soma = P(1)</span><p>Coeficientes são os números que acompanham as letras (e o número solto). Trocar x por 1 faz toda potência valer 1, e sobra só a soma deles. Questões 1 e 9.</p><p class="exm"><b>Ex.:</b> P(x) = 2x² + 3x − 4: P(1) = 2 + 3 − 4 = 1, que é a soma dos coeficientes.</p></div>
+  <div class="tool"><h4>Raiz</h4><span class="f">P(r) = 0  ⇔  (x − r) é fator de P(x)</span><p>Raiz é o número que zera o polinômio. No gráfico, é onde a curva toca o eixo x. Cada raiz r dá um fator (x − r).</p><p class="exm"><b>Ex.:</b> x² − 5x + 6 tem raízes 2 e 3, então é (x − 2)(x − 3).</p></div>
+  <div class="tool"><h4>Raiz dupla</h4><span class="f">fator (x − r)²</span><p>A raiz aparece duas vezes. No gráfico, a curva encosta no eixo x naquele ponto e volta, sem atravessar. Questão 5.</p><p class="exm"><b>Ex.:</b> x² − 6x + 9 = (x − 3)²: o 3 é raiz dupla.</p></div>
+  <div class="tool"><h4>Girard no 2º grau</h4><span class="f">ax² + bx + c:  soma = −b/a  ·  produto = c/a</span><p>São a soma e o produto das raízes, sem precisar achá-las.</p><p class="exm"><b>Ex.:</b> x² − 5x + 6: soma 5 e produto 6 (raízes 2 e 3).</p></div>
+  <div class="tool"><h4>Girard no 3º grau</h4><span class="f">ax³ + bx² + cx + d:  soma = −b/a  ·  dois a dois = c/a  ·  produto = −d/a</span><p>“Dois a dois” é x₁x₂ + x₁x₃ + x₂x₃. Os sinais <b>alternam</b>: menos, mais, menos. Questões 3, 4, 6 e 9.</p><p class="exm"><b>Ex.:</b> (x − 1)(x − 2)(x − 3) = x³ − 6x² + 11x − 6: soma 6, dois a dois 2 + 3 + 6 = 11, produto 6.</p></div>
+  <div class="tool"><h4>Divisão de polinômios</h4><span class="f">P(x) = B(x)·Q(x) + R(x)</span><p>Igual à divisão de números: dividendo = divisor × quociente + resto. O grau do resto é sempre <b>menor</b> que o do divisor. Questão 7.</p><p class="exm"><b>Ex.:</b> dividir por algo do 2º grau deixa resto do tipo ax + b.</p></div>
+  <div class="tool"><h4>Teorema do resto</h4><span class="f">o resto de P(x) por (x − r) é P(r)</span><p>Colocando x = r, o divisor zera, some com o quociente e só sobra o resto. Questão 7.</p><p class="exm"><b>Ex.:</b> resto de x² + 1 por x − 3: 3² + 1 = 10.</p></div>
+</div>
+
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 9</div><small id="scmsg">Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="b">
+  <header><span class="num">1</span><h3>Soma dos coeficientes</h3><span class="src">ESA 2024</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Observe o polinômio abaixo:<br><b>p(x) = (x³ + 2x² + 3x − 3)<sup>n²</sup> · (x² + x + 1)<sup>n</sup></b><br>Qual o valor do número natural n para que a soma dos coeficientes do polinômio acima seja 729?</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">1</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">2</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">4</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">5</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">7</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O n que faz a soma dos coeficientes dar 729.</p>
+      <div class="box idea"><b>Ideia:</b> ninguém vai abrir essas potências. A soma dos coeficientes é <b>p(1)</b>: trocando x por 1, cada x vira 1 e sobram só os coeficientes.</div>
+      <div class="box exm"><b>Exemplo menor:</b> (x + 2)² = x² + 4x + 4 tem soma 1 + 4 + 4 = 9. Direto, sem abrir: (1 + 2)² = 9.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Trocar x por 1 no primeiro parêntese:</b> 1 + 2 + 3 − 3 = 3.</li>
+        <li><b>No segundo parêntese:</b> 1 + 1 + 1 = 3.</li>
+        <li><b>Juntar:</b> p(1) = 3<sup>n²</sup> · 3<sup>n</sup> = 3<sup>n² + n</sup> (mesma base multiplicando: soma os expoentes).</li>
+        <li><b>Escrever 729 como potência de 3:</b> 3, 9, 27, 81, 243, 729 ⇒ 729 = 3⁶.</li>
+        <li><b>Igualar os expoentes:</b> n² + n = 6 ⇒ n² + n − 6 = 0. Dois números que somam −1 e multiplicam −6: 2 e −3.</li>
+        <li>n é natural, então n = −3 não serve ⇒ <b>n = 2</b>.</li>
+        <li>Conferindo: 3⁴ · 3² = 81 · 9 = 729 ✔.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>n</th><th>n² + n</th><th>soma dos coeficientes</th></tr><tr><td>1</td><td>2</td><td>3² = 9</td></tr><tr><td><b>2</b></td><td><b>6</b></td><td><b>3⁶ = 729</b></td></tr><tr><td>4</td><td>20</td><td>3²⁰</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">B) 2</span></div>
+      <div class="box trap"><b>Onde erram:</b> multiplicar os expoentes (n² · n = n³) em vez de somar. Multiplicar expoentes é para potência de potência.</div>
+      <div class="box bizu"><b>Bizu:</b> “soma dos coeficientes” é código para “calcule P(1)”.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="d">
+  <header><span class="num">2</span><h3>Valor numérico sem sofrer</h3><span class="src">EsPCEx 2017</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Determine o valor numérico do polinômio p(x) = x⁴ + 4x³ + 6x² + 4x + 2017 para x = 89.</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">53 213 009.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">57 138 236.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">61 342 008.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">65 612 016.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">67 302 100.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O valor de p(89).</p>
+      <div class="box idea"><b>Ideia:</b> repare nos coeficientes <b>1, 4, 6, 4</b>. São os de (x + 1)⁴, faltando o 1 do fim. Como 89 + 1 = 90, a conta fica redonda.</div>
+      <div class="box exm"><b>Exemplo menor:</b> x² + 2x + 10 para x = 99: é (x + 1)² + 9 = 100² + 9 = 10 009.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Abrir (x + 1)⁴:</b> elevando (x² + 2x + 1) ao quadrado, dá x⁴ + 4x³ + 6x² + 4x + 1.</li>
+        <li><b>Comparar com p(x):</b> é igual, só que no fim há 2017 no lugar de 1. Como 2017 = 1 + 2016: <b>p(x) = (x + 1)⁴ + 2016</b>.</li>
+        <li><b>Trocar x por 89:</b> p(89) = 90⁴ + 2016.</li>
+        <li><b>Calcular 90⁴:</b> 9⁴ = 81 · 81 = 6561 e 10⁴ = 10 000 ⇒ 90⁴ = 65 610 000.</li>
+        <li>p(89) = 65 610 000 + 2016 = <b>65 612 016</b>.</li>
+      </ol>
+      <p>De onde vêm os números 1, 4, 6, 4, 1: do triângulo de Pascal. Cada número é a soma dos dois que estão acima dele.</p><div class="scroll"><table class="t"><tr><th>potência</th><th>coeficientes</th></tr><tr><td>(x + 1)¹</td><td>1 · 1</td></tr><tr><td>(x + 1)²</td><td>1 · 2 · 1</td></tr><tr><td>(x + 1)³</td><td>1 · 3 · 3 · 1</td></tr><tr><td><b>(x + 1)⁴</b></td><td><b>1 · 4 · 6 · 4 · 1</b></td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">D) 65 612 016.</span></div>
+      <div class="box trap"><b>Onde erram:</b> somar 2017 em vez de 2016. O (x + 1)⁴ já gasta 1 unidade do 2017.</div>
+      <div class="box bizu"><b>Bizu:</b> número “feio” do lado de um redondo (89, 99, 101) é aviso: procure um produto notável com x + 1 ou x − 1.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="b">
+  <header><span class="num">3</span><h3>Soma dos quadrados das raízes</h3><span class="src">EFOMM 2020</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sejam x₁, x₂ e x₃ as raízes do polinômio p(x) = x³ − x² − 14x + 24. O valor de x₁² + x₂² + x₃² é</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">14</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">29</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">38</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">336</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">576</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A soma dos quadrados das três raízes.</p>
+      <div class="box idea"><b>Ideia:</b> Girard dá a <b>soma</b> e a <b>soma dos produtos dois a dois</b>. Quando elevamos a soma ao quadrado, aparecem os quadrados e o dobro desses produtos. Então dá para isolar os quadrados.</div>
+      <div class="box exm"><b>Exemplo menor:</b> raízes 2 e 3 (soma 5, produto 6): 2² + 3² = 5² − 2·6 = 25 − 12 = 13. De fato, 4 + 9 = 13.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Ler os coeficientes:</b> a = 1, b = −1, c = −14, d = 24.</li>
+        <li><b>Soma:</b> x₁ + x₂ + x₃ = −b/a = 1.</li>
+        <li><b>Dois a dois:</b> x₁x₂ + x₁x₃ + x₂x₃ = c/a = −14.</li>
+        <li><b>Quadrado da soma:</b> (x₁ + x₂ + x₃)² = (x₁² + x₂² + x₃²) + 2·(x₁x₂ + x₁x₃ + x₂x₃).</li>
+        <li><b>Trocar os valores:</b> 1² = S + 2·(−14) ⇒ 1 = S − 28 ⇒ <b>S = 29</b>.</li>
+        <li>Conferindo pelas raízes, que são 2, 3 e −4 (cada uma zera p): 4 + 9 + 16 = 29 ✔.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 400 330" width="400" id="h3" role="img" aria-label="Gráfico de p cortando o eixo x em menos 4, 2 e 3"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) 29</span></div>
+      <div class="box trap"><b>Onde erram:</b> fazer 1² = 1 e parar, ou errar o sinal: 1 − 28 = −27. Soma de quadrados de números reais nunca é negativa, então −27 já denuncia o erro.</div>
+      <div class="box bizu"><b>Bizu:</b> guarde: soma dos quadrados = (soma)² − 2·(dois a dois).</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="b">
+  <header><span class="num">4</span><h3>Raízes em PA</h3><span class="src">EsPCEx 2019</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Sabe-se que as raízes da equação x³ − 3x² − 6x + k = 0 estão em progressão aritmética. Então podemos afirmar que o valor de <span class="fr"><span>k</span><span>2</span></span> é igual a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">5/2.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">4.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">7/2.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">3.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">9/2.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O valor de k dividido por 2.</p>
+      <div class="box idea"><b>Ideia:</b> chame as raízes de <b>m − r, m, m + r</b> (três números em PA, com m no meio). Na soma, o r some e descobrimos m. Sabendo uma raiz, é só colocá-la na equação.</div>
+      <div class="box exm"><b>Exemplo menor:</b> três números em PA que somam 15: (m − r) + m + (m + r) = 3m = 15 ⇒ o do meio é 5, seja qual for a razão.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Soma por Girard:</b> −b/a = −(−3)/1 = 3.</li>
+        <li><b>Soma pela PA:</b> (m − r) + m + (m + r) = 3m. Então 3m = 3 ⇒ <b>m = 1</b>.</li>
+        <li><b>1 é raiz, então zera a equação:</b> 1³ − 3·1² − 6·1 + k = 0 ⇒ 1 − 3 − 6 + k = 0 ⇒ <b>k = 8</b>.</li>
+        <li>k/2 = 8/2 = <b>4</b>.</li>
+        <li>Conferindo: x³ − 3x² − 6x + 8 = 0 tem raízes −2, 1 e 4, que formam uma PA de razão 3 ✔.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 400 330" width="400" id="h4" role="img" aria-label="Gráfico cortando o eixo x em menos 2, 1 e 4, igualmente espaçados"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) 4.</span></div>
+      <div class="box trap"><b>Onde erram:</b> achar k = 8 e procurar 8 nas alternativas. A pergunta é k/2.</div>
+      <div class="box bizu"><b>Bizu:</b> três raízes em PA: a do meio é a soma dividida por 3. Já dá uma raiz de graça.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="a">
+  <header><span class="num">5</span><h3>Raiz dupla</h3><span class="src">EsFCEx 2020</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O polinômio P(x) = x⁴ − 7x³ + 13x² + 3x − 18 pode ser fatorado como dois polinômios de segundo grau, R(x) e S(x). Sabe-se que R(x) possui 3 como raiz dupla e que S(x) possui duas raízes distintas. Desse modo, as raízes de S(x) são:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">−1 e 2.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">−1 e 3.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">1 e 2.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">1 e −2.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">1 e −3.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>As duas raízes que não são o 3 repetido.</p>
+      <div class="box idea"><b>Ideia:</b> 3 é raiz dupla, então R(x) = (x − 3)² = x² − 6x + 9. Falta descobrir S(x) com R·S = P. As <b>pontas</b> do polinômio entregam quase tudo.</div>
+      <div class="box exm"><b>Exemplo menor:</b> x² + 5x + 6 = (x + 2)·S(x). O começo x² pede S começando com x, e o fim 6 = 2·3 pede S terminando em 3. S = x + 3.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>R(x):</b> (x − 3)² = x² − 6x + 9.</li>
+        <li><b>Começo de S:</b> x² · (?) = x⁴ ⇒ S começa com x².</li>
+        <li><b>Fim de S:</b> 9 · (?) = −18 ⇒ S termina com −2. Então S(x) = x² + bx − 2.</li>
+        <li><b>Achar b pelo termo x³:</b> na multiplicação (x² − 6x + 9)(x² + bx − 2), o x³ vem de x²·bx e de −6x·x² ⇒ b − 6. Em P é −7 ⇒ b − 6 = −7 ⇒ b = −1.</li>
+        <li><b>S(x) = x² − x − 2.</b> Dois números que somam 1 e multiplicam −2: <b>2 e −1</b>.</li>
+        <li>Conferindo em P: P(2) = 16 − 56 + 52 + 6 − 18 = 0 ✔ e P(−1) = 1 + 7 + 13 − 3 − 18 = 0 ✔.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 400 330" width="400" id="h5" role="img" aria-label="Gráfico atravessando o eixo x em menos 1 e 2 e só encostando em 3"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">A) −1 e 2.</span></div>
+      <div class="box trap"><b>Onde erram:</b> trocar os sinais: x² − x − 2 = (x − 2)(x + 1), e o fator (x + 1) dá raiz <b>−1</b>, não 1.</div>
+      <div class="box bizu"><b>Bizu:</b> por Girard sai em uma linha: a soma das 4 raízes é 7 e o produto é −18. Tirando 3 e 3, sobram soma 1 e produto −2 ⇒ 2 e −1.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 6 ============ -->
+<article class="ex" id="ex6" data-ans="b">
+  <header><span class="num">6</span><h3>Raízes simétricas</h3><span class="src">AFA 2020 · adaptada</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O polinômio P(x) = 6x³ + mx² − 18x + 9 possui três raízes reais distintas, sendo duas delas simétricas. O valor de P(1) é igual a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">−9</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">−6</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">−3</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">0</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O valor de P(1). Para isso, falta descobrir m.</p>
+      <div class="box idea"><b>Ideia:</b> raízes simétricas são <b>a e −a</b> (como 5 e −5). Na soma, elas se cancelam e sobra só a terceira raiz. É isso que Girard aproveita.</div>
+      <div class="box exm"><b>Exemplo menor:</b> raízes 4, −4 e 7: soma = 7 (só sobrou a terceira) e o produto do par é 4·(−4) = −16 = −4².</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Nomear as raízes:</b> a, −a e t.</li>
+        <li><b>Dois a dois:</b> a·(−a) + a·t + (−a)·t = −a² (os outros dois se cancelam). Por Girard é c/a = −18/6 = −3. Então −a² = −3 ⇒ a² = 3.</li>
+        <li><b>Produto:</b> a·(−a)·t = −a²·t = −3t. Por Girard é −d/a = −9/6 = −3/2. Então −3t = −3/2 ⇒ <b>t = 1/2</b>.</li>
+        <li><b>Soma:</b> a − a + t = 1/2. Por Girard é −b/a = −m/6. Então −m/6 = 1/2 ⇒ <b>m = −3</b>.</li>
+        <li><b>P(1):</b> 6 − 3 − 18 + 9 = <b>−6</b>.</li>
+        <li>Conferindo a raiz 1/2: 6/8 − 3/4 − 9 + 9 = 0 ✔. As raízes são √3, −√3 e 1/2: reais e distintas ✔.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 400 330" width="400" id="h6" role="img" aria-label="Gráfico cortando o eixo x em menos raiz de 3, meio e raiz de 3"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">B) −6</span></div>
+      <div class="box trap"><b>Onde erram:</b> esquecer de dividir pelo 6 da frente ao usar Girard: as fórmulas são −b/a, c/a e −d/a, sempre divididas pelo primeiro coeficiente.</div>
+      <div class="box bizu"><b>Bizu:</b> par simétrico ± a zera a parte ímpar e a parte par separadamente. Parte ímpar: 6x³ − 18x = 0 ⇒ x² = 3. Parte par: mx² + 9 = 0 ⇒ 3m = −9 ⇒ m = −3.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 7 ============ -->
+<article class="ex" id="ex7" data-ans="a">
+  <header><span class="num">7</span><h3>Resto sem dividir</h3><span class="src">EsPCEx 2015</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Considere os polinômios p(x) = x<sup>80</sup> + 3x<sup>79</sup> − x² − x − 1 e b(x) = x² + 2x − 3. Sendo r(x) o resto da divisão de p(x) por b(x), o valor de r(<span class="fr"><span>1</span><span>2</span></span>) é igual a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">0</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">1/2</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">1</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">2</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">5/2</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O valor do resto r(x) quando x = 1/2.</p>
+      <div class="box idea"><b>Ideia:</b> dividir grau 80 na mão, nem pensar. Escreva p(x) = b(x)·q(x) + r(x) e use os valores de x que <b>zeram b(x)</b>: o quociente some e sobra p = r.</div>
+      <div class="box exm"><b>Exemplo menor:</b> resto de x¹⁰ por x² − 1. Raízes 1 e −1: r(1) = 1 e r(−1) = 1. Com r(x) = ax + b, sai a = 0 e b = 1. O resto é 1.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Forma do resto:</b> o divisor é do 2º grau, então o resto tem no máximo grau 1: r(x) = ax + b.</li>
+        <li><b>Raízes de b(x):</b> x² + 2x − 3 = 0. Soma −2 e produto −3 ⇒ <b>1 e −3</b>.</li>
+        <li><b>x = 1:</b> p(1) = 1 + 3 − 1 − 1 − 1 = 1. Como b(1) = 0, r(1) = 1 ⇒ a + b = 1.</li>
+        <li><b>x = −3, a parte grande:</b> (−3)<sup>80</sup> + 3·(−3)<sup>79</sup>. Expoente par dá positivo e ímpar dá negativo: 3<sup>80</sup> − 3·3<sup>79</sup> = 3<sup>80</sup> − 3<sup>80</sup> = <b>0</b>. Sumiu!</li>
+        <li><b>x = −3, o resto da conta:</b> −(−3)² − (−3) − 1 = −9 + 3 − 1 = −7. Então r(−3) = −7 ⇒ −3a + b = −7.</li>
+        <li><b>Resolver o sistema:</b> subtraindo as duas equações: (a + b) − (−3a + b) = 1 − (−7) ⇒ 4a = 8 ⇒ a = 2 e b = −1. Logo <b>r(x) = 2x − 1</b>.</li>
+        <li>r(1/2) = 2·(1/2) − 1 = <b>0</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>x</th><th>b(x)</th><th>p(x)</th><th>então r(x) vale</th></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>−3</td><td>0</td><td>−7</td><td>−7</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">A) 0</span></div>
+      <div class="box trap"><b>Onde erram:</b> errar −x² com x = −3: primeiro eleva, depois põe o menos ⇒ −(9) = −9, e não +9.</div>
+      <div class="box bizu"><b>Bizu:</b> expoente gigante numa divisão é sinal de que tudo se cancela: use as raízes do divisor.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 8 ============ -->
+<article class="ex" id="ex8" data-ans="c">
+  <header><span class="num">8</span><h3>P(x) − P(x − 1) = x²</h3><span class="src">IME 2026</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O polinômio P(x), de grau 3 e coeficientes reais, satisfaz a identidade P(x) − P(x − 1) = x² para todo x ∈ ℝ, e, além disso, P(0) = 5. O valor de P(10) é:</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">380</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">385</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">390</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">395</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">400</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O valor de P(10), sabendo que P(0) = 5.</p>
+      <div class="box idea"><b>Ideia:</b> leia a identidade como uma <b>escada</b>: de P(x − 1) para P(x), o valor sobe x². Saindo de P(0) = 5, subimos 1², depois 2², depois 3²… até 10². Não precisa achar o polinômio.</div>
+      <div class="box exm"><b>Exemplo menor:</b> se f(x) − f(x − 1) = 2 e f(0) = 1, então f(1) = 3, f(2) = 5, f(3) = 7. Cada degrau soma 2.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Primeiros degraus:</b> x = 1 dá P(1) − P(0) = 1² ⇒ P(1) = 5 + 1 = 6. x = 2 dá P(2) − P(1) = 2² ⇒ P(2) = 6 + 4 = 10.</li>
+        <li><b>Escrever todos e somar:</b> [P(1) − P(0)] + [P(2) − P(1)] + … + [P(10) − P(9)] = 1² + 2² + … + 10².</li>
+        <li><b>O que cancela:</b> P(1) aparece com mais e com menos, P(2) também, e assim até P(9). Sobra só <b>P(10) − P(0)</b>.</li>
+        <li><b>Somar os quadrados:</b> 1 + 4 + 9 + 16 + 25 = 55 e 36 + 49 + 64 + 81 + 100 = 330 ⇒ total 385.</li>
+        <li>P(10) = P(0) + 385 = 5 + 385 = <b>390</b>.</li>
+      </ol>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 420 150" width="420" id="h8" role="img" aria-label="Quadrados de lado 1 a 10 enfileirados, somando 385"></svg></figure>
+      <div class="box ans">Resposta: <span class="big">C) 390</span></div>
+      <div class="box trap"><b>Onde erram:</b> marcar 385 e esquecer de somar o P(0) = 5 do começo.</div>
+      <div class="box bizu"><b>Bizu:</b> soma dos quadrados de 1 até n: n(n + 1)(2n + 1)/6. Com n = 10: 10·11·21/6 = 385.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 9 ============ -->
+<article class="ex" id="ex9" data-ans="b">
+  <header><span class="num">9</span><h3>Raízes multiplicadas por 5</h3><span class="src">Escola Naval 2021 · adaptada</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Suponha que o conjunto solução da equação 5x³ − 4x² + 7x − 2 = 0 é {x₁, x₂, x₃}. O polinômio P(x) tem grau 3, coeficiente do termo de maior grau igual a 1 e raízes 5x₁, 5x₂ e 5x₃. A soma dos coeficientes de P(x) é igual a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">−46</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">−18</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">−6</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">6</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">82</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A soma dos coeficientes do polinômio cujas raízes são 5 vezes as da equação dada.</p>
+      <div class="box idea"><b>Ideia:</b> não dá para achar as raízes facilmente, e nem precisa. Use Girard na equação dada, veja o que acontece com soma, dois a dois e produto quando <b>cada raiz é multiplicada por 5</b>, e monte P.</div>
+      <div class="box exm"><b>Exemplo menor:</b> raízes 1 e 2 (soma 3, produto 2). Multiplicando por 10: 10 e 20, com soma 30 (×10) e produto 200 (×100). A soma ganha um 10, o produto ganha dois.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li><b>Girard na equação dada</b> (a = 5, b = −4, c = 7, d = −2): soma = 4/5, dois a dois = 7/5, produto = 2/5.</li>
+        <li><b>Soma nova:</b> 5x₁ + 5x₂ + 5x₃ = 5·(4/5) = <b>4</b>.</li>
+        <li><b>Dois a dois novo:</b> cada parcela, como 5x₁·5x₂, ganha 25 ⇒ 25·(7/5) = <b>35</b>.</li>
+        <li><b>Produto novo:</b> 5x₁·5x₂·5x₃ ganha 125 ⇒ 125·(2/5) = <b>50</b>.</li>
+        <li><b>Montar P(x):</b> com primeiro coeficiente 1, P(x) = x³ − (soma)x² + (dois a dois)x − (produto) = x³ − 4x² + 35x − 50.</li>
+        <li><b>Soma dos coeficientes = P(1):</b> 1 − 4 + 35 − 50 = <b>−18</b>.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th></th><th>raízes x₁, x₂, x₃</th><th>multiplica por</th><th>raízes 5x₁, 5x₂, 5x₃</th></tr><tr><td>soma</td><td>4/5</td><td>5</td><td>4</td></tr><tr><td>dois a dois</td><td>7/5</td><td>25</td><td>35</td></tr><tr><td>produto</td><td>2/5</td><td>125</td><td>50</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">B) −18</span></div>
+      <div class="box trap"><b>Onde erram:</b> multiplicar tudo por 5. A soma ganha um 5, o dois a dois ganha 5² e o produto ganha 5³.</div>
+      <div class="box bizu"><b>Bizu:</b> os sinais de P alternam: x³ − soma + dois a dois − produto.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>B</td><td>Soma dos coeficientes é P(1).</td></tr>
+  <tr><td>2</td><td>D</td><td>1, 4, 6, 4 lembra (x + 1)⁴: p(x) = (x + 1)⁴ + 2016.</td></tr>
+  <tr><td>3</td><td>B</td><td>Soma dos quadrados = (soma)² − 2·(dois a dois).</td></tr>
+  <tr><td>4</td><td>B</td><td>Três raízes em PA: a do meio é a soma dividida por 3.</td></tr>
+  <tr><td>5</td><td>A</td><td>Raiz dupla 3 dá o fator (x − 3)²; as pontas entregam o outro fator.</td></tr>
+  <tr><td>6</td><td>B</td><td>Raízes a e −a se cancelam na soma e deixam a terceira sozinha.</td></tr>
+  <tr><td>7</td><td>A</td><td>Nas raízes do divisor, p(x) = r(x); o resto é ax + b.</td></tr>
+  <tr><td>8</td><td>C</td><td>Escada: some os degraus 1² + … + 10² ao valor inicial 5.</td></tr>
+  <tr><td>9</td><td>B</td><td>Raízes ×5: soma ×5, dois a dois ×25, produto ×125.</td></tr>
+</table>
+</div>
+
+</main>
+<footer>Mentoria Você Sargento · Matemática · Polinômios – Aprofundamento<br>Questões de concursos (ESA, EsPCEx, EsFCEx, AFA, EFOMM, Escola Naval, IME), algumas adaptadas.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+
+/* respostas (salvas no aparelho) */
+const KEY='pol-aprof-respostas';const TOTAL=document.querySelectorAll('article.ex').length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+const arts=[...document.querySelectorAll('article.ex')];
+function refreshScore(){
+  const ids=Object.keys(saved), n=ids.length, sc=ids.filter(id=>saved[id].ok).length;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Clique nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  document.getElementById('progbar').style.width=(100*n/TOTAL)+'%';
+  const ban=document.getElementById('donebanner');
+  if(n===TOTAL){
+    const erros=arts.filter(a=>!saved[a.id].ok).map(a=>'<a href="#'+a.id+'">'+a.id.slice(2)+'</a>');
+    ban.className='box done-banner show '+(sc>=8?'ans':sc>=5?'idea':'trap');
+    ban.innerHTML=(sc===TOTAL?'<b>Gabaritou! 9/9.</b> Agora tente explicar a questão 9 para alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.');
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  const ans=art.dataset.ans, ok=letter===ans, fb=art.querySelector('.fb'), btns=art.querySelectorAll('.alts button');
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad');});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito para conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  const a=document.querySelector('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad');}
+  const st=document.querySelector('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad');}
+}
+arts.forEach((art,i)=>{
+  const btns=art.querySelectorAll('.alts button'), gab=art.querySelector('details.gab'), idea=gab&&gab.querySelector('.box.idea');
+  /* dica: mostra só o quadro "Ideia" sem abrir o gabarito */
+  const bar=document.createElement('div');bar.className='actions';
+  const fb=art.querySelector('.fb');fb.after(bar);
+  if(idea){const hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));const exm=gab.querySelector('.box.exm');if(exm)hint.appendChild(exm.cloneNode(true));
+    const hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+    hb.onclick=()=>{const on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica';};
+    bar.appendChild(hb);bar.after(hint);}
+  const gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=()=>{gab.open=!gab.open;};gab.addEventListener('toggle',()=>{gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito';});
+  bar.appendChild(gb);
+  /* próxima questão no fim do gabarito */
+  const nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  gab.querySelector('.gb').appendChild(nd);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  }));
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+document.getElementById('reset').addEventListener('click',()=>{
+  if(Object.keys(saved).length&&!confirm('Apagar todas as suas respostas?'))return;
+  saved={};persist();
+  document.querySelectorAll('.alts button').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
+  document.querySelectorAll('.fb').forEach(f=>f.className='fb');
+  document.querySelectorAll('nav.jump a').forEach(a=>a.classList.remove('done-ok','done-bad'));
+  document.querySelectorAll('.ladder a').forEach(a=>a.classList.remove('ok','bad'));
+  refreshScore();
+});
+const tg=document.getElementById('toggleAll');let open=false;
+tg.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.gab').forEach(d=>d.open=open);tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos';});
+
+/* questão atual no menu + voltar ao topo */
+const navWrap=document.querySelector('nav.jump .wrap');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('nav.jump a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=document.querySelector('nav.jump a[href="#'+e.target.id+'"]');
+  if(a){a.classList.add('cur');const r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+    if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#comece,#kit,article.ex,#resumo').forEach(x=>io.observe(x));
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>900),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ao imprimir, abre todos os gabaritos */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open;d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='true';}));
+
+
+/* plot(svg, {xmin,xmax,ymin,ymax}, [ {f, cor, w, dash} ], extras) — desenha eixos e curvas */
+function plot(s,o,curvas,pontos){const W=+s.getAttribute('viewBox').split(' ')[2],H=+s.getAttribute('viewBox').split(' ')[3],P=28;
+  const X=x=>P+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*P),Y=y=>H-P-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*P);
+  for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)el('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),stroke:'#eadfc6','stroke-width':1},s);
+  for(let y=Math.ceil(o.ymin);y<=o.ymax;y++)el('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),stroke:'#eadfc6','stroke-width':1},s);
+  el('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),stroke:'#0d0d0d','stroke-width':1.5},s);
+  el('text',{x:X(o.xmax)-4,y:Y(0)-6,'text-anchor':'end','font-size':12,fill:'#6b6b6b'},s,'x');
+  el('text',{x:X(0)+6,y:Y(o.ymax)+12,'font-size':12,fill:'#6b6b6b'},s,'y');
+  (o.ticks||[]).forEach(([x,t])=>el('text',{x:X(x),y:Y(0)+15,'text-anchor':'middle','font-size':11,fill:'#6b6b6b'},s,t));
+  (o.yticks||[]).forEach(([y,t])=>el('text',{x:X(0)-5,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#6b6b6b'},s,t));
+  const cid='clip'+s.id;const cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X(o.xmin),y:Y(o.ymax),width:X(o.xmax)-X(o.xmin),height:Y(o.ymin)-Y(o.ymax)},cp);
+  curvas.forEach(c=>{let d='',pen=false;const a=c.de!=null?c.de:o.xmin,b=c.ate!=null?c.ate:o.xmax,N=600,R=(o.ymax-o.ymin)*3;
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=c.f(x);if(!isFinite(y)||y<o.ymin-R||y>o.ymax+R){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+    el('path',{d:d,fill:'none',stroke:c.cor||'#a67c1f','stroke-width':c.w||2.5,'stroke-dasharray':c.dash||'none','clip-path':'url(#'+cid+')'},s);
+    if(c.rot)el('text',{x:X(c.rot[0]),y:Y(c.rot[1]),'font-size':12,'font-weight':700,fill:c.cor||'#a67c1f','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,c.rot[2]);});
+  (pontos||[]).forEach(p=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:p[3]||'#0d0d0d',stroke:'#fff','stroke-width':1.5},s);
+    if(p[2])el('text',{x:X(p[0])+7,y:Y(p[1])-7,'font-size':12,'font-weight':700,'paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,p[2]);});
+  return {X,Y};}
+
+const AZ='#1d4f91',OU='#a67c1f',VE='#1f7a4d',VM='#b3261e',RX='#7a3db8',CI='#767676',PR='#0d0d0d';
+function seg(g,s,a,b,c,d,w){el('line',{x1:g.X(a[0]),y1:g.Y(a[1]),x2:g.X(b[0]),y2:g.Y(b[1]),stroke:c,'stroke-width':w||2,'stroke-dasharray':d||'none','stroke-linecap':'round'},s);}
+function rot(s,x,y,t,c,anc){el('text',{x:x,y:y,'font-size':12.5,'font-weight':700,fill:c||'#222','text-anchor':anc||'start','paint-order':'stroke',stroke:'#fffdf8','stroke-width':4},s,t);}
+function txt(g,s,x,y,t,c,anc){rot(s,g.X(x),g.Y(y),t,c,anc);}
+function area(g,s,pts,c,op){el('polygon',{points:pts.map(p=>g.X(p[0])+','+g.Y(p[1])).join(' '),fill:c,'fill-opacity':op||.2,stroke:'none'},s);}
+function pt(g,s,x,y,t,c,dx,dy){el('circle',{cx:g.X(x),cy:g.Y(y),r:4.5,fill:c||PR,stroke:'#fff','stroke-width':1.5},s);if(t)rot(s,g.X(x)+(dx==null?7:dx),g.Y(y)+(dy==null?-7:dy),t,c||PR);}
+function circ(g,s,x,y,r,c,op,d){el('circle',{cx:g.X(x),cy:g.Y(y),r:r*(g.X(1)-g.X(0)),fill:c,'fill-opacity':op==null?.1:op,stroke:c,'stroke-width':2.2,'stroke-dasharray':d||'none'},s);}
+function un(v){const n=Math.hypot(v[0],v[1]);return [v[0]/n,v[1]/n];}
+function reto(g,s,v,a,b,c,k){k=k||.35;const u=un(a),w=un(b),p=[v[0]+u[0]*k,v[1]+u[1]*k],q=[v[0]+w[0]*k,v[1]+w[1]*k],m=[p[0]+w[0]*k,p[1]+w[1]*k];
+  el('polyline',{points:[p,m,q].map(z=>g.X(z[0])+','+g.Y(z[1])).join(' '),fill:'none',stroke:c||'#555','stroke-width':1.5},s);}
+function fig(id,o,curvas,f){const s=document.getElementById(id);if(s)f(plot(s,o,curvas,[]),s);}
+
+function nota(s){rot(s,s.viewBox.baseVal.width/2,s.viewBox.baseVal.height-6,'altura reduzida para caber no desenho',CI,'middle');}
+fig('h3',{xmin:-5,xmax:5,ymin:-3,ymax:6},[{f:x=>(x**3-x*x-14*x+24)/8,cor:AZ}],(g,s)=>{
+  pt(g,s,-4,0,'−4',VM,8,18);pt(g,s,2,0,'2',VM,-14,18);pt(g,s,3,0,'3',VM,6,18);txt(g,s,.6,4.6,'16 + 4 + 9 = 29',VM);nota(s);});
+fig('h4',{xmin:-4,xmax:6,ymin:-5,ymax:5},[{f:x=>(x**3-3*x*x-6*x+8)/3,cor:AZ}],(g,s)=>{
+  seg(g,s,[-2,-2],[1,-2],OU,'5 4',2);seg(g,s,[1,-2],[4,-2],OU,'5 4',2);[-2,1,4].forEach(x=>seg(g,s,[x,0],[x,-2],OU,'3 4',1.2));
+  txt(g,s,-.5,-2.8,'+3',OU,'middle');txt(g,s,2,-1.5,'+3',OU,'middle');pt(g,s,-2,0,'−2',VM,-24,-8);pt(g,s,1,0,'1 (meio)',VM,8,-8);pt(g,s,4,0,'4',VM,-14,-8);nota(s);});
+fig('h5',{xmin:-2,xmax:5,ymin:-5,ymax:3},[{f:x=>(x-3)*(x-3)*(x+1)*(x-2)/4,cor:AZ}],(g,s)=>{
+  pt(g,s,-1,0,'−1',VM,-24,18);pt(g,s,2,0,'2',VM,-4,20);pt(g,s,3,0,'3',OU,-2,20);
+  txt(g,s,.9,-3.4,'em −1 e 2 a curva atravessa',VM);txt(g,s,.45,1.3,'em 3 só encosta: raiz dupla',OU);nota(s);});
+fig('h6',{xmin:-3,xmax:3,ymin:-3,ymax:5},[{f:x=>(6*x**3-3*x*x-18*x+9)/4,cor:AZ}],(g,s)=>{const r=Math.sqrt(3);
+  seg(g,s,[-r,-1],[0,-1],OU,'5 4',2);seg(g,s,[0,-1],[r,-1],OU,'5 4',2);txt(g,s,-.85,-1.55,'mesma distância do zero',OU,'middle');
+  pt(g,s,-r,0,'−√3',VM,-32,-8);pt(g,s,r,0,'√3',VM,9,18);pt(g,s,.5,0,'1/2',VE,7,-8);nota(s);});
+(function(){const s=document.getElementById('h8');if(!s)return;let x=22;const b=112;
+  for(let n=1;n<=10;n++){const l=n*6.3;el('rect',{x:x,y:b-l,width:l,height:l,fill:n%2?AZ:OU,'fill-opacity':.2,stroke:n%2?AZ:OU,'stroke-width':1.4},s);
+    if(n>2)rot(s,x+l/2,b-l/2+4,String(n*n),n%2?AZ:'#7d5c12','middle');x+=l+3.2;}
+  rot(s,22,30,'P(0) = 5',PR);rot(s,22,50,'cada degrau soma um quadrado',CI);rot(s,210,138,'1 + 4 + 9 + 16 + … + 100 = 385',PR,'middle');})();
+
+})();
+</script>
+</body>
+</html>

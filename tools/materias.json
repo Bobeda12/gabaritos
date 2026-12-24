@@ -163,5 +163,27 @@
     "questoes": 10,
     "chave": "pr-aprof-respostas",
     "grupo": "Geometria analítica"
+  },
+  {
+    "pasta": "circunferencia-aprofundamento",
+    "aba": "Circunferência",
+    "titulo": "Circunferência",
+    "nivel": "Aprofundamento",
+    "desc": "Centro e raio, completar quadrados, corda, ponto médio, interseção de circunferências e regiões, tudo com figura.",
+    "bancas": "ESA · EsPCEx · AFA · ITA",
+    "questoes": 8,
+    "chave": "circ-aprof-respostas",
+    "grupo": "Geometria analítica"
+  },
+  {
+    "pasta": "polinomios-aprofundamento",
+    "aba": "Polinômios",
+    "titulo": "Polinômios",
+    "nivel": "Aprofundamento",
+    "desc": "Soma dos coeficientes, Girard, raiz dupla, raízes em PA e simétricas, teorema do resto e soma que cancela.",
+    "bancas": "ESA · EsPCEx · AFA · EFOMM · EN · IME",
+    "questoes": 9,
+    "chave": "pol-aprof-respostas",
+    "grupo": "Polinômios"
   }
 ]
